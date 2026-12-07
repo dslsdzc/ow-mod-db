@@ -7,6 +7,9 @@
  */
 window.I18N = {
   "zh-CN": {
+    "nav.mods.short": "模组",
+    "nav.jams.short": "Jam",
+    "nav.manager.short": "管理器",
     "catalog.search": "搜索模组",
     "catalog.zhStory": "中文剧情模组",
     "catalog.getManager": "获取 Mod Manager",
@@ -183,6 +186,9 @@ window.I18N = {
     "backTop": "回到顶部"
   },
   "ja": {
+    "nav.mods.short": "MOD",
+    "nav.jams.short": "Jam",
+    "nav.manager.short": "管理",
     "catalog.search": "MODを検索",
     "catalog.zhStory": "中国語対応のストーリーMOD",
     "catalog.getManager": "Mod Managerを入手",

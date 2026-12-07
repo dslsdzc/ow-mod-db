@@ -541,7 +541,7 @@ def test_markdown_stays_readable_while_turbo_loads_renderer(mocked_page, site_se
     page.route(re.compile(r"/js/vendor/(marked|purify)\.min\.js(?:\?|$)"), lambda route: pending.append(route))
     page.goto(site_server + "/mods.html", wait_until="domcontentloaded")
     page.locator("#search").fill("Voice Acting Mod")
-    page.locator('a.mod-card[href="mod/Krevace.VoiceMod.html"]').click()
+    page.locator('a.mod-card[href^="mod/Krevace.VoiceMod.html?catalog="]').click()
     desc = page.locator("#desc-md")
     release = page.locator("#release-md")
     expect(desc).to_contain_text("所有角色")
@@ -765,3 +765,105 @@ def test_catalog_unavailable_thumbnails_use_fallback(mocked_page, site_server):
     expect(page.locator("#hero-thumb.thumb-unavailable")).to_be_visible()
     expect(page.locator("#hero-thumb img")).to_be_hidden()
     expect(page.locator(".install-summary")).to_be_visible()
+
+
+@pytest.mark.parametrize("fault", ["network", "json", "shape"])
+def test_catalog_uses_english_when_local_payload_cannot_be_used(mocked_page, site_server, fault):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+
+    def fail_local(route):
+        if fault == "network":
+            route.abort("failed")
+        else:
+            route.fulfill(status=200, content_type="application/json",
+                          body="not json" if fault == "json" else "{}")
+
+    page.route("**/data/mods.json?*", fail_local)
+    page.goto(site_server + "/mods.html?q=EyeWitness")
+    expect(page.locator(".mod-card h3")).to_have_text(["EyeWitness"])
+    expect(page.locator(".catalog-error")).to_have_count(0)
+
+
+def test_catalog_back_retains_each_detail_entry_across_history(page, site_server):
+    from playwright.sync_api import expect
+
+    first = "mod/orclecle.EyeWitness.html"
+    second = "mod/2walker2.OWJam5ModProject.html"
+    page.goto(site_server + "/mods.html?q=EyeWitness")
+    page.locator(f".mod-card[href^='{first}?']").click()
+    expect(page).to_have_url(re.compile(first + r"\?"))
+    page.locator(".catalog-back").click()
+    expect(page.locator("#search")).to_have_value("EyeWitness")
+    page.locator("#search").fill("Heliostudy")
+    page.locator(f".mod-card[href^='{second}?']").click()
+    expect(page).to_have_url(re.compile(second + r"\?"))
+    expect(page.locator(".catalog-back")).to_have_attribute("href", "mods.html?q=Heliostudy")
+    page.go_back()
+    expect(page.locator("#search")).to_have_value("Heliostudy")
+    page.go_back()
+    expect(page).to_have_url(re.compile(first + r"\?"))
+    expect(page.locator(".catalog-back")).to_have_attribute("href", "mods.html?q=EyeWitness")
+    page.reload()
+    expect(page.locator(".catalog-back")).to_have_attribute("href", "mods.html?q=EyeWitness")
+
+
+def test_catalog_releases_detached_thumbnail_observations(mocked_page, site_server):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.add_init_script("""
+        window.thumbnailObservers = [];
+        const NativeObserver = window.IntersectionObserver;
+        window.IntersectionObserver = class extends NativeObserver {
+          constructor(fn, opts) {
+            super(fn, opts);
+            this.targets = new Set();
+            if (opts?.rootMargin === "1200px 0px") thumbnailObservers.push(this);
+          }
+          observe(e) { this.targets.add(e); super.observe(e); }
+          unobserve(e) { this.targets.delete(e); super.unobserve(e); }
+          disconnect() { this.targets.clear(); super.disconnect(); }
+        };
+    """)
+    page.set_viewport_size({"width":390,"height":820})
+    page.goto(site_server + "/mods.html")
+    expect(page.locator(".mod-card").first).to_be_visible()
+    page.wait_for_function("thumbnailObservers.some(observer => observer.targets.size > 0)")
+    gameplay = page.locator("#tag-chips [data-tag='gameplay']")
+    for _ in range(6):
+        gameplay.click()
+    assert page.evaluate(
+        "thumbnailObservers.every(observer => [...observer.targets].every(node => node.isConnected))"
+    )
+
+
+def test_catalog_name_order_follows_japanese_locale(page, site_server):
+    from playwright.sync_api import expect
+
+    page.add_init_script("localStorage.setItem('ui-lang', 'ja')")
+    page.goto(site_server + "/mods.html?sort=name")
+    expect(page.locator(".mod-card").first).to_be_visible()
+    names = page.locator(".mod-card h3").all_text_contents()
+    assert names == page.evaluate("(names) => [...names].sort(new Intl.Collator('ja').compare)", names)
+
+
+@pytest.mark.parametrize("width, lang", [(320, "zh-CN"), (390, "ja")])
+def test_mobile_navigation_fits_one_row_with_44px_targets(page, site_server, width, lang):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width":width,"height":820})
+    page.add_init_script(f"localStorage.setItem('ui-lang', '{lang}')")
+    for path in ("/index.html", "/mods.html", "/jams.html", "/mod-manager.html", "/mod/orclecle.EyeWitness.html", "/404.html"):
+        page.goto(site_server + path, wait_until="domcontentloaded")
+        bar = page.locator(".site-header nav")
+        expect(bar.locator("#lang-switch")).to_be_visible()
+        expect(bar.locator("a")).to_have_count(4)
+        boxes = bar.locator("a, #lang-switch").evaluate_all("""els => els.map(el => {
+          const {top, bottom, left, right, width, height} = el.getBoundingClientRect();
+          return {center:(top+bottom)/2,left,right,width,height};
+        })""")
+        assert max(b["center"] for b in boxes) - min(b["center"] for b in boxes) <= 1, (path,boxes)
+        assert all(b["width"] >= 44 and b["height"] >= 44 and b["left"] >= 0 and b["right"] <= width for b in boxes), (path,boxes)
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), path

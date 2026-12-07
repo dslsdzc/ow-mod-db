@@ -8,7 +8,7 @@ function contentUrl(name) {
 }
 
 async function loadMods() {
-  return fetchContent("mods.json");
+  return fetchContent("mods.json", (data) => Array.isArray(data?.mods));
 }
 
 function esc(s) {
@@ -63,24 +63,28 @@ function setupAllThumbs(root) {
 const THUMB_EAGER_N = 9;
 let thumbObserver = null;
 
+function stopLazyThumbs() {
+  thumbObserver?.disconnect();
+  thumbObserver = null;
+}
+
 function setupLazyThumbs(root) {
+  stopLazyThumbs();
   const imgs = [...(root || document).querySelectorAll("img[data-src]")];
   if (!imgs.length) return;
   if (!("IntersectionObserver" in window)) {
     imgs.forEach((img) => { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); });
     return;
   }
-  if (!thumbObserver) {
-    thumbObserver = new IntersectionObserver((entries) => {
-      for (const en of entries) {
-        if (!en.isIntersecting) continue;
-        const img = en.target;
-        const src = img.getAttribute("data-src");
-        if (src) { img.src = src; img.removeAttribute("data-src"); }
-        thumbObserver.unobserve(img);
-      }
-    }, { rootMargin: "1200px 0px" });
-  }
+  thumbObserver = new IntersectionObserver((entries, observer) => {
+    for (const { target: img, isIntersecting } of entries) {
+      if (!img.isConnected) { observer.unobserve(img); continue; }
+      if (!isIntersecting) continue;
+      const src = img.getAttribute("data-src");
+      if (src) { img.src = src; img.removeAttribute("data-src"); }
+      observer.unobserve(img);
+    }
+  }, { rootMargin: "1200px 0px" });
   imgs.forEach((img) => thumbObserver.observe(img));
 }
 
@@ -105,7 +109,7 @@ function publicUrl(value) {
   } catch { return ""; }
 }
 
-function cardHtml(m, idx) {
+function cardHtml(m, idx, catalogQuery = "") {
   const thumb = thumbUrl(m);
   const img = !thumb ? ""
     : ((idx || 0) < THUMB_EAGER_N
@@ -114,7 +118,8 @@ function cardHtml(m, idx) {
   const visual = thumb
     ? `<span class="thumb-box">${img}</span>`
     : `<span class="thumb-box ph-thumb" style="background-image:url('png/16to9.webp')"><span class="ph-text">${esc(m.name || m.uniqueName || "?")}</span></span>`;
-  return `<a class="mod-card" href="mod/${encodeURIComponent(m.uniqueName)}.html">
+  const context = catalogQuery ? "?" + new URLSearchParams({ catalog: catalogQuery }) : "";
+  return `<a class="mod-card" href="mod/${encodeURIComponent(m.uniqueName)}.html${esc(context)}">
     ${visual}
     <h3>${esc(m.name)}</h3>
     ${m.originalName && m.originalName !== m.name ? `<p class="catalog-original">${esc(m.originalName)}</p>` : ""}
@@ -143,7 +148,8 @@ function sortMods(mods, mode) {
     return copy.sort((a, b) => String(b.firstReleaseDate).localeCompare(String(a.firstReleaseDate)));
   }
   if (mode === "name") {
-    return copy.sort((a, b) => String(a.name).localeCompare(String(b.name), "zh-Hans-CN"));
+    const collator = new Intl.Collator(document.documentElement.lang || "zh-CN");
+    return copy.sort((a, b) => collator.compare(a.name, b.name));
   }
   if (mode === "popularNew") {
     const cutoff = Date.now() - 60 * 24 * 3600 * 1000;
@@ -351,13 +357,25 @@ function renderHome(mods) {
   ];
   featured.innerHTML = sections.map(([title, mode]) => {
     const items = sortMods(mods, mode).slice(0, 3);
-    return `<section><h2>${window.t ? t(title) : title}</h2><div class="grid">${items.map(cardHtml).join("")}</div></section>`;
+    return `<section><h2>${window.t ? t(title) : title}</h2><div class="grid">${items.map((mod, i) => cardHtml(mod, i)).join("")}</div></section>`;
   }).join("");
   setupAllThumbs(featured);
   setupLazyThumbs(featured);
 }
 
-let lastCatalogUrl = "mods.html";
+const catalogKeys = ["q", "type", "lang", "dlc", "sort"];
+
+function catalogParams(params) {
+  const selected = new URLSearchParams();
+  for (const [key, value] of params) if (catalogKeys.includes(key) && !selected.has(key)) selected.set(key, value);
+  return selected;
+}
+
+function catalogBackHref() {
+  const supplied = new URLSearchParams(location.search).get("catalog");
+  const query = catalogParams(new URLSearchParams(supplied || "")).toString();
+  return "mods.html" + (query ? "?" + query : "");
+}
 
 function renderList(mods) {
   const grid = document.getElementById("mod-grid");
@@ -407,7 +425,7 @@ function renderList(mods) {
       else url.searchParams.delete(key);
     }
     if (url.href !== location.href) history.replaceState(history.state, "", url);
-    lastCatalogUrl = "mods.html" + url.search;
+    const returnQuery = catalogParams(url.searchParams).toString();
     reset.hidden = !(search.value || tag || language.value || dlc.value || sort.value !== "installs");
     for (const button of chips.children) {
       const active = button.dataset.tag === tag;
@@ -426,7 +444,7 @@ function renderList(mods) {
     });
     const shown = sortMods(entries, sort.value);
     count.textContent = t("mods.count", { n: shown.length, m: mods.length });
-    grid.innerHTML = shown.map(cardHtml).join("") || `<p class="placeholder">${t("mods.none")}</p>`;
+    grid.innerHTML = shown.map((mod, i) => cardHtml(mod, i, returnQuery)).join("") || `<p class="placeholder">${t("mods.none")}</p>`;
     setupAllThumbs(grid);
     setupLazyThumbs(grid);
   }
@@ -452,13 +470,21 @@ async function fetchJson(url) {
   return resp.json();
 }
 
-// 先所选语言目录,404/缺失时回退官方英文(data/en/)——zh_cn 根目录即中文,无需第二跳
-async function fetchContent(name) {
-  const resp = await fetch(contentUrl(name));
-  if (resp.ok) return resp.json();
-  const respEn = await fetch("data/en/" + name + "?v=" + (window.DATA_V || ""));
-  if (respEn.ok) return respEn.json();
-  throw new Error("content 加载失败: " + name);
+// 所选语言请求、解析或校验失败时回退到官方英文数据。
+async function fetchContent(name, validate = () => true) {
+  const local = contentUrl(name);
+  const english = "data/en/" + name + "?v=" + (window.DATA_V || "");
+  let error;
+  for (const url of new Set([local, english])) {
+    try {
+      const data = await fetchJson(url);
+      if (validate(data)) return data;
+      error = new Error("数据格式不匹配: " + name);
+    } catch (err) {
+      error = err;
+    }
+  }
+  throw new Error("content 加载失败: " + name, { cause: error });
 }
 
 // ---- 按需翻译: 微软 Edge 免费端点(KISS Translator 同源实现,免鉴权,浏览器直连) ----
@@ -998,7 +1024,10 @@ function initShare(mod) {
   if (!btn) return;
   const label = btn.textContent;
   btn.addEventListener("click", async () => {
-    const url = location.href.split("#")[0];
+    const address = new URL(location.href);
+    address.hash = "";
+    address.searchParams.delete("catalog");
+    const url = address.href;
     const title = `${mod.name} — ${window.t ? t("site.name") : "星际拓荒 MOD 数据库"}`;
     if (navigator.share) {
       try { await navigator.share({ title, url }); return; } catch (e) { /* 取消或失败则走复制 */ }
@@ -1224,7 +1253,7 @@ function renderDetail(mods) {
   const repoOwner = repoParts.length >= 2 ? (repoParts[repoParts.length - 2] || "") : "";
   main.innerHTML = `
     <div class="detail">
-      <a class="link catalog-back" href="${esc(lastCatalogUrl)}">← ${t("detail.backList")}</a>
+      <a class="link catalog-back" href="${esc(catalogBackHref())}">← ${t("detail.backList")}</a>
       <h1>${esc(mod.name)}</h1>
       <div class="meta">${repoOwner ? `<a class="link" href="https://github.com/${esc(repoOwner)}" target="_blank" rel="noopener">@${esc(repoOwner)}</a>` : esc(mod.authorDisplay)} · v${esc(mod.version)} · ${window.t ? t("meta.downloads", { n: mod.downloadCount }) : esc(mod.downloadCount) + " 次下载"} · ${window.t ? t("meta.updatedAt", { d: esc((mod.latestReleaseDate || "").slice(0, 10)) }) : "更新于 " + esc((mod.latestReleaseDate || "").slice(0, 10))}</div>
       <div class="catalog-detail-grid">
@@ -1330,6 +1359,7 @@ let modsDataCache = null; // 数据跨导航复用, 无刷新切页不再重复�
 async function boot() {
   const seq = ++bootSeq;
   if (bootAbort) bootAbort.abort();
+  stopLazyThumbs();
   bootAbort = new AbortController();
   if (trendIO) { trendIO.disconnect(); trendIO = null; }
   initToTop(bootAbort.signal);
@@ -1347,7 +1377,6 @@ async function boot() {
         ? t("home.syncInfo", { t: ts, done: meta.zhDescriptions, total: meta.mods })
         : `数据同步于 ${ts} UTC · ${meta.zhDescriptions}/${meta.mods} 个简介已汉化`;
     }
-    if (!document.getElementById("mod-grid") && !document.getElementById("detail")) lastCatalogUrl = "mods.html";
     if (document.getElementById("featured")) renderHome(mods);
     else if (document.getElementById("jams")) renderJams(mods, bootAbort.signal);
     else if (document.getElementById("mod-grid")) renderList(mods);
@@ -1379,6 +1408,7 @@ document.addEventListener("DOMContentLoaded", () => { if (!window.Turbo) boot();
 
 // 快照清理: 动态注入的内容不进 Turbo 页面缓存, 避免返回时重复/残留
 document.addEventListener("turbo:before-cache", () => {
+  stopLazyThumbs();
   const tt = document.getElementById("to-top");
   if (tt) tt.remove();
   const g = document.getElementById("giscus");
