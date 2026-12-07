@@ -220,8 +220,8 @@
   "Artum.NomaiVRFoveated": {
     "name": {
       "en": "NomaiVR FFR",
-      "zh": "NomaiVR FFR",
-      "at": "2026-09-02T06:53:57.769354Z"
+      "zh": "NomaiVR 固定注视点渲染",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Uses HTC's FFR plugin to improve performance in NomaiVR on NVIDIA RTX cards",
@@ -322,8 +322,8 @@
   "xen.SignalsPlus": {
     "name": {
       "en": "Signals+",
-      "zh": "Signals+",
-      "at": "2026-09-02T06:56:21.773300Z"
+      "zh": "信号增强",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Implements unused/removed signals and Signalscope frequencies.",
@@ -339,8 +339,8 @@
   "Bwc9876.SaveEditor": {
     "name": {
       "en": "Save Editor",
-      "zh": "Save Editor",
-      "at": "2026-09-02T06:56:21.773300Z"
+      "zh": "存档编辑器",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod that allows you to edit your save file in Outer Wilds (spoilers for the base game)",
@@ -356,8 +356,8 @@
   "12090113.MeteorLaunching": {
     "name": {
       "en": "Meteor Launching",
-      "zh": "Meteor Launching",
-      "at": "2026-09-02T06:56:21.773300Z"
+      "zh": "陨石发射器",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Allows you to shoot meteors or marshmallows with middle mouse click (or the back button if enabled in the mod settings)",
@@ -373,8 +373,8 @@
   "Bwc9876.SlatePOV": {
     "name": {
       "en": "Slate Simulator",
-      "zh": "Slate Simulator",
-      "at": "2026-09-02T06:56:21.773300Z"
+      "zh": "斯莱特模拟器",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Play as everyone's favorite character!",
@@ -402,8 +402,8 @@
   "ErroneousCreationist.solarneighbourhood": {
     "name": {
       "en": "Solar Neighbourhood",
-      "zh": "Solar Neighbourhood",
-      "at": "2026-09-02T06:56:21.773300Z"
+      "zh": "邻近星系",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Adds in the local group of star systems as seen in the Echoes Of The Eye ending",
@@ -414,8 +414,8 @@
   "artificial.VanillaMainMenu": {
     "name": {
       "en": "Vanilla Main Menu",
-      "zh": "Vanilla Main Menu",
-      "at": "2026-09-02T06:56:21.773300Z"
+      "zh": "原版主菜单",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Removes the Echoes of the Eye subtitle and restores the main menu to its pre-1.0.8 glory.",
@@ -576,6 +576,11 @@
       "en": "Fixed an issue where the Mod Loader was pulling 2 audio files, one that exists, and one that is in the wrong directory.",
       "zh": "修复了一个问题，即模组加载器正在拉取2个音频文件，其中一个存在，另一个在错误的目录中。",
       "at": "2026-09-02T06:56:21.773300Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "鮟鱇鱼听见你时不再追赶，而是伴着一声夸张的音效盯着你，直到你离开。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "smallbug.MedleyOfPlanets": {
@@ -673,8 +678,8 @@
   "Vesper.ScoutStreaming": {
     "name": {
       "en": "ScoutStreaming",
-      "zh": "ScoutStreaming",
-      "at": "2026-09-02T07:00:20.403614Z"
+      "zh": "侦察兵画面直播",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Turns the scout's screenshot feature into a live video!",
@@ -690,8 +695,8 @@
   "Vesper.VespersAssortedOuterWildsShaders": {
     "name": {
       "en": "Vesper's Assorted OuterWilds Shaders",
-      "zh": "Vesper's Assorted OuterWilds Shaders",
-      "at": "2026-09-02T07:00:20.403614Z"
+      "zh": "Vesper 的星际拓荒着色器合集",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod containing all of the shaders I've created for Outer Wilds! ",
@@ -707,8 +712,8 @@
   "Vesper.OuterWildsMMO": {
     "name": {
       "en": "Outer Wilds Online",
-      "zh": "Outer Wilds Online",
-      "at": "2026-09-02T07:00:20.403614Z"
+      "zh": "星际拓荒在线版",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A deprecated Outer Wilds mmo experience, you probably want QSB instead!",
@@ -971,13 +976,18 @@
       "en": "* Added seed for random unity events setable.\r\n     * It will save the seed used to record a demo and use the same seed when playing it back\r\n     * You can now set a seed in tas files\r\n\r\n* Re added TAS files!",
       "zh": "添加了随机统一事件的种子。\n    * 它将保存用于录制演示的种子，并在回放时使用相同的种子\n    * 您现在可以在tas文件中设置种子",
       "at": "2026-09-02T07:00:20.403614Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "录制并回放游戏操作，支持保存和读取 .owdemo 文件、加载 TAS 脚本和设置随机种子。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "Locochoco.CelesteWilds": {
     "name": {
       "en": "Celeste Wilds",
-      "zh": "Celeste Wilds",
-      "at": "2026-09-02T07:00:20.403614Z"
+      "zh": "星际拓荒：蔚蓝式移动",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod which adds Celeste movement features to Outer Wilds",
@@ -1027,8 +1037,8 @@
   "Tlya.Hollodjustment": {
     "name": {
       "en": "Hollodjustment",
-      "zh": "Hollodjustment",
-      "at": "2026-09-02T07:00:20.403614Z"
+      "zh": "空心灯陨石调整",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An Outer Wilds mod that adjusts Hollow's Lantern's meteors. (Reupload of Trainzack's mod)",
@@ -1044,8 +1054,8 @@
   "JohnCorby.VanillaFix": {
     "name": {
       "en": "Vanilla Fix",
-      "zh": "Vanilla Fix",
-      "at": "2026-09-02T07:00:20.403614Z"
+      "zh": "原版问题修复",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Fixes some vanilla bugs in Outer Wilds",
@@ -1570,6 +1580,11 @@
       "en": "Update translation.\r\nDisable option to show character names in English.",
       "zh": "更新翻译。禁用显示英文名字选项。",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "将《星际拓荒》的简体中文文本替换为繁体中文。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "Classic.CozyShip": {
@@ -1577,6 +1592,11 @@
       "en": "Less Lonely Ship",
       "zh": "减少孤独的船",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "让朋友们出现在你的飞船里，旅程不再冷清。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "TerrificTrifid.VisibleQMs": {
@@ -2053,8 +2073,8 @@
   "MegaPiggy.OWRichPresence": {
     "name": {
       "en": "Discord Rich Presence",
-      "zh": "Discord Rich Presence",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "Discord 游戏状态展示",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Adds discord rich presence to Outer Wilds",
@@ -2337,8 +2357,8 @@
   "Astien.OWBhaptics": {
     "name": {
       "en": "Bhaptics Outer Wilds",
-      "zh": "Bhaptics Outer Wilds",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒 bHaptics 支持",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Bhaptics integration for outer wilds",
@@ -2361,6 +2381,11 @@
       "en": "Update manifest.json\n\nAdds tags to the mod",
       "zh": "更新manifest.json",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "《新地平线》扩展，新增一颗外观类似游戏主菜单背景的流浪行星，可以闲逛，也藏着一个小彩蛋。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "TheLoreExplorer.GreenJetpack": {
@@ -2373,6 +2398,11 @@
       "en": "Updates the flame color back to orange when the jetpack \"runs of of the dlc fuel\"!\r\n\r\n",
       "zh": "当喷射背包'用完dlc燃料'时，将火焰颜色更新回橙色！",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "用陌生人号的燃料罐为喷气背包补给后，喷出的火焰会变成绿色。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "xen.SecretSettings": {
@@ -2560,13 +2590,13 @@
   "FunkyShoeMan.TheWildsExtended": {
     "name": {
       "en": "The Wilds: Extended",
-      "zh": "The Wilds: Extended",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒：原版扩展",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Silly NH Addon to add content to the current base game (made with love and care by me and #nh-addon-discussion) (xen carried)",
-      "zh": "Silly NH Addon to add content to the current base game (made with love and care by me and #nh-addon-discussion) (xen carried)",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "为原版游戏增添内容的《新地平线》扩展，由作者与 #nh-addon-discussion 社区一起制作；xen 贡献良多。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "latestReleaseDescription": {
       "en": "Satorena path mistake\n\ni forgot to update texture paths since i put the textures in a another folder",
@@ -2577,8 +2607,8 @@
   "xen.Dreamstalker": {
     "name": {
       "en": "Escape the Dreamstalker",
-      "zh": "Escape the Dreamstalker",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "逃离梦境追猎者",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A short spooky mod for Outer Wilds. Translations: EN, RU, ZH",
@@ -2601,13 +2631,18 @@
       "en": "This time versioning should work....maybe",
       "zh": "这次版本控制应该能工作……也许",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "按键盘上的 U 键可触发飞船自毁。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "FunkyShoeMan.ErnestoTakeover": {
     "name": {
       "en": "Ernesto Takeover",
-      "zh": "Ernesto Takeover",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "埃内斯托接管",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Ernesto is Everywhere (Do NOT use with any mods that modify base game planets)",
@@ -2744,8 +2779,8 @@
   "Locochoco.KSPShips": {
     "name": {
       "en": "Kerbal Space Ventures",
-      "zh": "Kerbal Space Ventures",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "坎巴拉太空探险",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Addon for shipyard which reads .craft KSP files into the game Outer Wilds",
@@ -2875,8 +2910,8 @@
   "Pau318.OuterPictures": {
     "name": {
       "en": "Outer Pictures",
-      "zh": "Outer Pictures",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际影集",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An Outer Wilds mod to print your pictures from the probe camera to your computer",
@@ -2892,8 +2927,8 @@
   "GrimLala.SpeedTools": {
     "name": {
       "en": "SpeedTools",
-      "zh": "SpeedTools",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "SpeedTools 速通练习工具",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "a mod to assist with learning Outer Wilds speedruns",
@@ -3025,6 +3060,11 @@
       "en": "Funny Noises",
       "zh": "有趣的噪音",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "替换部分游戏音效，包括驾驶舱弹射、侦察兵发射和超新星爆炸。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "FusionFlux.ProudHearthians": {
@@ -3132,8 +3172,8 @@
   "Multiverse.Brightdusk": {
     "name": {
       "en": "Brightdusk",
-      "zh": "Brightdusk",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "暮光星",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A new planet appears in the Solar System near Brittle Hollow for you to explore!",
@@ -3149,8 +3189,8 @@
   "O32.TimeDialator": {
     "name": {
       "en": "Time Dialator",
-      "zh": "Time Dialator",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "时间膨胀",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Story mod about a strange solar system with a strange property...",
@@ -3166,8 +3206,8 @@
   "Cleric.ScavengerHunt": {
     "name": {
       "en": "OW Ventures Scavenger Hunt",
-      "zh": "OW Ventures Scavenger Hunt",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒探险队寻宝",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Can you solve the first Outer Wilds Ventures Onboarding Scavenger Hunt?",
@@ -3183,8 +3223,8 @@
   "Hawkbar.ArcanumAdrift": {
     "name": {
       "en": "Arcanum Adrift",
-      "zh": "Arcanum Adrift",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "漂流秘闻",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A Nomai wall in the Timber Hearth Observatory speaks of a strange Nomai spacecraft.",
@@ -3200,8 +3240,8 @@
   "smallbug.NHJam1": {
     "name": {
       "en": "The Machine",
-      "zh": "The Machine",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "机器",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A story mod for Outer Wilds set in a new solar system.",
@@ -3212,8 +3252,8 @@
   "artificialparanoia.Divergence": {
     "name": {
       "en": "Divergence",
-      "zh": "Divergence",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "分歧",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "There is more to explore here. A short story mod for Outer Wilds.",
@@ -3527,6 +3567,11 @@
       "en": "- Fixes for the pause menu based ready up UI. https://github.com/BUNN1E5/QSBGameModes/pull/13\r\n> Thanks [jerejoensuu](https://github.com/jerejoensuu) for the fixes! ",
       "zh": "- 暂停菜单的ready up UI修复。 https://github.com/BUNN1E5/QSBGameModes/pull/13\n> 感谢 [jerejoensuu](https://github.com/jerejoensuu) 提供的修复！",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "为《量子空间伙伴》联机模组添加游戏模式，现可游玩感染模式。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "TerrificTrifid.ShipBallpit": {
@@ -3782,8 +3827,8 @@
   "GoldenCrepe.OuterWildsKazoo": {
     "name": {
       "en": "Outer Wilds Kazoo",
-      "zh": "Outer Wilds Kazoo",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒卡祖笛版",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod that replaces all of the music with handcrafted kazoo counterparts. Special thanks to Vio for basically teaching me C#",
@@ -3799,8 +3844,8 @@
   "_nebula.QSBMultipleShips": {
     "name": {
       "en": "QSB Multiple Ships",
-      "zh": "QSB Multiple Ships",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "QSB 独立飞船",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An addon for QSB that makes each player have their own ship.",
@@ -3816,8 +3861,8 @@
   "NomaiGrandPrix": {
     "name": {
       "en": "Nomai Grand Prix",
-      "zh": "Nomai Grand Prix",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "挪麦大奖赛",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "random shipless speedrun generator for Outer Wilds",
@@ -3833,8 +3878,8 @@
   "coderCleric.Mindscapes": {
     "name": {
       "en": "Mindscapes",
-      "zh": "Mindscapes",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "心境探访",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Visit the minds of others in the hopes of getting them to evacuate from their imminent doom.",
@@ -3850,8 +3895,8 @@
   "Turtle.FunDayOff": {
     "name": {
       "en": "Ernesto's Fun Day Off!",
-      "zh": "Ernesto's Fun Day Off!",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "埃内斯托的欢乐休假日！",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "2023 Mod Jam Participant. Can you find and escape Ernesto's FUN Dungeon? Made in only 2 days.",
@@ -4003,8 +4048,8 @@
   "Chaxiraxi.DebugHUD": {
     "name": {
       "en": "DebugHUD",
-      "zh": "DebugHUD",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "调试界面",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An Outer Wilds mod that brings back the Debug HUD disabled by the devs before publishing the game",
@@ -4015,8 +4060,8 @@
   "_nebula.QSBTTS": {
     "name": {
       "en": "QSB TTS",
-      "zh": "QSB TTS",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "QSB 语音朗读",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Outer Wilds provides a realistic simulation of life in outer space.",
@@ -4032,8 +4077,8 @@
   "FancyFurret.LoreTracker": {
     "name": {
       "en": "Lore Tracker",
-      "zh": "Lore Tracker",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "剧情线索追踪",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Outer Wilds mod that keeps track of seen and unseen lore across game sessions, highlighting new content in purple for easy identification.",
@@ -4061,8 +4106,8 @@
   "SBtT.CameraShake": {
     "name": {
       "en": "Camera Shake",
-      "zh": "Camera Shake",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "镜头震动",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "This mod adds some camera shakage to various parts of the game.",
@@ -4078,8 +4123,8 @@
   "MoonstoneStudios.SillyFilters": {
     "name": {
       "en": "Silly Filters",
-      "zh": "Silly Filters",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "搞怪滤镜",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An Outer Wilds mod that adds silly filters/overlays to scout images.",
@@ -4466,6 +4511,11 @@
       "en": "Symbiosis if it were good\r\n(Fixed compatibility issues due to asset bundle names, alongside bloated file size)",
       "zh": "如果共生是好的\n(修复了由于资源包名称导致的兼容性问题，以及臃肿的文件大小)",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "Bird 为 2024 年《星际拓荒》模组创作赛制作的故事模组，以“社区”为主题。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "Owen_013.TrippingAndClumsiness": {
@@ -4478,6 +4528,11 @@
       "en": "Brings back the strange features from Hiker's Mod v1.6.5!\r\n\r\nFeatures:\r\n- Trip randomly\r\n- Get yeeted by the scout launcher\r\n- Have the jetpack booster pull an Uno reverse card on you\r\n- Trip when you get a boo-boo",
       "zh": "带来了Hiker's Mod v1.6.5中的奇怪特性！\n特性：\n- 随机绊倒\n- 被侦察发射器弹出\n- 喷气背包助推器在你身上玩了一个Uno逆转牌\n- 摔跤时绊倒",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "加入随机绊倒、侦察兵发射器反冲、喷气背包助推反向等搞怪效果。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "orclecle.PickUpChert": {
@@ -4733,8 +4788,8 @@
   "xen.EyeHelper": {
     "name": {
       "en": "Debug Eye Helper",
-      "zh": "Debug Eye Helper",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "宇宙之眼调试助手",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Adds pause menu options to instantly go to and from the Eye of the Universe. Useful if you're making a mod set at the Eye.",
@@ -4750,8 +4805,8 @@
   "xen-42.SandControl": {
     "name": {
       "en": "Sand Control",
-      "zh": "Sand Control",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "沙量控制",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Allows the player to set the sand levels on the Hourglass Twins and toggle the funnel.",
@@ -4767,8 +4822,8 @@
   "xen-42.ModJam3All": {
     "name": {
       "en": "Every Jam 3 Mod",
-      "zh": "Every Jam 3 Mod",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "第三届模组创作赛合集",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod that enables all Jam 3 Mods at once, for when you're too lazy to manually enable all of them.",
@@ -4779,8 +4834,8 @@
   "atk.ObtuseClues": {
     "name": {
       "en": "Clues for The Obtuse",
-      "zh": "The Obtuse Clues",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "晦涩谜题提示",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod that adds clues to improve obscure puzzles in the basegame and DLC",
@@ -4791,8 +4846,8 @@
   "atk.Hoarder": {
     "name": {
       "en": "Hoarder's Ship",
-      "zh": "Hoarder's Ship",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "囤货飞船",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod that lets you keep and hoard items in your ship",
@@ -4803,8 +4858,8 @@
   "Samster68.HearthianGolf": {
     "name": {
       "en": "Hearthian Golf The Front Nine",
-      "zh": "Hearthian Golf The Front Nine",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "哈斯人高尔夫：前九洞",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Outer Wilds mod where you hit the green.",
@@ -4820,8 +4875,8 @@
   "Dim0v.OWUkrainian": {
     "name": {
       "en": "OWUkrainian",
-      "zh": "OWUkrainian",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒乌克兰语本地化",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Ukrainian localization for Outer Wilds",
@@ -4861,6 +4916,11 @@
       "en": "First release",
       "zh": "首次发布",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "让站在船舱里的玩家随飞船一同加速，避免在自动驾驶推进时四处滑动。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "almaz5200.EskerIceCream": {
@@ -4868,6 +4928,11 @@
       "en": "Esker Ice Cream",
       "zh": "埃斯科冰淇淋",
       "at": "2026-09-02T07:02:17.685998Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "在埃斯科住处的补给旁放上一盒冰淇淋。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "NineMeowz.CruncyMarshmallows": {
@@ -5446,8 +5511,8 @@
   "pikpik_carrot.Portal2Skinpack": {
     "name": {
       "en": "Portal 2 Skinpack",
-      "zh": "Portal 2 Skinpack",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "传送门 2 皮肤包",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Adds Chell, ATLAS and P-body from Portal 2 as skins",
@@ -5497,8 +5562,8 @@
   "pikpik_carrot.TF2Skins": {
     "name": {
       "en": "Team Fortress 2 Skinpack",
-      "zh": "Team Fortress 2 Skinpack",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "军团要塞 2 皮肤包",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Adds the Team Fortress 2 Mercenaries as skins",
@@ -5815,13 +5880,13 @@
   "Ender.Beryl.BrightSpark": {
     "name": {
       "en": "Bright Spark",
-      "zh": "Bright Spark",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "耀眼火花",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Outer Wilds Modding Jam Project",
-      "zh": "Outer Wilds Modding Jam Project",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "《星际拓荒》模组创作赛参赛作品。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "latestReleaseDescription": {
       "en": "Should be the actual release without immediate breaking issues this go around!\r\n\r\n(...and as a zip, too!)",
@@ -5866,8 +5931,8 @@
   "xen42.ModJam5Part1": {
     "name": {
       "en": "Mod Jam 5 (A-Side)",
-      "zh": "Mod Jam 5 (A-Side)",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "第五届模组创作赛合集（A 面）",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod that enables half of all Jam 5 mods at once. Enable the B-side too - if your computer can handle it!",
@@ -5878,8 +5943,8 @@
   "xen42.ModJam5Part2": {
     "name": {
       "en": "Mod Jam 5 (B-Side)",
-      "zh": "Mod Jam 5 (B-Side)",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "第五届模组创作赛合集（B 面）",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod that enables half of all Jam 5 mods at once. Enable the A-side too - if your computer can handle it!",
@@ -5890,8 +5955,8 @@
   "xen.TalkToPrisoner": {
     "name": {
       "en": "Talk To Prisoner",
-      "zh": "Talk To Prisoner",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "与囚徒交谈",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Let's you talk to the Prisoner to learn all the secrets of the universe! Very serious and good.",
@@ -5902,8 +5967,8 @@
   "DragonflyL5.OWCHTfix": {
     "name": {
       "en": "Outer Wilds Chinese Translation Fixed",
-      "zh": "Outer Wilds Chinese Translation Fixed",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒中文译文修订",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "a (mostly) improved Chinese translation mod",
@@ -5919,8 +5984,8 @@
   "LeCreepyboy.SummonShip": {
     "name": {
       "en": "Summon Ship",
-      "zh": "Summon Ship",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "召唤飞船",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An Outer Wilds Mod which allows the player to summon the ship to their location",
@@ -6360,8 +6425,8 @@
   "CheeseRunner1.CheeseTools": {
     "name": {
       "en": "CheeseTools",
-      "zh": "CheeseTools",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "CheeseTools 速通工具",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "The newest mod for practicing Outer Wilds speedrunning",
@@ -6423,8 +6488,8 @@
   "Ki_ii.owSubtitlesMod": {
     "name": {
       "en": "owSubtitleMod",
-      "zh": "owSubtitleMod",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "星际拓荒字幕模组",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod that adds subtitles (crudely) to outer wilds",
@@ -6440,8 +6505,8 @@
   "SputnikSoyuz.modthatclosesthegamewhenitopens": {
     "name": {
       "en": "modthatclosesthegamewhenitopens",
-      "zh": "modthatclosesthegamewhenitopens",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "一打开就关闭游戏的模组",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod that closes the game when it opens.",
@@ -6474,8 +6539,8 @@
   "Solec.GaleGuy": {
     "name": {
       "en": "Gale Giant: The Deeps Return",
-      "zh": "Gale Giant: The Deeps Return",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "风暴巨星：深海归来",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "The return of the doomed",
@@ -6525,8 +6590,8 @@
   "LeeSpork.Jam6": {
     "name": {
       "en": "Bruce Saves the Worlds",
-      "zh": "Bruce Saves the Worlds",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "布鲁斯拯救诸星",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Can you help Bruce save his home planet? Also, Bruce. Also, his home planet. LeeSpork's entry for the 6th Outer Wilds mod jam.",
@@ -6542,8 +6607,8 @@
   "dokaloop.SunProofHotshotReadout": {
     "name": {
       "en": "Sun-Proof Hotshot Readout",
-      "zh": "Sun-Proof Hotshot Readout",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "抗眩光锁定读数",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Make the lock-on distance/velocity readout readable against the sun. Custom colors, outlines, range tiers, and a bloom toggle.",
@@ -6576,8 +6641,8 @@
   "RiddleMajor.No_Time_To_Waste": {
     "name": {
       "en": "No Time To Waste!",
-      "zh": "No Time To Waste!",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "刻不容缓！",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A short Outer Wilds mod for jam 6 about a system out of time. Our first mod made by a team of only 2 people, so please excuse any bugs and have fun!",
@@ -6593,8 +6658,8 @@
   "GameWyrm.HotelPenumbra": {
     "name": {
       "en": "Hotel Penumbra",
-      "zh": "Hotel Penumbra",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "半影旅馆",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "At the end of time, you managed to barely make your reservation.",
@@ -6763,8 +6828,8 @@
   "Locochoco.FreeCamMod": {
     "name": {
       "en": "Free Cam Mod",
-      "zh": "Free Cam Mod",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "自由镜头",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod for Outer Wilds Alpha that adds a free cam to it",
@@ -6780,8 +6845,8 @@
   "Locochoco.ProbeGrapple": {
     "name": {
       "en": "Probe Grapple",
-      "zh": "Probe Grapple",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "侦察兵抓钩",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Mod for the Alpha Outer Wilds version 1.2 that adds a grapple rope to the game",
@@ -6797,8 +6862,8 @@
   "Locochoco.CoolerBottomCams": {
     "name": {
       "en": "Cooler Bottom Cams",
-      "zh": "Cooler Bottom Cams",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "着陆摄像头显示屏",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod that adds a screen for the landing camera for Outer Wilds Alpha",
@@ -6814,8 +6879,8 @@
   "Locochoco.EnhancedMallows": {
     "name": {
       "en": "Enhanced Mallows",
-      "zh": "Enhanced Mallows",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "棉花糖燃烧效果增强",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "A mod that makes the marshmallow shrink when on fire",
@@ -6831,8 +6896,8 @@
   "MegaPiggy.AutomaticLaunchCodes": {
     "name": {
       "en": "Automatic Launch Codes",
-      "zh": "Automatic Launch Codes",
-      "at": "2026-09-02T07:02:17.685998Z"
+      "zh": "自动发射密码",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "Makes it don't have to go to the observatory to get the launch codes, and activates the launch terminal for you.",
@@ -7013,8 +7078,8 @@
   "MillieRose.OWMixedInput": {
     "name": {
       "en": "OWMixedInput",
-      "zh": "OWMixedInput",
-      "at": "2026-09-15T07:24:52.020204Z"
+      "zh": "星际拓荒混合输入",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     },
     "description": {
       "en": "An input system rewrite for Outer Wilds.",
@@ -7088,6 +7153,11 @@
       "en": "A random line of the Bee Movie has a 1/10 chance of replacing nomai text. ",
       "zh": "《蜜蜂总动员》的随机一句台词有 1/10 的几率替换挪麦文本。",
       "at": "2026-12-07T01:25:08.623224Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "挪麦文本有十分之一的概率被换成《蜜蜂总动员》中的一句随机台词。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "23fallout.BodySnatch": {
@@ -7100,6 +7170,11 @@
       "en": "Mod for snatching the bodies of your victims.\r\n Beta for this mod, please do let me know of any advice any of you guys have. Fixes for currently known issues* will be released later. \r\n \r\n * Known issues are:\r\n 1. Size issues with NPC's sitting down. \r\n 2. Size issues with spinel for some reason\r\n 3. You may sometimes be launched in a direction or clip into the ground at random",
       "zh": "一个夺取你受害者身体的模组。\n这个模组的 Beta 版本，请告诉我你们任何的建议。目前已知问题的修复* 将会在之后发布。\n\n* 已知问题是：\n 1. 坐着的 NPC 尺寸问题。\n 2. 红铜矿的尺寸问题（原因不明）\n 3. 你可能会被随机弹飞或撞到地面",
       "at": "2026-12-07T01:25:08.623224Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "让你夺取其他角色的身体。当前为测试版，可能出现角色尺寸异常、意外弹飞或穿模。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "23fallout.UnfortunatelyTimedCannon": {
@@ -7136,6 +7211,11 @@
       "en": "Mouse Fix",
       "zh": "鼠标修复",
       "at": "2026-12-07T01:25:08.623224Z"
+    },
+    "description": {
+      "en": "",
+      "zh": "修复鼠标输入，让镜头每帧处理鼠标移动，在高刷新率下转动视角更顺滑。",
+      "at": "2026-12-07T09:24:13.686011+00:00"
     }
   },
   "SairajLoke.Orbiter": {
