@@ -86,14 +86,14 @@
     ]
   },
   "Raicuparta.NomaiVR": {
-    "repoUpdatedAt": "2026-10-14T04:35:31Z",
+    "repoUpdatedAt": "2026-11-28T19:30:42Z",
     "releases": [
       {
         "tag": "2.10.1-pre",
         "name": "NomaiVR-2.10.1-pre",
         "date": "2025-03-02",
         "body": "This release doesn't disable keyboard inputs, like normal NomaiVR does. You need to repair the game before installing this release.\r\n\r\nA side effect of this change is that the ending of the game (after the credits) has really bad performance. So if you're gonna finish the game, don't use this.",
-        "bodyZh": "此版本不会禁用键盘输入，就像正常的挪麦VR一样。你需要在安装此版本之前修复游戏。\n\n此更改的一个副作用是，游戏结束（片尾之后）的性能非常差。所以如果你打算完成游戏，不要使用此版本。",
+        "bodyZh": "这次更新不会禁用键盘输入，就像正常的 NomaiVR 一样。你需要在安装这次更新之前修复游戏。\n\n这个变化的副作用是游戏结束（片尾之后）的性能非常差。所以如果你打算完成游戏，不要使用这个。",
         "zipUrl": "https://github.com/Raicuparta/nomai-vr/releases/download/2.10.1-pre/Raicuparta.NomaiVR.zip",
         "releaseUrl": "https://github.com/Raicuparta/nomai-vr/releases/tag/2.10.1-pre"
       },
@@ -102,7 +102,7 @@
         "name": "NomaiVR-2.10.0",
         "date": "2025-03-02",
         "body": "Thank you to [mobiusteapot](https://github.com/mobiusteapot) for this update.\r\n- What year is it?\r\n- Do people still play VR?\r\n- What's even the point.\r\n- This was supposed to be my big break.\r\n- Would she still be alive?\r\n- Added snap turn option. 🕹️\r\n- They called me a coward.\r\n- Could I have made a difference?",
-        "bodyZh": "感谢[mobiusteapot](https://github.com/mobiusteapot)提供此次更新。\n- 现在是哪一年？\n- 人们还在玩VR吗？\n- 这还有什么意义。\n- 这本该是我的大突破。\n- 她还会活着吗？\n- 增加了瞬移转向选项。 🕹️\n- 他们称我为懦夫。\n- 我能有所改变吗？",
+        "bodyZh": "感谢[mobiusteapot](https://github.com/mobiusteapot)提供此次更新。\n- 现在是哪一年？\n- 人们还在玩VR吗？\n- 这还有什么意义。\n- 这本该是我的大突破。\n- 她还会活着吗？\n- 添加了瞬移转向选项。 🕹️\n- 他们称我为懦夫。\n- 我能有所改变吗？",
         "zipUrl": "https://github.com/Raicuparta/nomai-vr/releases/download/2.10.0/Raicuparta.NomaiVR.zip",
         "releaseUrl": "https://github.com/Raicuparta/nomai-vr/releases/tag/2.10.0"
       },
@@ -120,7 +120,7 @@
         "name": "NomaiVR-2.9.3-pre",
         "date": "2023-01-23",
         "body": "This release doesn't disable keyboard inputs, like normal NomaiVR does. You need to repair the game before installing this release.\r\n\r\nA side effect of this change is that the ending of the game (after the credits) has really bad performance. So if you're gonna finish the game, don't use this.",
-        "bodyZh": "这次更新不会禁用键盘输入，就像正常的 NomaiVR 一样。你需要在安装这次更新之前修复游戏。\n\n这个变化的副作用是，游戏结束（片尾之后）的性能非常差。所以如果你打算完成游戏，不要使用这个。",
+        "bodyZh": "这次更新不会禁用键盘输入，就像正常的 NomaiVR 一样。你需要在安装这次更新之前修复游戏。\n\n这个变化的副作用是游戏结束（片尾之后）的性能非常差。所以如果你打算完成游戏，不要使用这个。",
         "zipUrl": "https://github.com/Raicuparta/nomai-vr/releases/download/2.9.3-pre/Raicuparta.NomaiVR.zip",
         "releaseUrl": "https://github.com/Raicuparta/nomai-vr/releases/tag/2.9.3-pre"
       },
@@ -181,7 +181,7 @@
     ]
   },
   "Raicuparta.QuantumSpaceBuddies": {
-    "repoUpdatedAt": "2026-10-13T12:22:51Z",
+    "repoUpdatedAt": "2026-12-05T14:04:33Z",
     "releases": [
       {
         "tag": "v1.5.1",
@@ -329,13 +329,14 @@
     ]
   },
   "misternebula.FreeCam": {
-    "repoUpdatedAt": "2026-05-06T13:32:41Z",
+    "repoUpdatedAt": "2026-11-13T20:25:43Z",
     "releases": [
       {
         "tag": "v2.9.0",
         "name": "Version 2.9.0",
         "date": "2024-06-11",
         "body": "- Updated for Patch 15 (thanks MegaPiggy!)",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.9.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.9.0"
       },
@@ -344,6 +345,7 @@
         "name": "Version 2.8.0",
         "date": "2024-04-25",
         "body": "- Default move speed is now faster, move speed now also affects rotation speed\r\n- Can move the camera up and down now\r\n\r\nThanks MegaPiggy and zhuyifei1999 for the PRs",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.8.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.8.0"
       },
@@ -352,6 +354,7 @@
         "name": "Version 2.7.0",
         "date": "2023-09-27",
         "body": "- Fixed issues caused by Patch 14",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.7.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.7.0"
       },
@@ -360,6 +363,7 @@
         "name": "2.6.0",
         "date": "2022-10-04",
         "body": "## Features:\r\n- Added on-screen prompts for all controls (can be hidden in the options menu)\r\n- Added new key (\") to toggle hiding the HUD (good for screenshots!)\r\n\r\n## Fixes:\r\n- Removed helmet toggle key since it does nothing now (CCU handles this).\r\n- Fixed a bug which locked your controls if you used FreeCam while in a projection pool.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.6.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.6.0"
       },
@@ -368,6 +372,7 @@
         "name": "2.5.0",
         "date": "2022-09-17",
         "body": "- Updated for Patch 13.\r\n- Fixed input bug when entering the map.\r\n- Now using CCU, and not using my stinky input manager.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.5.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.5.0"
       },
@@ -376,6 +381,7 @@
         "name": "Add togglable flashlight + refactor",
         "date": "2022-04-23",
         "body": "- Added togglable flashlight.\r\n- Allowed switching FOV, enabling/disabling launcher without having to restart the scene.\r\n- Parent to player by default (NH compatibility)\r\n- Refactored project set-up to reflect the current template.\r\n- Stopped using flashlight event to initialize the camera.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.4.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.4.0"
       },
@@ -384,6 +390,7 @@
         "name": "Add variable movement speed and keyboard controls.",
         "date": "2022-03-05",
         "body": "",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.3.0/misternebula.FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.3.0"
       },
@@ -392,6 +399,7 @@
         "name": "OWML 2.0.0 support",
         "date": "2021-10-12",
         "body": "Added support for OWML 2.0.0 (and Outer Wilds 1.1.10)",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v2.2.0/FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v2.2.0"
       },
@@ -400,6 +408,7 @@
         "name": "Added postprocessing effects to camera",
         "date": "2020-07-16",
         "body": "",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v1.2.0/FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v1.2.0"
       },
@@ -408,6 +417,7 @@
         "name": "Added dependency tag for input handler",
         "date": "2020-07-02",
         "body": "- Added dependency tag for input handler",
+        "bodyZh": "",
         "zipUrl": "https://github.com/misternebula/FreeCam/releases/download/v1.1.1/FreeCam.zip",
         "releaseUrl": "https://github.com/misternebula/FreeCam/releases/tag/v1.1.1"
       }
@@ -1863,14 +1873,14 @@
     ]
   },
   "xen.NewHorizons": {
-    "repoUpdatedAt": "2026-10-13T00:25:24Z",
+    "repoUpdatedAt": "2026-12-05T14:04:47Z",
     "releases": [
       {
         "tag": "v1.29.9",
         "name": "Version 1.29.9",
         "date": "2026-08-24",
         "body": "## Bug fixes\r\n\r\n- Fixed that warping to Timber Hearth has you trapped inside the ship sometimes\r\n- Made fuel tank props scaleable\r\n- Added SearchUtilities.Find to the API\r\n- Fixed a possible NRE in SearchUtilities.Find (caused Astral Codec travel music to break)\r\n- Fixed Title screen shows white square if you do not have the DLC installed #1167\r\n- Maybe fixed player suffocating when startInShip is true\r\n \r\n\r\n**Generated From PR: https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1168**",
-        "bodyZh": "## 错误修复\n\n- 修复了有时传送至木炉星会困在飞船内的问题\n- 使燃料箱道具可缩放\n- 向API添加了SearchUtilities.Find\n- 修复了SearchUtilities.Find中可能的空引用异常（导致天体编解码器旅行音乐失效）\n- 修复了如果未安装DLC，标题屏幕显示白色方块的问题 #1167\n- 可能修复了当startInShip为true时玩家窒息的问题\n\n**由PR生成：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1168**",
+        "bodyZh": "## 错误修复\n\n- 修复了有时传送至木炉星会困在飞船内的bug\n- 使燃料箱道具可缩放\n- 向API添加了SearchUtilities.Find\n- 修复了SearchUtilities.Find中可能的空引用异常（导致天体编解码器旅行音乐失效）\n- 修复了若未安装DLC，标题屏幕显示白色方块的bug #1167\n- 可能修复了当startInShip为true时玩家窒息的问题\n\n**由PR生成：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1168**",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/download/v1.29.9/xen.NewHorizons.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/tag/v1.29.9"
       },
@@ -1879,7 +1889,7 @@
         "name": "Version 1.29.8",
         "date": "2026-08-04",
         "body": "## Minor features\r\n\r\n- Added `spawnInShip` setting to player spawn points.\r\n\r\n## Improvements\r\n\r\n- Debug raycaster now supports rebinds and turns off when the game is paused.\r\n\r\n \r\n\r\n**Generated From PR: https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1160**",
-        "bodyZh": "## 小功能\n\n- 为玩家出生点添加了`spawnInShip`设置。\n\n## 改进\n\n- 调试射线投射器现在支持重新绑定，并在游戏暂停时关闭。\n\n \n\n**来自PR的生成：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1160**",
+        "bodyZh": "## 小功能\n\n- 为玩家出生点添加了`spawnInShip`设置。\n\n## 改进\n\n- 调试射线投射器现在支持重新绑定，并在游戏暂停时关闭。\n\n \n\n**由 PR 生成：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1160**",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/download/v1.29.8/xen.NewHorizons.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/tag/v1.29.8"
       },
@@ -1888,7 +1898,7 @@
         "name": "Version 1.29.7",
         "date": "2026-08-02",
         "body": "## Bug fixes\r\n\r\n- Log errors and prevent users from creating NHItems with the WarpCore type, as those must extend the WarpCoreItem class and should be done with custom code. #1121 \r\n- Fixed an issue when reloading configs while having preloaded bundles. #1101 and #1130.\r\n- Fixed an issue where the wrong GhostBird prefab could be taken by a detail. When failing to find an object by path, SearchUtilities now checks for an object with the correct name and correct parent name. Fixes #1136.\r\n- Fixed the AWC in the Vessel vanishing sometimes when warping back from DB. Fixes #1057.\r\n- Fix supernova scaling improperly depending on chosen speed. Fixes #1150.\r\n\r\n## Documentation\r\n- Recommended prefixing ship log fact/entry IDs and dialogue condition IDs with the name of your mod to prevent possible incompatibility issues. #1087\r\n- Documented recommended cloak sizes (at least x6 the size of the planet) #1089\r\n \r\n\r\n**Generated From PR: https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1159**",
-        "bodyZh": "## 错误修复\r\n\r\n- 记录错误并阻止用户创建类型为WarpCore的NHItems，因为这些必须扩展WarpCoreItem类，并且应该使用自定义代码完成。 #1121 \r\n- 修复了在加载预加载包时重新加载配置时的问题。 #1101 和 #1130。\r\n- 修复了一个问题，即当通过路径查找对象失败时，某个细节可能会获取到错误的GhostBird预制件。现在，SearchUtilities在查找对象失败时会检查具有正确名称和正确父名称的对象。修复 #1136。\r\n- 修复了在从DB传送回船体时AWC有时会消失的问题。修复 #1057。\r\n- 修复超新星缩放不正确的问题，具体取决于所选速度。修复 #1150。\r\n\r\n## 文档说明\r\n- 建议在飞船日志事实/条目ID和对话条件ID前加上您的模组的名称，以防止可能的不兼容问题。 #1087\r\n- 记录了推荐的隐形衣尺寸（至少是行星大小的6倍） #1089\r\n \r\n\r\n**生成自PR: https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1159**",
+        "bodyZh": "## 错误修复\n\n- 记录错误并阻止用户创建类型为WarpCore的NHItems，因为这些必须扩展WarpCoreItem类，并且应该使用自定义代码完成。 #1121 \n- 修复了在加载预加载包时重新加载配置时的问题。 #1101 和 #1130。\n- 修复了一个问题，即当通过路径查找对象失败时，某个细节可能会获取到错误的GhostBird预制件。现在，SearchUtilities在查找对象失败时会检查具有正确名称和正确父名称的对象。修复 #1136。\n- 修复了在从DB传送回飞船时，AWC有时会消失的问题。修复 #1057。\n- 修复超新星缩放不正确的问题，具体取决于所选速度。修复 #1150。\n\n## 文档说明\n- 建议在飞船日志事实/条目ID和对话条件ID前加上你的模组的名称，以防止可能的不兼容问题。 #1087\n- 记录了推荐的隐形衣尺寸（至少是行星大小的6倍） #1089\n \n\n**来自PR：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1159**",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/download/v1.29.7/xen.NewHorizons.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/tag/v1.29.7"
       },
@@ -1897,7 +1907,7 @@
         "name": "Version 1.29.6",
         "date": "2026-08-01",
         "body": "## Improvements\r\n\r\n- Nomai text made in Unity and loaded through an asset bundle will now be properly translated as if NH had made it itself.\r\n- Removed \"Failed to locate ship log fact\" error spam when loading custom systems\r\n- Nomai shuttle return warp rotation now faces the walkway (Fixes #1153)\r\n\r\n## Bug fixes\r\n\r\n- Debug raycast now prints with decimal points regardless of PC language (Fixes #1155, #1154)\r\n \r\n\r\n**Generated From PR: https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1157**",
-        "bodyZh": "## 改进\n\n- 通过资源包加载的Unity制作的挪麦文本现在将像NH自己制作的那样正确翻译。\n- 删除了加载自定义系统时出现的“Failed to locate ship log fact”错误信息\n- 挪麦穿梭机返回跃迁旋转现在面向通道（修复 #1153）\n\n## 错误修复\n\n- 调试射线投射现在无论PC语言如何都会打印小数点（修复 #1155, #1154）\n\n**来自PR：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1157**",
+        "bodyZh": "## 改进\n\n- 通过资源包加载的Unity制作的挪麦文本现在将像NH自己制作的那样正确翻译。\n- 删除了加载自定义系统时出现的“Failed to locate ship log fact”错误信息\n- 挪麦穿梭机返回跃迁旋转现在面向人行道（修复 #1153）\n\n## 错误修复\n\n- 调试射线投射现在无论PC语言如何都会打印小数点（修复 #1155, #1154）\n\n**来自PR：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1157**",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/download/v1.29.6/xen.NewHorizons.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/tag/v1.29.6"
       },
@@ -1906,7 +1916,7 @@
         "name": "Version 1.29.5",
         "date": "2026-07-03",
         "body": "## Minor features\r\n\r\n- Updated Chinese Translation (thanks @SanBaiMing)\r\n- Added `QueryAddonManifest` to API and `extras` to addon manifest\r\n- Added `gravityVolumeLayer` to `Base`\r\n- Added `quantumToggleVolume` to `Volumes`. Toggles the ability for specified quantum objects to change their quantum state when entering the volume.\r\n- Added an \"airborne\" mode to the debug raycast. Lets you pick a point in front of your camera and get its position and rotation.\r\n- Added `SurfaceTypeLookup` component. An alternative to vanilla's `BatchedMaterialLookup`.\r\n\r\n## Improvements\r\n\r\n- `activationCondition` and `deactivationCondition` now check for persistent conditions too\r\n\r\n## Bug fixes\r\n\r\n- Fixed a bug where switching profiles with a controller would make it impossible to leave the menu\r\n- Fixed an issue where splash colours don't get initialized properly for other planets if you spawn on a planet with clouds/water \r\n\r\n**Generated From PR: https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1143**",
-        "bodyZh": "## 小功能\n\n- 更新中文翻译 (感谢 @SanBaiMing)\n- 添加 `QueryAddonManifest` 到 API 和 `extras` 到模组清单\n- 添加 `gravityVolumeLayer` 到 `Base`\n- 添加 `quantumToggleVolume` 到 `Volumes`。切换指定量子物体在进入体积时改变其量子状态的能力。\n- 为调试射线投射添加了 \"空中\" 模式。让你能在摄像头前方选择一个点并获取其位置和旋转。\n- 添加 `SurfaceTypeLookup` 组件。范希尔的 `BatchedMaterialLookup` 的替代方案。\n\n## 改进\n\n- `activationCondition` 和 `deactivationCondition` 现在也会检查持久条件\n\n## 错误修复\n\n- 修复了使用控制器切换配置文件时会导致无法离开菜单的 bug\n- 修复了如果你在多云/水域行星上生成时，其他行星的启动颜色无法正确初始化的问题\n\n**来自 PR：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1143**",
+        "bodyZh": "## 小功能\n\n- 更新中文翻译 (感谢 @SanBaiMing)\n- 在API中添加`QueryAddonManifest`，在模组清单中添加`extras`\n- 在`Base`中添加`gravityVolumeLayer`\n- 在`Volumes`中添加`quantumToggleVolume`。切换指定量子物体在进入体积时改变其量子状态的能力。\n- 为调试射线投射添加了\"空中\"模式。让你能在摄像头前方选择一个点，并获取其位置和旋转。\n- 添加`SurfaceTypeLookup`组件。范希尔的`BatchedMaterialLookup`的替代方案。\n\n## 改进\n\n- `activationCondition`和`deactivationCondition`现在也会检查持久条件\n\n## 错误修复\n\n- 修复了使用控制器切换配置文件时会导致无法离开菜单的bug\n- 修复了如果你在有云/水行星上生成时，其他行星的启动颜色无法正确初始化的问题\n\n**来自PR：https://github.com/Outer-Wilds-New-Horizons/new-horizons/pull/1143**",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/download/v1.29.5/xen.NewHorizons.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/new-horizons/releases/tag/v1.29.5"
       },
@@ -1958,7 +1968,7 @@
     ]
   },
   "xen.NewHorizonsExamples": {
-    "repoUpdatedAt": "2026-10-13T00:25:27Z",
+    "repoUpdatedAt": "2026-11-28T17:57:34Z",
     "releases": [
       {
         "tag": "v0.30.2",
@@ -1974,7 +1984,7 @@
         "name": "v0.30.1",
         "date": "2026-03-28",
         "body": "0.30.1 (#66)\n\n- Added Chinese translation (thanks SanBaiMing!)\n- MegaPiggy added a quantum planet to the other system or something idk",
-        "bodyZh": "0.30.1 (#66)\n\n- 添加了中文翻译（感谢 SanBaiMing！）\n- MegaPiggy 在其他星系添加了一个量子行星或类似的东西 我不知道",
+        "bodyZh": "0.30.1 (#66)\n\n- 添加了中文翻译（感谢 SanBaiMing！）\n- MegaPiggy 在其他星系添加了一个量子行星，或者是什么我不知道",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/nh-examples/releases/download/v0.30.1/nh-examples.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/nh-examples/releases/tag/v0.30.1"
       },
@@ -2001,7 +2011,7 @@
         "name": "v0.28.0",
         "date": "2025-07-21",
         "body": "0.28.0 (#61)\n\n- Fixed gravity on the cubes orbiting Timber Hearth\n- Added a standing vision torch in the Dreamworld\n- Repairable broken door example\n- Condition trigger volume example\n- Projection totem condition example\n- Interaction volumes example",
-        "bodyZh": "0.28.0 (#61)\n\n- 修复了围绕木炉星的立方体上的重力\n- 在梦境世界添加了一个站立式视野火炬\n- 可修复的破损门示例\n- 条件触发体积示例\n- 投影图腾条件示例\n- 交互体积示例",
+        "bodyZh": "0.28.0 (#61)\n\n- 修复了围绕木炉星的立方体上的重力\n- 在梦境世界中添加了一个站立式视野火炬\n- 可修复的破损门示例\n- 条件触发体积示例\n- 投影图腾条件示例\n- 交互体积示例",
         "zipUrl": "https://github.com/Outer-Wilds-New-Horizons/nh-examples/releases/download/v0.28.0/nh-examples.zip",
         "releaseUrl": "https://github.com/Outer-Wilds-New-Horizons/nh-examples/releases/tag/v0.28.0"
       },
@@ -2053,13 +2063,14 @@
     ]
   },
   "xen.RealSolarSystem": {
-    "repoUpdatedAt": "2026-08-30T01:37:43Z",
+    "repoUpdatedAt": "2026-11-28T00:44:45Z",
     "releases": [
       {
         "tag": "v1.0.1",
         "name": "v1.0.1",
         "date": "2026-05-29",
         "body": "",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v1.0.1/outer-wilds-real-solar-system.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v1.0.1"
       },
@@ -2068,6 +2079,7 @@
         "name": "v1.0.0",
         "date": "2024-07-03",
         "body": "- A lot of new celestial bodies! Gas giant moons, dwarf planets, asteroids, and a few more local stars.\r\n- A lot of new spacecraft scattered around the system.\r\n- A lot of new textures and visual improvements.\r\n- Spaceflight music by @gpixl.\r\n- Ship Log icons by @ClassicalBro.\r\n- Gateway structures for fast travel between Earth, Proxima b, and Barnard's Star b.\r\n- Improved orbits and sizes to be more consistent and realistic.\r\n- Slightly whimsical details, such as gas giant interiors, dust devils on Mars, and meteors spewing from Io.\r\n- Star evolutions and timed events due to them, such as rings fading and terrestrial planets melting.\r\n- Milky Way skybox.\r\n- Achievements.\r\n- Some aquatic life ;)",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v1.0.0/outer-wilds-real-solar-system.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v1.0.0"
       },
@@ -2076,6 +2088,7 @@
         "name": "v0.6.7",
         "date": "2024-03-13",
         "body": "- Added Rhea to Saturn\r\n- Updated Neptune, Charon, Moon, Vesta, Ceres, and Venus textures\r\n- Polish Translation by @Minecraft633\r\n\r\nA major update coming soon :)",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.7/outer-wilds-real-solar-system.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.7"
       },
@@ -2084,6 +2097,7 @@
         "name": "v0.6.6",
         "date": "2022-09-20",
         "body": "Added a little teaser",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.6/outer-wilds-real-solar-system.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.6"
       },
@@ -2092,6 +2106,7 @@
         "name": "v0.6.5",
         "date": "2022-06-20",
         "body": "- Moved the vessel to be farther from the sun",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.5/outer-wilds-real-solar-system.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.5"
       },
@@ -2100,6 +2115,7 @@
         "name": "v0.6.4",
         "date": "2022-05-14",
         "body": "- Added Barnard's Star, thanks @MegaPiggy\r\n- Basic size tweaks by @TerrificTrifid\r\n- Venus improvements by @TerrificTrifid\r\n- Jammer",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.4/xen.RealSolarSystem.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.4"
       },
@@ -2108,6 +2124,7 @@
         "name": "v0.6.3",
         "date": "2022-05-10",
         "body": "- Fixed Proxima Centauri position",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.3/xen.RealSolarSystem.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.3"
       },
@@ -2116,6 +2133,7 @@
         "name": "v0.6.2",
         "date": "2022-03-12",
         "body": "Fix typo",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.2/xen.RealSolarSystem.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.2"
       },
@@ -2124,6 +2142,7 @@
         "name": "v0.6.1",
         "date": "2022-03-12",
         "body": "Update Russian translation for Pluto moons",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.1/xen.RealSolarSystem.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.1"
       },
@@ -2132,6 +2151,7 @@
         "name": "v0.6.0",
         "date": "2022-03-10",
         "body": "- Russian translation\r\n- Moons of pluto-charon",
+        "bodyZh": "",
         "zipUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/download/v0.6.0/xen.RealSolarSystem.zip",
         "releaseUrl": "https://github.com/xen-42/outer-wilds-real-solar-system/releases/tag/v0.6.0"
       }
@@ -3575,14 +3595,14 @@
     ]
   },
   "Krevace.VoiceMod": {
-    "repoUpdatedAt": "2026-10-13T21:42:18Z",
+    "repoUpdatedAt": "2026-11-20T11:53:19Z",
     "releases": [
       {
         "tag": "1.0.0",
         "name": "OW Voice Acting Mod v1.0.0 - Full Release",
         "date": "2023-12-31",
         "body": "WOOOOOO YEAH BABY\r\n\r\nall lines are mixed!!!!!! trailer should be up soon on evalka's youtube channel!\r\n\r\n**Changelog:** [`0.4.2...1.0.0`](https://github.com/Krevace/ow-voice-mod/compare/0.4.2...1.0.0)",
-        "bodyZh": "WOOOOOO 太棒了宝贝\n\n所有行都混合了!!!!!! 预告片很快就会在evalka的youtube频道上发布！\n\n**更新日志：** [⟦0⟧](https://github.com/Krevace/ow-voice-mod/compare/0.4.2...1.0.0)",
+        "bodyZh": "WOOOOOO YEAH BABY\n\n所有行都混合了!!!!!! 预告片很快就会在evalka的YouTube频道上发布！\n\n**更新日志：** [⟦0⟧](https://github.com/Krevace/ow-voice-mod/compare/0.4.2...1.0.0)",
         "zipUrl": "https://github.com/Krevace/ow-voice-mod/releases/download/1.0.0/Krevace.VoiceMod.zip",
         "releaseUrl": "https://github.com/Krevace/ow-voice-mod/releases/tag/1.0.0"
       },
@@ -3609,7 +3629,7 @@
         "name": "OW Voice Acting Mod v0.4.0 - Premix",
         "date": "2022-08-17",
         "body": "All unedited audio files are included in this version, normalized and converted to mono.\r\n\r\nOutstanding Issues:\r\n- Museum-chorus only uses Lexi's voice. The other's are there, they just aren't all mixed together yet.\r\n- Some of the new-computer lines don't play because they're organized wrong. That'll be fixed with the actual release.\r\n\r\n**Changelog:** [`0.3.12...0.4.0`](https://github.com/Krevace/ow-voice-mod/compare/0.3.12...0.4.0)",
-        "bodyZh": "所有未编辑的音频文件均包含在此版本中，已进行标准化并转换为单声道。\n\n**待解决问题：**\n- 博物馆合唱部分仅使用了莱克西(莱克西)的声音。其他的音轨都在那里，只是尚未全部混合在一起。\n- 部分新电脑相关语音片段无法播放，因为它们组织方式不正确。这将在正式发布时修复。\n\n**更新日志：** [⟦0⟧](https://github.com/Krevace/ow-voice-mod/compare/0.3.12...0.4.0)",
+        "bodyZh": "所有未编辑的音频文件均包含在此版本中，已进行标准化并转换为单声道。\n\n**待解决问题：**\n- 博物馆合唱部分仅使用了莱克西的声音。其他的音轨都在那里，只是尚未全部混合在一起。\n- 部分新电脑相关台词无法播放，因为它们组织方式有误。这将在正式发布时修复。\n\n**更新日志：** [⟦0⟧](https://github.com/Krevace/ow-voice-mod/compare/0.3.12...0.4.0)",
         "zipUrl": "https://github.com/Krevace/ow-voice-mod/releases/download/0.4.0/Krevace.VoiceMod.zip",
         "releaseUrl": "https://github.com/Krevace/ow-voice-mod/releases/tag/0.4.0"
       },
@@ -3618,7 +3638,7 @@
         "name": "OW Voice Acting Mod v0.3.12 - The REAL Lore Explorer Update Latest",
         "date": "2022-08-07",
         "body": "- Actually added lore files to mod!!\r\n- Fixed silly credit mistake I made\r\n- Converted all the files to ogg so mod is smaller\r\n\r\n**Changelog:** [`0.3.11...0.3.12`](https://github.com/Krevace/ow-voice-mod/compare/0.3.11...0.3.12)",
-        "bodyZh": "- 实际添加了模组的背景故事文件！！\r\n- 修复了我犯的愚蠢的信用错误\r\n- 将所有文件转换为ogg格式，因此模组更小\r\n\r\n**变更日志：** [⟦0⟧](https://github.com/Krevace/ow-voice-mod/compare/0.3.11...0.3.12)",
+        "bodyZh": "- 实际添加了模组的背景故事文件！！\r\n- 修复了我犯的愚蠢的信用错误\r\n- 将所有文件转换为ogg，因此模组更小\r\n\r\n**变更日志：** [⟦0⟧](https://github.com/Krevace/ow-voice-mod/compare/0.3.11...0.3.12)",
         "zipUrl": "https://github.com/Krevace/ow-voice-mod/releases/download/0.3.12/Krevace.VoiceMod.zip",
         "releaseUrl": "https://github.com/Krevace/ow-voice-mod/releases/tag/0.3.12"
       },
@@ -4937,43 +4957,52 @@
     ]
   },
   "xen.BetterModelShip": {
-    "repoUpdatedAt": "2024-01-02T22:01:37Z",
+    "repoUpdatedAt": "2026-11-14T00:15:16Z",
     "releases": [
+      {
+        "tag": "v0.2.2",
+        "name": "Version 0.2.2",
+        "date": "2026-11-14",
+        "body": "Update by Titch (if anything breaks ping them!)\r\n- Model Ship can now be left anywhere in the solar system without warping back to TH.\r\n- This is added as an extra option + keybind for both KB+M and Gamepads, default being the P key and D-Pad down.\r\n- Added prompt for the new action.\r\n- Added extra details for Model Ship in Dark Bramble - Anglerfishes now hear it and if its eaten it will emergency warp back to TH.",
+        "bodyZh": "更新由 Titch (如果 anything breaks 请联系他们！)\r\n- 模型船现在可以在太阳系中的任何地方放置，无需传送到 TH。\r\n- 这作为额外的选项 + 键绑定添加，适用于 KB+M 和游戏手柄，默认为 P 键和 D-Pad 下方向键。\r\n- 添加了新动作的提示信息。\r\n- 在黑棘星为模型船添加了额外细节 - 鮟鱇鱼现在能听到它，如果被吃掉它将紧急传送到 TH。",
+        "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.2.2/xen.BetterModelShip.zip",
+        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.2"
+      },
       {
         "tag": "v0.2.1",
         "name": "Version 0.2.1",
         "date": "2024-01-02",
         "body": "- Add Patreon donation link to mod manifest",
+        "bodyZh": "- 在模组清单中添加Patreon捐赠链接",
         "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.2.1/xen.BetterModelShip.zip",
-        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.1",
-        "bodyZh": "- 在模组清单中添加Patreon捐赠链接"
+        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.1"
       },
       {
         "tag": "v0.2.0",
         "name": "Version 0.2.0",
         "date": "2023-09-27",
         "body": "- Update to work on patch 14",
+        "bodyZh": "- 更新以支持补丁 14",
         "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.2.0/xen.BetterModelShip.zip",
-        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.0",
-        "bodyZh": "- 更新以支持补丁 14"
+        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.0"
       },
       {
         "tag": "v0.1.1",
         "name": "v0.1.1",
         "date": "2022-09-17",
         "body": "- Update to patch 13\r\n- Update to use new Common Camera API",
+        "bodyZh": "- 更新至补丁13\r\n- 更新以使用新的Common Camera API",
         "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.1.1/xen.BetterModelShip.zip",
-        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.1.1",
-        "bodyZh": "- 更新至补丁13\r\n- 更新以使用新的Common Camera API"
+        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.1.1"
       },
       {
         "tag": "v0.1.0",
         "name": "v0.1.0",
         "date": "2022-05-25",
         "body": "- Adds a camera to the model ship so you can see where you're going\r\n- Makes the roll controls the same as the real ship\r\n- Adds a flashlight to the model ship",
+        "bodyZh": "- 为模型飞船添加相机，以便你可以看到你要去的地方\r\n- 使翻滚控制与真实飞船相同\r\n- 为模型飞船添加手电筒",
         "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.1.0/xen.BetterModelShip.zip",
-        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.1.0",
-        "bodyZh": "- 为模型船添加相机，以便你可以看到你要去的地方\n- 使翻滚控制与真实飞船相同\n- 为模型船添加手电筒"
+        "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.1.0"
       }
     ]
   },
@@ -5195,58 +5224,59 @@
     ]
   },
   "12090113.Cubes": {
-    "repoUpdatedAt": "2026-04-25T06:51:02Z",
+    "repoUpdatedAt": "2026-11-11T21:21:00Z",
     "releases": [
       {
         "tag": "v0.3.6",
         "name": "v0.3.6",
         "date": "2023-05-01",
         "body": "It now automatically saves your placed blocks when you die, and automatically loads that save when you wake up. This can be disabled in the mod settings.",
+        "bodyZh": "现在，当你死亡时，它会自动保存你放置的方块，并在你醒来时自动加载该存档。这可以在模组设置中禁用。",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.6/12090113.Cubes.zip",
-        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.6",
-        "bodyZh": "现在，当你死亡时，它会自动保存你放置的方块，并在你醒来时自动加载该存档。这可以在模组设置中禁用。"
+        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.6"
       },
       {
         "tag": "v0.3.6-pre",
         "name": "v0.3.6-pre",
         "date": "2023-04-24",
         "body": "QSB compatibility! QSB compatibility will eventually become a separate QSB addon, but is just a pre-release for now. As far as I can tell, everything is synced right now except if you join after someone has already placed blocks, then those blocks won't show up for you. This will eventually be fixed in the future dedicated compatibility mod.",
+        "bodyZh": "QSB 兼容性！QSB 兼容性最终将变成一个独立的 QSB 插件，但目前只是一个预发布版本。据我所知，目前一切同步正常，除非你在有人已经放置了方块后加入，那么那些方块将不会显示给你。这个问题最终将在未来的专用兼容性模组中得到修复。",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.6-pre/12090113.Cubes.zip",
-        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.6-pre",
-        "bodyZh": "QSB 兼容性！QSB 兼容性最终将成为一个独立的 QSB 插件，但目前只是一个预发布版本。据我所知，目前一切同步正常，除非你在有人已经放置了方块后加入，那么那些方块将不会显示给你。这个问题最终将在未来的专用兼容性模组中得到修复。"
+        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.6-pre"
       },
       {
         "tag": "v0.3.5",
         "name": "v0.3.5",
         "date": "2023-04-23",
         "body": "Actual performance improvement now probably I think?",
+        "bodyZh": "实际性能提升现在可能我猜？",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.5/Cubes.zip",
-        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.5",
-        "bodyZh": "实际性能提升现在可能我认为？"
+        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.5"
       },
       {
         "tag": "v0.3.4",
         "name": "v0.3.4",
         "date": "2023-04-23",
         "body": "Fixes:\r\n- Iron block now looks as cool as it should (normal map and smoothness/metallic map on the same block work now)\r\n- More Corby performance magic",
+        "bodyZh": "修复：\n- 铁块现在看起来酷炫（同一块上正常贴图和光滑/金属贴图现在可以正常工作）\n- 更多科比性能魔法",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.4/Cubes.zip",
-        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.4",
-        "bodyZh": "修复：\n- 铁块现在看起来酷炫（同一块上正常贴图和光滑/金属贴图现在可以正常工作）\n- 更多科比性能魔法"
+        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.4"
       },
       {
         "tag": "v0.3.3",
         "name": "v0.3.3",
         "date": "2023-04-23",
         "body": "Graphics overhaul! New normal maps and specular maps make your blocks look fancy (ish).\r\nFixes:\r\n- Actually updated the manifest this time for real now (I think)\r\n- New save format prevents all your blocks from getting mixed up when you add/remove custom blocks (your existing save should be automatically upgraded)",
+        "bodyZh": "图形全面升级！新的法线贴图和高光贴图让你的方块看起来更炫（大概）。\r\n\r\n修复：\r\n- 真正更新了清单（我认为这次是真的）\r\n- 新的存档格式防止你在添加/移除自定义方块时方块混乱（你的现有存档将自动升级）",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.3/Cubes.zip",
-        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.3",
-        "bodyZh": "图形重制！新的法线贴图和高光贴图让你的方块看起来更炫（大概）。\r\n\r\n修复：\r\n- 真正更新了清单（我认为这次是真的）\r\n- 新的存档格式防止你在添加/移除自定义方块时方块混乱（你的现有存档将自动升级）"
+        "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.3"
       },
       {
         "tag": "v0.3.2",
         "name": "v0.3.2",
         "date": "2023-04-23",
         "body": "Switched to cutout rendering because JohnCorby says it gives me all the frames.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.2/Cubes.zip",
         "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.2"
       },
@@ -5255,6 +5285,7 @@
         "name": "v0.3.1",
         "date": "2023-04-23",
         "body": "Actually updated manifest this time.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.1/Cubes.zip",
         "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.1"
       },
@@ -5263,6 +5294,7 @@
         "name": "v0.3.0",
         "date": "2023-04-22",
         "body": "You can now save and load the blocks you have placed, allowing you to keep building stuff on the thing you made in the last loop, by pressing O to save and P to load. There's probably a better way to do that than key presses, but it works. No saving/loading in NomaiVR currently (unless you use the keyboard pre-release obviously).\r\nYou can probably share your save file with other people, but it might not work if they got the game from a different vendor than you, IDK. (Objects are stored as the scene hierarchy string, which I think is different for some objects maybe.)\r\nThere's also glass blocks now, because transparent textures are now supported.\r\nFixes:\r\n- Fixed regression from v0.2.0 preventing you from placing blocks where a block had been destroyed (oops)\r\n- Custom blocks you add will no longer be deleted when the mod updates",
+        "bodyZh": "",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.3.0/Cubes.zip",
         "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.3.0"
       },
@@ -5271,6 +5303,7 @@
         "name": "v0.2.0",
         "date": "2023-04-21",
         "body": "Added UI. When you switch blocks, you will see what block you have switched to in your suit HUD (if you have your helmet on).\r\nFixes:\r\n\r\n- fixed blocks being placed while in menus (#2)\r\n- prevented being able to place multiple blocks in the same position",
+        "bodyZh": "",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.2.0/Cubes.zip",
         "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.2.0"
       },
@@ -5279,64 +5312,66 @@
         "name": "v0.1.1",
         "date": "2022-07-17",
         "body": "Disabled mipmap generation for block textures to prevent them from looking really low resolution when texture quality isn't set to full.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/12090113/outer-wilds-cubes/releases/download/v0.1.1/Cubes.zip",
         "releaseUrl": "https://github.com/12090113/outer-wilds-cubes/releases/tag/v0.1.1"
       }
     ]
   },
   "shippy.czech": {
-    "repoUpdatedAt": "2026-04-25T06:56:40Z",
+    "repoUpdatedAt": "2026-11-13T12:56:31Z",
     "releases": [
       {
         "tag": "0.4.1",
         "name": "Furt rovně (0.4.1)",
         "date": "2025-07-28",
         "body": "- Fixed a misleading Quantum Moon translation (in #32 by @Kkobarii)",
+        "bodyZh": "- 修复了误导性的量子卫星翻译（由 @Kkobarii 在 #32 中提出）",
         "zipUrl": "",
-        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.4.1",
-        "bodyZh": "- 修复了误导性的量子卫星翻译（由 @Kkobarii 在 #32 中提出）"
+        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.4.1"
       },
       {
         "tag": "0.4.0",
         "name": "Ryzí zlato (0.4.0)",
         "date": "2022-07-25",
         "body": "- Migrate to the @xen-42's [Interplanetary Polyglot](https://github.com/xen-42/outer-wilds-localization-utility) for the mod guts (#25, #26).\r\n- Fix various typos surfaced by beta-testing\r\n- Translate \"Launch Module\" better (#7)",
+        "bodyZh": "- 移植到 @xen-42 的 [Interplanetary Polyglot](https://github.com/xen-42/outer-wilds-localization-utility) 以获取模组核心 (#25, #26)。\r\n- 修复由 Beta 测试发现的各类拼写错误\r\n- 更好地翻译 \"Launch Module\" (#7)",
         "zipUrl": "https://github.com/shippy/outer-wilds-czech/releases/download/0.4.0/shippy.czech_0.4.0.zip",
-        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.4.0",
-        "bodyZh": "- 移植到 @xen-42 的 [Interplanetary Polyglot](https://github.com/xen-42/outer-wilds-localization-utility) 以获取模组核心 (#25, #26)。\r\n- 修复由 Beta 测试发现的各类拼写错误\r\n- 更好地翻译 \"Launch Module\" (#7)"
+        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.4.0"
       },
       {
         "tag": "0.3.0",
         "name": "Radost až na kost (0.3.0)",
         "date": "2022-07-21",
         "body": "První plně QA'd verze! Zahrnuje:\r\n\r\n- Korekce plného textu (#14)\r\n- Překlad lodních deníků z Echoes of the Eye (#13)\r\n- Konzistentní genderování pro Nomai i Domopecany (#9, #10)\r\n- \"Mluv s\" nyní se sedmým pádem (#19)\r\n- Domopec má nyní správné adjektivum (#18)",
+        "bodyZh": "首个完全QA测试版本！包含：\n\n- 完整文本修正 (#14)\n- Echoes of the Eye (#13)中飞船日志的翻译\n- 为Nomai和Domopecan提供一致的性别指代 (#9, #10)\n- “说话”现在使用第七格 (#19)\n- Domopec现在拥有正确的形容词 (#18)",
         "zipUrl": "https://github.com/shippy/outer-wilds-czech/releases/download/0.3.0/shippy.czech_0.3.0.zip",
-        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.3.0",
-        "bodyZh": "首个完全QA测试版本！包含：\n\n- 完整文本修正 (#14)\n- Echoes of the Eye (#13)中飞船日志的翻译\n- 为Nomai和Domopecany提供一致的性别指代 (#9, #10)\n- “说话”现在使用第七格 (#19)\n- Domopec现在拥有正确的形容词 (#18)"
+        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.3.0"
       },
       {
         "tag": "0.2.3",
         "name": "Co zbývá mi ještě?! (0.2.3)",
         "date": "2022-07-20",
         "body": "- Add initial round of beta-testing fixes\r\n- Add (un-proofed) Echoes of the Eye log translations (#13)\r\n- Proofread Chert + Esker + final bits of Gabbro (#14)",
+        "bodyZh": "- 添加第一轮Beta测试修复\n- 添加（未校对）宇宙之眼日志翻译 (#13)\n- 校对切特 + 埃斯科 + 加布罗最后部分 (#14)",
         "zipUrl": "https://github.com/shippy/outer-wilds-czech/releases/download/0.2.3/shippy.czech_0.2.3.zip",
-        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.2.3",
-        "bodyZh": "- 添加第一轮测试修复\n- 添加（未校对）宇宙之眼日志翻译 (#13)\n- 校对切特 + 埃斯科 + 加布罗最后部分 (#14)"
+        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.2.3"
       },
       {
         "tag": "0.2.2",
         "name": "I cesta může být cíl (v0.2.2)",
         "date": "2022-07-18",
         "body": "Větší část korektur pro verzi 0.2.0. Nezkorigované texty zahrnují hlavně Cherta, Eskera a Gabbra. Částečné fixy pro #6, #7, #9, #10, #14, #15, a #17.",
+        "bodyZh": "版本 0.2.0 的主要勘误。未修正的文本主要包括 Cherta(切特)、Eskera(埃斯科) 和 Gabbra(加布罗)。对 #6、#7、#9、#10、#14、#15 和 #17 进行了部分修复。",
         "zipUrl": "https://github.com/shippy/outer-wilds-czech/releases/download/0.2.2/shippy.czech_0.2.2.zip",
-        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.2.2",
-        "bodyZh": "版本 0.2.0 的主要勘误。未修正的文本主要包括切特(Chert)、埃斯科(Esker)和加布罗(Gabbro)。针对 #6、#7、#9、#10、#14、#15 和 #17 的部分修复。"
+        "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.2.2"
       },
       {
         "tag": "0.2.0",
         "name": "Čeština pro Outer Wilds (v0.2.0)",
         "date": "2022-07-11",
         "body": "Tato verze obsahuje přeložený téměř veškerý text v Outer Wilds s následujícími výjimkami:\r\n\r\n- Lodní deník pro Echoes of the Eye\r\n- Některé ezoteričtější věci v UI\r\n\r\nNeprošla také kompletní korekturou.\r\n\r\nZnámé problémy jsou obsaženy v sekci [Issues](https://github.com/shippy/outer-wilds-czech/issues) v repozitáři na Github. Pokud naleznete další problém, nestyďte se pro něj vytvořit Issue.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/shippy/outer-wilds-czech/releases/download/0.2.0/shippy.czech_0.2.0.zip",
         "releaseUrl": "https://github.com/shippy/outer-wilds-czech/releases/tag/0.2.0"
       }
@@ -5961,7 +5996,7 @@
     ]
   },
   "hearth1an.TheVision": {
-    "repoUpdatedAt": "2026-10-13T21:44:04Z",
+    "repoUpdatedAt": "2026-11-28T00:42:49Z",
     "releases": [
       {
         "tag": "v1.2.0",
@@ -8521,7 +8556,7 @@
     ]
   },
   "2walker2.Evacuation": {
-    "repoUpdatedAt": "2026-09-19T14:31:23Z",
+    "repoUpdatedAt": "2026-11-09T22:44:35Z",
     "releases": [
       {
         "tag": "v2.1.2",
@@ -8958,14 +8993,23 @@
     ]
   },
   "nice2cu1.OuterWildFixFont": {
-    "repoUpdatedAt": "2026-10-08T08:41:42Z",
+    "repoUpdatedAt": "2026-12-03T14:16:25Z",
     "releases": [
+      {
+        "tag": "3.0.1",
+        "name": "OuterWildFixFont 3.0.1",
+        "date": "2026-12-03",
+        "body": "- 改善简体中文下的周期性卡顿：移除飞船界面每秒一次的扫描，改为在需要时刷新字体（#9）。\n- 优化进入游戏时飞船日志的字体加载，缩短首次加载耗时。",
+        "bodyZh": "- 改善简体中文下的周期性卡顿：移除飞船界面每秒一次的扫描，改为在需要时刷新字体（#9）。\n- 优化进入游戏时飞船日志的字体加载，缩短首次加载耗时。",
+        "zipUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/download/3.0.1/OuterWildFixFont-3.0.1.zip",
+        "releaseUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/tag/3.0.1"
+      },
       {
         "tag": "3.0.0",
         "name": "OuterWildFixFont 3.0.0",
         "date": "2026-10-08",
         "body": "- 修改字体加载方式，从 Fonts/GameFont.ttf 加载自定义字体\r\n- 优化飞船日志字体采样与组件缓存，默认字号设为 20",
-        "bodyZh": "- 修改字体加载方式，从 Fonts/GameFont.ttf 加载自定义字体  \n- 优化飞船日志字体采样与组件缓存，默认字号设为 20",
+        "bodyZh": "- 修改字体加载方式，从 Fonts/GameFont.ttf 加载自定义字体\r\n- 优化飞船日志字体采样与组件缓存，默认字号设为 20",
         "zipUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/download/3.0.0/OuterWildFixFont-3.0.0.zip",
         "releaseUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/tag/3.0.0"
       },
@@ -8983,7 +9027,7 @@
         "name": "OuterWildsFixFont",
         "date": "2024-04-07",
         "body": "1、调整ConsoleDisplay的修改逻辑。\r\n2、修复手拿信号镜以及飞船信号镜文字太小/缺失问题。\r\n3、删除不必要的日志输出。",
-        "bodyZh": "1、调整ConsoleDisplay的修改逻辑。\n2、修复手持信号镜以及飞船信号镜文字太小/缺失问题。\n3、删除不必要的日志输出。",
+        "bodyZh": "1、调整ConsoleDisplay的修改逻辑。\n2、修复手拿信号镜以及飞船信号镜文字太小/缺失问题。\n3、删除不必要的日志输出。",
         "zipUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/download/2.0.6/nice2cu1.OuterWildFixFont.zip",
         "releaseUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/tag/2.0.6"
       },
@@ -9001,7 +9045,7 @@
         "name": "OuterWildsFixFont",
         "date": "2024-03-24",
         "body": "修复飞船信号镜、控制台文字大小问题。[#4](https://github.com/nice2cu1/OuterWildFixFont/issues/4)",
-        "bodyZh": "修复飞船信号镜、控制台文字大小问题。[#4](https://github.com/nice2cu1/OuterWildFixFont/issues/4)",
+        "bodyZh": "",
         "zipUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/download/2.0.4/nice2cu1.OuterWildFixFont.zip",
         "releaseUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/tag/2.0.4"
       },
@@ -9040,15 +9084,6 @@
         "bodyZh": "",
         "zipUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/download/2.0.0/OuterWildFixFont.zip",
         "releaseUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/tag/2.0.0"
-      },
-      {
-        "tag": "1.0.0",
-        "name": "OuterWildFixFont",
-        "date": "2023-01-31",
-        "body": "**Full Changelog**: https://github.com/nice2cu1/OuterWildFixFont/commits/v1\r\n\r\n解压文件。将其放置Mod Directory内即可",
-        "bodyZh": "",
-        "zipUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/download/1.0.0/OuterWildFixFont.zip",
-        "releaseUrl": "https://github.com/nice2cu1/OuterWildFixFont/releases/tag/1.0.0"
       }
     ]
   },
@@ -9732,13 +9767,14 @@
     ]
   },
   "_nebula.QSBMultipleShips": {
-    "repoUpdatedAt": "2026-06-17T03:36:29Z",
+    "repoUpdatedAt": "2026-12-05T14:08:36Z",
     "releases": [
       {
         "tag": "0.1.0",
         "name": "0.1.0",
         "date": "2023-07-09",
         "body": "- Initial addon release.",
+        "bodyZh": "",
         "zipUrl": "https://github.com/qsb-dev/qsb-multiple-ships/releases/download/0.1.0/_nebula.QSBMultipleShips.zip",
         "releaseUrl": "https://github.com/qsb-dev/qsb-multiple-ships/releases/tag/0.1.0"
       }
@@ -10101,43 +10137,43 @@
     ]
   },
   "Trifid.QuasarProject": {
-    "repoUpdatedAt": "2026-01-15T23:37:26Z",
+    "repoUpdatedAt": "2026-10-22T23:20:05Z",
     "releases": [
       {
         "tag": "v0.3.0",
         "name": "Version 0.3.0",
         "date": "2026-01-15",
         "body": "- Restored the missing rooms\r\n- Removed dependency on OWFixPluginTypesSerialization\r\n- Fixed portals flickering and post processing",
+        "bodyZh": "- 恢复了缺失的房间\n- 移除了对 OWFixPluginTypesSerialization 的依赖\n- 修复了传送门闪烁和后期处理问题",
         "zipUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/download/v0.3.0/Trifid.QuasarProject.zip",
-        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/v0.3.0",
-        "bodyZh": "- 恢复了缺失的房间\n- 移除了对 OWFixPluginTypesSerialization 的依赖\n- 修复了传送门闪烁和后期处理问题"
+        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/v0.3.0"
       },
       {
         "tag": "v0.2.0",
         "name": "Version 0.2.0",
         "date": "2023-08-09",
         "body": "- Added the main mechanic and its intro content!\r\n- Added more structures and details at the ending.\r\n- Various improvements and bug fixes.",
+        "bodyZh": "- 添加了主要机制及其介绍内容！\n- 在结尾处添加了更多结构和细节。\n- 各种改进和错误修复。",
         "zipUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/download/v0.2.0/Trifid.QuasarProject.zip",
-        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/v0.2.0",
-        "bodyZh": "- 添加了主要机制及其介绍内容！\n- 在结尾处添加了更多结构和细节。\n- 各种改进和错误修复。"
+        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/v0.2.0"
       },
       {
         "tag": "0.1.1",
         "name": "v0.1.1",
         "date": "2023-07-18",
         "body": "- Fixed ending timer\r\n- Minor visual and internal tweaks",
+        "bodyZh": "- 修复了结束计时器\r\n- 对视觉效果和内部进行了微调",
         "zipUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/download/0.1.1/Trifid.QuasarProject.zip",
-        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/0.1.1",
-        "bodyZh": "- 修复了结束计时器\r\n- 对视觉效果和内部进行了微调"
+        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/0.1.1"
       },
       {
         "tag": "0.1.0",
         "name": "The Quasar Project",
         "date": "2023-07-16",
         "body": "A mysterious object has crashed near the village...",
+        "bodyZh": "一个神秘物体坠落在村庄附近...",
         "zipUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/download/0.1.0/Trifid.QuasarProject.zip",
-        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/0.1.0",
-        "bodyZh": "一个神秘物体坠落在村庄附近..."
+        "releaseUrl": "https://github.com/TerrificTrifid/ow-nh-quasar-project/releases/tag/0.1.0"
       }
     ]
   },
@@ -10865,7 +10901,7 @@
     ]
   },
   "Walker.AstralCodex": {
-    "repoUpdatedAt": "2026-10-13T21:42:24Z",
+    "repoUpdatedAt": "2026-12-04T12:15:51Z",
     "releases": [
       {
         "tag": "1.9.1",
@@ -13437,25 +13473,25 @@
     ]
   },
   "Throckmorpheus.ImGuiOW": {
-    "repoUpdatedAt": "2025-04-09T18:23:03Z",
+    "repoUpdatedAt": "2026-11-30T14:59:53Z",
     "releases": [
       {
         "tag": "v0.1.1",
         "name": "Version 0.1.1",
         "date": "2025-04-09",
         "body": "Fix ImGui accidentally rendering on the far layer even when a main camera exists because I'm stupid and didn't check that it was working properly after refactoring",
+        "bodyZh": "修复ImGui即使在存在主相机的情况下也意外渲染在最远层的问题，因为我愚蠢没有在重构后检查它是否正常工作",
         "zipUrl": "https://github.com/throckmorpheus/ImguiOW/releases/download/v0.1.1/Throckmorpheus.ImGuiOW.zip",
-        "releaseUrl": "https://github.com/throckmorpheus/ImguiOW/releases/tag/v0.1.1",
-        "bodyZh": "修复ImGui即使在存在主相机的情况下也意外渲染在最远层的问题，因为我愚蠢没有在重构后检查它是否正常工作"
+        "releaseUrl": "https://github.com/throckmorpheus/ImguiOW/releases/tag/v0.1.1"
       },
       {
         "tag": "v0.1.0",
         "name": "Version 0.1.0",
         "date": "2025-04-09",
         "body": "Initial release",
+        "bodyZh": "初始发布",
         "zipUrl": "https://github.com/throckmorpheus/ImguiOW/releases/download/v0.1.0/Throckmorpheus.ImGuiOW.zip",
-        "releaseUrl": "https://github.com/throckmorpheus/ImguiOW/releases/tag/v0.1.0",
-        "bodyZh": "初始发布"
+        "releaseUrl": "https://github.com/throckmorpheus/ImguiOW/releases/tag/v0.1.0"
       }
     ]
   },
@@ -14864,16 +14900,16 @@
     ]
   },
   "Samster68.HearthianFishing": {
-    "repoUpdatedAt": "2025-08-28T19:22:11Z",
+    "repoUpdatedAt": "2026-11-10T23:14:46Z",
     "releases": [
       {
         "tag": "0.1.0",
         "name": "0.1.0",
         "date": "2025-08-28",
         "body": "hi welcome this is hearthian fishing i stole it from samster have fun",
+        "bodyZh": "你好，欢迎来到哈斯人钓鱼，我这是从samster那里偷来的，祝你好运",
         "zipUrl": "https://github.com/SolecAnimations/HearthianFishing/releases/download/0.1.0/Samster68.HearthianFishing.zip",
-        "releaseUrl": "https://github.com/SolecAnimations/HearthianFishing/releases/tag/0.1.0",
-        "bodyZh": "你好，欢迎来到哈斯人钓鱼，这个我偷自Samster，祝你好运"
+        "releaseUrl": "https://github.com/SolecAnimations/HearthianFishing/releases/tag/0.1.0"
       }
     ]
   },
@@ -15275,8 +15311,26 @@
     ]
   },
   "Stacik.TeleportMod": {
-    "repoUpdatedAt": "2026-10-12T07:40:06Z",
+    "repoUpdatedAt": "2026-10-23T16:45:15Z",
     "releases": [
+      {
+        "tag": "0.1.1-fixed",
+        "name": "0.1.1 - fixed",
+        "date": "2026-10-23",
+        "body": "Auto equip spacesuit in that one scary dimension that doesn't carry your spacesuit when you go through it not the intended way (fixed)",
+        "bodyZh": "自动在该令人恐惧的维度中装备宇航服，当你不是按预期方式通过它时（已修复）",
+        "zipUrl": "https://github.com/StacikM/TeleportMod/releases/download/0.1.1-fixed/Stacik.TeleportMod.zip",
+        "releaseUrl": "https://github.com/StacikM/TeleportMod/releases/tag/0.1.1-fixed"
+      },
+      {
+        "tag": "0.1.1",
+        "name": "0.1.1",
+        "date": "2026-10-23",
+        "body": "Auto equip spacesuit in that one scary dimension that doesn't carry your spacesuit when you go through it not the intended way",
+        "bodyZh": "自动在该令人恐惧的维度中装备宇航服，当你不是按预期方式通过它时",
+        "zipUrl": "https://github.com/StacikM/TeleportMod/releases/download/0.1.1/Stacik.TeleportMod.zip",
+        "releaseUrl": "https://github.com/StacikM/TeleportMod/releases/tag/0.1.1"
+      },
       {
         "tag": "0.1.0",
         "name": "0.1.0",
@@ -15289,14 +15343,23 @@
     ]
   },
   "GameDev46.TimberHearthForest": {
-    "repoUpdatedAt": "2026-09-12T19:55:27Z",
+    "repoUpdatedAt": "2026-12-06T00:17:47Z",
     "releases": [
+      {
+        "tag": "v1.1.7",
+        "name": "Version 1.1.7",
+        "date": "2026-10-30",
+        "body": "# Updates and Patches\r\n\r\n## New Timber Hearth Forest Mod API\r\n* Created a new API (`ITimberHearthForestAPI`) for other mods to interact with the volumetric clouds (weather, scale, radius, etc), trees, grass, fireflies and bird song\r\n* Updated the README to include instructions for how to setup and use the API\r\n\r\n## Performance\r\n* Spread tree, grass and firefly spawning across multiple frames to hopefully remove the annoying stutter at the start of each loop",
+        "bodyZh": "# 更新与补丁\r\n\r\n## 新木炉星森林模组API\r\n* 为其他模组创建了一个新的API(`ITimberHearthForestAPI`)，用于交互体积云（天气、规模、半径等）、树木、草地、萤火虫和鸟鸣\r\n* 更新了README，包含如何设置和使用API的说明\r\n\r\n## 性能\r\n* 将树木、草地和萤火虫生成分散到多个帧，希望能消除每个循环开始时的烦人卡顿",
+        "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.1.7/GameDev46.TimberHearthForest.zip",
+        "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.1.7"
+      },
       {
         "tag": "v1.1.6",
         "name": "Version 1.1.6",
         "date": "2026-08-17",
         "body": "# Updated and Patches\r\n\r\n## Dynamic Weather\r\n* When enabled the size, density and turbulence of the volumetric clouds will change over time\r\n* Added setting to enable or disable dynamic weather\r\n\r\n## Volumetric Clouds\r\n* Made volumetric cloud borders more defined hopefully making them look better\r\n* Volumetric clouds now rotate around Timber Hearth and slowly change shape\r\n* Added new dynamic weather setting\r\n* Fixed weird border effect that some clouds could have\r\n* Made clouds more white\r\n* Made clouds taller\r\n\r\n## New Landing Pad\r\n* Added a new dual platform landing pad on the side of Timber Hearth's largest geyser\r\n* Added setting to enabled or disable the new landing pad\r\n\r\n## Trees\r\n* Fixed tree textures not loading when spawning the trees (yes, finally)\r\n* Added bird song to some trees (volume can be controlled in the mod settings)",
-        "bodyZh": "# 更新与补丁\n\n## 动态天气\n* 启用时，体积云的大小、密度和湍流将随时间变化\n* 添加了启用或禁用动态天气的设置\n\n## 体积云\n* 使体积云边界更加清晰，希望能让它们看起来更好\n* 体积云现在围绕木炉星旋转，并缓慢改变形状\n* 添加了新的动态天气设置\n* 修复了一些云可能出现的奇怪边界效果\n* 使云更白\n* 使云更高\n\n## 新着陆平台\n* 在木炉星最大间歇泉的侧面添加了一个新的双平台着陆平台\n* 添加了启用或禁用新着陆平台的设置\n\n## 树木\n* 修复了在生成树木时树木纹理不加载的问题（是的，终于修复了）\n* 为一些树木添加了鸟鸣声（音量可在模组设置中控制）",
+        "bodyZh": "# 更新与补丁\n\n## 动态天气\n* 启用时，体积云的大小、密度和湍流将随时间变化\n* 添加了启用或禁用动态天气的设置\n\n## 体积云\n* 使体积云边界更加清晰，希望能让它们看起来更好\n* 体积云现在围绕木炉星旋转，并缓慢改变形状\n* 添加了新的动态天气设置\n* 修复了一些云可能出现的奇怪边界效果\n* 使云更白\n* 使云更高\n\n## 新着陆平台\n* 在木炉星最大的间歇泉旁边添加了一个新的双平台着陆平台\n* 添加了启用或禁用新着陆平台的设置\n\n## 树木\n* 修复了在生成树木时树木纹理不加载的问题（是的，终于修复了）\n* 为一些树木添加了鸟鸣声（音量可在模组设置中控制）",
         "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.1.6/GameDev46.TimberHearthForest.zip",
         "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.1.6"
       },
@@ -15314,7 +15377,7 @@
         "name": "Version 1.1.4",
         "date": "2026-05-23",
         "body": "# Updates and Patches\r\n\r\n## Volumetric Clouds\r\n* Added **raymarched shadows**! (Massive thanks to [JohnCorby](https://github.com/JohnCorby) again)\r\n* Added setting to toggle on / off the cloud shadows\r\n* Reduced the overall noise in the clouds for better visuals\r\n* Switched from using a set step count to a set step size for raymarching for better cloud consistency\r\n* Removed unnecessary calculations in the cloud shader to hopefully increase performance",
-        "bodyZh": "# 更新与补丁\n\n## 体积云\n* 添加了 **光线步进阴影**！ (再次感谢[JohnCorby](https://github.com/JohnCorby))\n* 添加了开关云阴影的设置\n* 减少了云中的整体噪声以获得更好的视觉效果\n* 将光线步进从使用固定步数切换为使用固定步长以获得更一致的云\n* 移除了云着色器中的不必要计算以 hopefully 提高性能",
+        "bodyZh": "# 更新与补丁\n\n## 体积云\n* 添加了 **光线步进阴影**！ (再次感谢 [JohnCorby](https://github.com/JohnCorby))\n* 添加了开关云阴影的设置\n* 减少了云中的整体噪声以获得更好的视觉效果\n* 将光线步进从使用固定步数切换为使用固定步长以获得更一致的云\n* 移除了云着色器中的不必要计算以期望提高性能",
         "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.1.4/GameDev46.TimberHearthForest.zip",
         "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.1.4"
       },
@@ -15323,7 +15386,7 @@
         "name": "Version 1.1.3",
         "date": "2026-05-06",
         "body": "# Updates and Patches\r\n\r\n## Volumetric Clouds\r\n- Added ambient light support, Timber Hearth shadow support and Attlerock eclipse support (huge thanks to [JohnCorby](https://github.com/JohnCorby))\r\n- Stylised clouds with dithering\r\n- Fixed an issue (mostly) where the clouds caused banding\r\n- Switched from using random noise to using blue noise",
-        "bodyZh": "# 更新与补丁\r\n\r\n## 体积云\r\n- 添加了环境光支持、木炉星阴影支持和废岩星日食支持（特别感谢[JohnCorby](https://github.com/JohnCorby)）\r\n- 带有抖动效果的风格化云层\r\n- 修复了云层导致条纹的问题（大部分情况下）\r\n- 从使用随机噪声切换到使用蓝色噪声",
+        "bodyZh": "# 更新与补丁\r\n\r\n## 体积云\r\n- 添加了环境光支持、木炉星阴影支持以及废岩星日食支持（特别感谢[JohnCorby](https://github.com/JohnCorby)）\r\n- 带有抖动效果的风格化云层\r\n- 修复了云层导致条带化的问题（很大程度上）\r\n- 从使用随机噪声切换到使用蓝色噪声",
         "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.1.3/GameDev46.TimberHearthForest.zip",
         "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.1.3"
       },
@@ -15332,7 +15395,7 @@
         "name": "Version 1.1.2",
         "date": "2026-05-01",
         "body": "# Updates and Patches\r\n\r\n## New Volumetric Clouds\r\n- Added **Volumetric Clouds** to Timber Hearth! You can now fly your ship through dynamic, fully 3D clouds\r\n\r\n## Settings\r\n- Added setting to toggle between regular 2D clouds and volumetric clouds\r\n- Added settings to change the quality, size and sky coverage of the volumetric clouds",
-        "bodyZh": "# 更新与补丁\r\n\r\n## 新的体积云\r\n- 为木炉星(木炉星)添加了**体积云**！现在你可以驾驶飞船穿过动态、完全3D的云层\r\n\r\n## 设置\r\n- 添加了设置项，可在普通2D云和体积云之间切换\r\n- 添加了设置项，可更改体积云的质量、大小和天空覆盖率",
+        "bodyZh": "",
         "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.1.2/GameDev46.TimberHearthForest.zip",
         "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.1.2"
       },
@@ -15371,15 +15434,6 @@
         "bodyZh": "",
         "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.0.8/GameDev46.TimberHearthForest.zip",
         "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.0.8"
-      },
-      {
-        "tag": "v1.0.7",
-        "name": "Version 1.0.7",
-        "date": "2026-03-08",
-        "body": "# Updates and Patches\r\n\r\n- Fixed tree visibility not taking into account the scout view or Timber Hearth's little satellite",
-        "bodyZh": "",
-        "zipUrl": "https://github.com/GameDev46/TimberHearthForest/releases/download/v1.0.7/GameDev46.TimberHearthForest.zip",
-        "releaseUrl": "https://github.com/GameDev46/TimberHearthForest/releases/tag/v1.0.7"
       }
     ]
   },
@@ -15877,16 +15931,25 @@
     ]
   },
   "SputnikSoyuz.modthatclosesthegamewhenitopens": {
-    "repoUpdatedAt": "2026-07-28T17:20:43Z",
+    "repoUpdatedAt": "2026-10-22T07:55:50Z",
     "releases": [
+      {
+        "tag": "1.0.1",
+        "name": "v1.0.1",
+        "date": "2026-10-17",
+        "body": "Minor code fix that calls the code sooner. (Thanks, Idiot!)",
+        "bodyZh": "一个小的代码修复，使得代码更早调用。(谢谢，白痴！)",
+        "zipUrl": "https://github.com/SputnikSoyuz/modthatclosesthegamewhenitopens/releases/download/1.0.1/SputnikSoyuz.modthatclosesthegamewhenitopens.zip",
+        "releaseUrl": "https://github.com/SputnikSoyuz/modthatclosesthegamewhenitopens/releases/tag/1.0.1"
+      },
       {
         "tag": "1.0.0",
         "name": "v1.0.0 Initial Release",
         "date": "2026-07-24",
         "body": "Initial Release",
+        "bodyZh": "初始发布",
         "zipUrl": "https://github.com/SputnikSoyuz/modthatclosesthegamewhenitopens/releases/download/1.0.0/SputnikSoyuz.modthatclosesthegamewhenitopens.zip",
-        "releaseUrl": "https://github.com/SputnikSoyuz/modthatclosesthegamewhenitopens/releases/tag/1.0.0",
-        "bodyZh": "初始发布"
+        "releaseUrl": "https://github.com/SputnikSoyuz/modthatclosesthegamewhenitopens/releases/tag/1.0.0"
       }
     ]
   },
@@ -16260,14 +16323,32 @@
     ]
   },
   "orclecle.EyeWitness": {
-    "repoUpdatedAt": "2026-10-13T23:37:18Z",
+    "repoUpdatedAt": "2026-11-09T14:32:00Z",
     "releases": [
+      {
+        "tag": "v1.5.2",
+        "name": "Version 1.5.2",
+        "date": "2026-11-09",
+        "body": "* The Marker no longer returns to its original location once it has been used! (After watching the streams over the past three months, I realized that the mechanic where the marker returns to its original, distant spot upon a failed placement really needed to be changed.)",
+        "bodyZh": "* 标记器使用后不再返回其原始位置！(经过过去三个月的直播观看，我发现标记器在放置失败后返回其原始、遥远位置的那个机制真的需要改变了。)",
+        "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.5.2/orclecle.EyeWitness.zip",
+        "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.5.2"
+      },
+      {
+        "tag": "v1.5.1",
+        "name": "Version 1.5.1",
+        "date": "2026-11-07",
+        "body": "* Finally, resolved compatibility issues with the Immersion mod.\r\n* Updated some entries in the ship log.\r\n* Corrected a hint regarding the location of Ernesto, who provides developer commentary.",
+        "bodyZh": "* 最后，解决了与沉浸模组的兼容性问题。\n* 更新了飞船日志中的部分条目。\n* 修正了关于提供开发者评论的Ernesto(埃伦斯特)位置的提示。",
+        "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.5.1/orclecle.EyeWitness.zip",
+        "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.5.1"
+      },
       {
         "tag": "v1.5.0",
         "name": "Version 1.5.0",
         "date": "2026-10-13",
         "body": "* Added developer commentary; Ernesto provides the narration (available only after completing this mod once).\r\n* *Ernesto loves facing each other atop the two pairs of jagged stumps near the waterfall.*\r\n* Added new dialogue for Gabbro, Chert, Esker, Riebeck, and Feldspar.\r\n* Adjusted the rendering order so that HUD markers remain visible even when inside clouds.\r\n* Fixed an issue where the \"unidentified signal\" notification would disappear upon acquiring Gabbro's signal when starting a new save file.\r\n* Adjusted the content of several ship log entries.",
-        "bodyZh": "* 添加了开发者评论；Ernesto(埃列尔托)提供旁白（仅完成此模组一次后可用）。\r\n* *Ernesto(埃列尔托)喜欢面对彼此，位于瀑布附近的两对尖锐树桩顶端。*\r\n* 为加布罗(加布罗)、切特(切特)、埃斯科(埃斯科)、瑞拜克(瑞拜克)和费尔德斯巴(费尔德斯巴)添加了新的对话。\r\n* 调整了渲染顺序，以便HUD标记即使在云层内部也能保持可见。\r\n* 修复了在新保存文件中获取加布罗(加布罗)信号时，“未知信号”通知会消失的问题。\r\n* 调整了几个飞船日志条目的内容。",
+        "bodyZh": "* 添加了开发者评论；Ernesto(埃列尔托)提供旁白（仅完成此模组一次后可用）。\r\n* *Ernesto(埃列尔托)喜欢面对彼此，位于瀑布附近的两对尖锐树桩顶端。*\n* 为加布罗(加布罗)、切特(切特)、埃斯科(埃斯科)、瑞拜克(瑞拜克)和费尔德斯巴(费尔德斯巴)添加了新的对话。\n* 调整了渲染顺序，以便HUD标记即使在云层内部也能保持可见。\n* 修复了在新存档文件中获取加布罗(加布罗)信号时，“未知信号”通知会消失的问题。\n* 调整了几个飞船日志条目的内容。",
         "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.5.0/orclecle.EyeWitness.zip",
         "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.5.0"
       },
@@ -16276,7 +16357,7 @@
         "name": "Version 1.4.6",
         "date": "2026-09-23",
         "body": "* Ship Log map mode no longer reveals the location of a certain entity too early. (Once you understand the location, Ship Log map mode will also display the correct location.)",
-        "bodyZh": "* 飞船日志地图模式不再过早地揭示某个实体的位置。(一旦你理解了位置，飞船日志地图模式也会显示正确的位置。)",
+        "bodyZh": "* 飞船日志地图模式不再过早地揭示某个实体的位置。（一旦你理解了位置，飞船日志地图模式也会显示正确的位置。）",
         "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.4.6/orclecle.EyeWitness.zip",
         "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.4.6"
       },
@@ -16285,7 +16366,7 @@
         "name": "Version 1.4.5",
         "date": "2026-09-22",
         "body": "* Fix #7 by setting hideProxy as true.\r\n* If a certain object is stuck in a certain laboratory, the door is designed to break to prevent entry.",
-        "bodyZh": "* 通过设置 hideProxy 为 true 修复 #7。\n* 如果某个物体卡在某个实验室里，门的设计会破裂以阻止进入。",
+        "bodyZh": "* 通过设置 hideProxy 为 true 来修复 #7。\n* 如果某个物体卡在某个实验室里，门的设计是会破裂以阻止进入。",
         "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.4.5/orclecle.EyeWitness.zip",
         "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.4.5"
       },
@@ -16294,7 +16375,7 @@
         "name": "Version 1.4.4",
         "date": "2026-09-12",
         "body": "* Disable the item if the player heads straight to the cannon without filling in the initial ship log.\r\n* Fixed an issue where the player could get trapped inside a specific building in the final sequence at the specific place (though doing so required a deliberate effort).\r\n* Fixed a missing character of Japanese translation.",
-        "bodyZh": "* 如果玩家没有填写初始飞船日志就直奔炮台，则禁用该物品。\n* 修复了玩家在最终序列的特定地点被困在特定建筑物内的问题（尽管这需要刻意为之）。\n* 修复了日语翻译中缺失的字符。",
+        "bodyZh": "",
         "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.4.4/orclecle.EyeWitness.zip",
         "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.4.4"
       },
@@ -16303,7 +16384,7 @@
         "name": "Version 1.4.3",
         "date": "2026-09-05",
         "body": "* Fix unidentified signal notification in the final sequence in the specific place.\r\n* Fix the latest building collision in the final sequence in the specific place.",
-        "bodyZh": "* 修复最终序列中特定位置的未识别信号提示。\n* 修复最终序列中特定位置的最新建筑碰撞。",
+        "bodyZh": "",
         "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.4.3/orclecle.EyeWitness.zip",
         "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.4.3"
       },
@@ -16333,24 +16414,6 @@
         "bodyZh": "",
         "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.3.1/orclecle.EyeWitness.zip",
         "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.3.1"
-      },
-      {
-        "tag": "v1.3.0",
-        "name": "Version 1.3.0",
-        "date": "2026-08-30",
-        "body": "This is an update after the conclusion of the jam.\r\nChanges:\r\n* Updated the Chinese translation by @SanBaiMing (however, I have added some machine translations of the Chinese text related to the changes listed below, so I would appreciate it if you could check if it is as @SanBaiMing intended.)\r\n* Increased the spacing between some ship log cards to make the unread mark more clearly visible.\r\n* Added a feature to display the remaining time in a certain location on the computer.\r\n* Fixed an issue where a certain mesh-like model was overhanging the stairs (a cylinder will indent inward when twisted unless the number of vertices is increased).\r\n* Corrected some English text to make it more accurate.\r\n\r\n**Also, please do not remove the sand or the anglerfish using another mod; doing so will cause a sequence break.**",
-        "bodyZh": "",
-        "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.3.0/orclecle.EyeWitness.zip",
-        "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.3.0"
-      },
-      {
-        "tag": "v1.2.0",
-        "name": "Version 1.2.0",
-        "date": "2026-08-20",
-        "body": "This is an update after the conclusion of the jam.\r\nChanges:\r\n\r\n* Add Chinese translation by @GeBlaster and @SanBaiMing (#2).\r\n* Complete Japanese translation.\r\n* While watching Fenna's video, I noticed that there was an instance where the word \"Vessel\" was written as \"ship,\" so I corrected it.\r\n\r\n**Also, please do not remove the sand or the anglerfish using another mod; doing so will cause a sequence break.**",
-        "bodyZh": "",
-        "zipUrl": "https://github.com/TRSasasusu/EyeWitness/releases/download/v1.2.0/orclecle.EyeWitness.zip",
-        "releaseUrl": "https://github.com/TRSasasusu/EyeWitness/releases/tag/v1.2.0"
       }
     ]
   },
@@ -16482,7 +16545,7 @@
     ]
   },
   "TeamFred.ThroughTheAges": {
-    "repoUpdatedAt": "2026-09-15T15:57:20Z",
+    "repoUpdatedAt": "2026-10-31T23:57:02Z",
     "releases": [
       {
         "tag": "v1.1.0",
@@ -16516,7 +16579,7 @@
         "name": "Through The Ages - Initial Release",
         "date": "2026-08-18",
         "body": "Team Fred made a mod in 18 days!!! ::D\r\n\r\n## What's Changed\r\n* Added Unity Kit Submodule by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/1\r\n* Initial Setup of Solar System & Test Planet by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/2\r\n* Coinworld assetbundles by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/4\r\n* Coinworld assets 3 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/5\r\n* New Coinworld assets by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/7\r\n* Collisions + Lights by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/8\r\n* Planet building merge by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/6\r\n* Update license to say TeamFred by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/9\r\n* Coinworld changes by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/10\r\n* First batch of Nomai Text. Also made the Coin Spin by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/12\r\n* Fixed the lake (maybe) by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/13\r\n* Nomai text round 2 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/14\r\n* Telescope signal by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/15\r\n* new models by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/18\r\n* Add README.md & Logo by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/17\r\n* Revert \"new models\" - Prevents build from working by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/20\r\n* Add last of Nomai Text & add Dynamic Text patch by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/21\r\n* Music implementation by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/22\r\n* New Scheduling scripts by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/24\r\n* Grand exhibit main system, Slate Dialogue, & CDATA in english.json by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/26\r\n* Rain + Snow + Foliage bundle by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/29\r\n* new models + scheduling by @Hamstryk in https://github.com/Jam-6",
-        "bodyZh": "Team Fred 在 18 天内制作了一个模组!!! ::D\n\n## 有哪些改动\n* 添加了 Unity Kit 子模块 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/1\n* 太阳系和测试行星的初始设置 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/2\n* Coinworld 资源包 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/4\n* Coinworld 资产 3 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/5\n* 新的 Coinworld 资产 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/7\n* 碰撞 + 灯光 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/8\n* 行星建造合并 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/6\n* 更新许可声明为 TeamFred by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/9\n* Coinworld 更改 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/10\n* 第一批挪麦文本。还制作了 Coin 旋转 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/12\n* 修复了湖泊（可能） by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/13\n* 挪麦文本第二轮 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/14\n* 望远镜信号 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/15\n* 新模型 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/18\n* 添加 README.md & Logo by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/17\n* 撤回 \"new models\" - 防止构建工作 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/20\n* 添加最后的挪麦文本 & 添加动态文本补丁 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/21\n* 音乐实现 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/22\n* 新的调度脚本 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/24\n* 主体展览系统、Slate 对话 & CDATA 在 english.json 中 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/26\n* 雨 + 雪 + 叶子包 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/29\n* 新模型 + 调度 by @Hamstryk in https://github.com/Jam-6",
+        "bodyZh": "Team Fred 在 18 天内制作了一个模组!!! ::D\n\n## 有哪些改动\n* 添加了 Unity Kit 子模块 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/1\n* 太阳系和测试行星的初始设置 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/2\n* Coinworld 资产包 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/4\n* Coinworld 资产 3 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/5\n* 新的 Coinworld 资产 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/7\n* 碰撞 + 灯光 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/8\n* 行星建造合并 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/6\n* 更新许可声明为 TeamFred by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/9\n* Coinworld 更改 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/10\n* 第一批挪麦文本。还制作了 Coin 旋转 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/12\n* 修复了湖泊（可能） by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/13\n* 挪麦文本第二轮 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/14\n* 望远镜信号 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/15\n* 新模型 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/18\n* 添加 README.md & Logo by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/17\n* 撤销 \"new models\" - 防止构建工作 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/20\n* 添加最后的挪麦文本 & 添加动态文本补丁 by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/21\n* 音乐实现 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/22\n* 新的调度脚本 by @Hamstryk in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/24\n* 主体展览系统、Slate 对话 & CDATA 在 english.json by @CrystalENVT in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/26\n* 雨 + 雪 + 叶子包 by @ClimbingDolphin in https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/pull/29\n* 新模型 + 调度 by @Hamstryk in https://github.com/Jam-6",
         "zipUrl": "https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/releases/download/v1.0.0/TeamFred.ThroughTheAges.zip",
         "releaseUrl": "https://github.com/Jam-6-Team-Fred/Jam_6_Team_Fred_Mod/releases/tag/v1.0.0"
       }
@@ -16574,8 +16637,17 @@
     ]
   },
   "Hamstry.TheLongerTheyLoad": {
-    "repoUpdatedAt": "2026-10-12T07:37:43Z",
+    "repoUpdatedAt": "2026-10-28T20:30:52Z",
     "releases": [
+      {
+        "tag": "v1.3.0",
+        "name": "Version 1.3.0",
+        "date": "2026-10-28",
+        "body": "- Removed a bit of unused things\r\n- Added a funny thing in code\r\n- Moved a funny thing to the screen for better visibility. (Thank you Stacik for the update!)",
+        "bodyZh": "- 移除了一些未使用的东西\n- 在代码中添加了一个有趣的东西\n- 将一个有趣的东西移动到屏幕上以增强可见性。（感谢 Stacik 提供更新！）",
+        "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.3.0/Hamstry.TheLongerTheyLoad1.3.0.zip",
+        "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.3.0"
+      },
       {
         "tag": "v1.2.0",
         "name": "Version 1.2.0",
@@ -16590,7 +16662,7 @@
         "name": "Version 1.1.0",
         "date": "2026-09-07",
         "body": "Removed the dependency",
-        "bodyZh": "移除了依赖",
+        "bodyZh": "已移除依赖",
         "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.1.0/Hamstry.TheLongerTheyLoad.zip",
         "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.1.0"
       },
@@ -16599,7 +16671,7 @@
         "name": "Version 1.0.0",
         "date": "2026-09-06",
         "body": "Discriminating against .rars smh",
-        "bodyZh": "歧视.rars smh",
+        "bodyZh": "歧视 .rars smh",
         "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.0.0/Hamstry.TheLongerTheyLoad.zip",
         "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.0.0"
       }
@@ -16794,7 +16866,7 @@
     ]
   },
   "Depthbomb.SmartAutopilot": {
-    "repoUpdatedAt": "2026-09-18T03:30:58Z",
+    "repoUpdatedAt": "2026-10-25T18:16:53Z",
     "releases": [
       {
         "tag": "0.1.0",
@@ -16832,6 +16904,126 @@
         "bodyZh": "量子闪烁VR的首个发布。",
         "zipUrl": "https://github.com/applezra/QuantumBlinkVR/releases/download/v0.1.0/Zra.QuantumBlinkVR.zip",
         "releaseUrl": "https://github.com/applezra/QuantumBlinkVR/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "23fallout.BeeMovieScriptInNomaiText": {
+    "repoUpdatedAt": "2026-10-27T08:18:28Z",
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Version 0.1.0",
+        "date": "2026-10-27",
+        "body": "A random line of the Bee Movie has a 1/10 chance of replacing nomai text.",
+        "bodyZh": "星际拓荒模组加载器中，蜜蜂总动员中的一句台词有1/10的概率替换挪麦文字。",
+        "zipUrl": "https://github.com/23fallout/BeeMovieScriptInNomaiText/releases/download/v0.1.0/23fallout.BeeMovieScriptInNomaiText.zip",
+        "releaseUrl": "https://github.com/23fallout/BeeMovieScriptInNomaiText/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "23fallout.BodySnatch": {
+    "repoUpdatedAt": "2026-11-01T00:46:36Z",
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Version 0.1.0",
+        "date": "2026-10-31",
+        "body": "Mod for snatching the bodies of your victims.\r\n Beta for this mod, please do let me know of any advice any of you guys have. Fixes for currently known issues* will be released later. \r\n \r\n * Known issues are:\r\n 1. Size issues with NPC's sitting down. \r\n 2. Size issues with spinel for some reason\r\n 3. You may sometimes be launched in a direction or clip into the ground at random",
+        "bodyZh": "用于夺取受害者尸体的模组。\n此模组的测试版，请各位提供任何建议。目前已知的修复方案*稍后发布。\r\n\r\n*已知问题包括：\r\n1. NPC坐下时的大小问题。 \r\n2. 红铜矿莫名出现的大小问题\r\n3. 你可能会被随机弹飞或撞到地面",
+        "zipUrl": "https://github.com/23fallout/BodySnatch/releases/download/v0.1.0/23fallout.BodySnatch.zip",
+        "releaseUrl": "https://github.com/23fallout/BodySnatch/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "23fallout.UnfortunatelyTimedCannon": {
+    "repoUpdatedAt": "2026-10-27T06:40:57Z",
+    "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Version 0.1.2",
+        "date": "2026-10-27",
+        "body": "Full rework to firing procedure, introducing chance, it is now possible to beat the game with the mod active.",
+        "bodyZh": "对发射流程进行完全重做，引入了随机性，现在可以在模组激活的情况下通关游戏。",
+        "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.2/23fallout.UnfortunatelyTimedCannon.zip",
+        "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.2"
+      },
+      {
+        "tag": "v0.1.1.1",
+        "name": "Version 0.1.1.1",
+        "date": "2026-10-26",
+        "body": "Some code cleaning and new triggers for the cannon. May now be able to punch through dimensions to cause your demise. Fixed a bug in version 0.1.1 that affected the settings. (Thank you Stacik for the help too) Co-authored-by: StacikM [146170881+StacikM@users.noreply.github.com](mailto:146170881+StacikM@users.noreply.github.com)",
+        "bodyZh": "对炮台进行了一些代码清理和新的触发器。现在可能能够穿透维度来导致你的毁灭。修复了0.1.1版本中影响设置的错误。（感谢 Stacik 的帮助）Co-authored-by: StacikM [146170881+StacikM@users.noreply.github.com](mailto:146170881+StacikM@users.noreply.github.com)",
+        "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.1.1/23fallout.UnfortunatelyTimedCannon.zip",
+        "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.1.1"
+      },
+      {
+        "tag": "v0.1.1",
+        "name": "Version 0.1.1",
+        "date": "2026-10-26",
+        "body": "Some code cleaning and new triggers for the cannon. May now be able to punch through dimensions to cause your demise. (Thank you Stacik for the help too) Co-authored-by: StacikM  <146170881+StacikM@users.noreply.github.com>",
+        "bodyZh": "一些代码清理和对炮台的触发器更新。现在可能能够穿透维度来导致你的毁灭。（感谢 Stacik 的帮助）Co-authored-by: StacikM  <146170881+StacikM@users.noreply.github.com>",
+        "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.1/23fallout.UnfortunatelyTimedCannon.zip",
+        "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.1"
+      },
+      {
+        "tag": "v1.0.0",
+        "name": "UnfortunatelyTimedCannon",
+        "date": "2026-10-25",
+        "body": "A goofy mod that will send you to your demise at the most unfortunate of times",
+        "bodyZh": "一个滑稽的模组，会在你最不幸的时候将你送入死亡",
+        "zipUrl": "",
+        "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v1.0.0"
+      },
+      {
+        "tag": "v0.1.0",
+        "name": "Unfortunately Timed Cannon",
+        "date": "2026-10-25",
+        "body": "A goofy mod that will send you to your demise at the most unfortunate of times",
+        "bodyZh": "一个滑稽的模组，会在你最不幸的时候将你送入死亡",
+        "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.0/23fallout.UnfortunatelyTimedCannon.zip",
+        "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "CrazyHasNoIdeaWhatToDo.CandyWorld": {
+    "repoUpdatedAt": "2026-10-28T20:43:01Z",
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Version 0.1.0",
+        "date": "2026-10-28",
+        "body": "",
+        "bodyZh": "",
+        "zipUrl": "https://github.com/CrazyHasNoIdeaWhatToDo/CandyWorld-Outer-Wilds-Mod-/releases/download/v0.1.0/CandyWorld-Outer-Wilds-Mod-.zip",
+        "releaseUrl": "https://github.com/CrazyHasNoIdeaWhatToDo/CandyWorld-Outer-Wilds-Mod-/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "kae-fyi.MouseFix": {
+    "repoUpdatedAt": "2026-11-11T17:16:24Z",
+    "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Version 0.1.3",
+        "date": "2026-11-11",
+        "body": "",
+        "bodyZh": "",
+        "zipUrl": "https://github.com/kae-fyi/OWMouseFix/releases/download/v0.1.3/kae-fyi.MouseFix.zip",
+        "releaseUrl": "https://github.com/kae-fyi/OWMouseFix/releases/tag/v0.1.3"
+      }
+    ]
+  },
+  "SairajLoke.Orbiter": {
+    "repoUpdatedAt": "2026-09-13T13:48:32Z",
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Version 0.1.0",
+        "date": "2026-09-13",
+        "body": "Orbiter - Hold your ship's orbit around a planet or moon with hands off the stick.",
+        "bodyZh": "轨道器 - 用手不碰操纵杆，保持飞船绕行星或卫星的轨道。",
+        "zipUrl": "https://github.com/SairajLoke/OuterWilds-Orbiter/releases/download/v0.1.0/SairajLoke.Orbiter.zip",
+        "releaseUrl": "https://github.com/SairajLoke/OuterWilds-Orbiter/releases/tag/v0.1.0"
       }
     ]
   }

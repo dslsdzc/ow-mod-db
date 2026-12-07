@@ -1,17 +1,117 @@
 [
   {
-    "unique_name": "Zra.QuantumBlinkVR",
+    "unique_name": "23fallout.BeeMovieScriptInNomaiText",
     "field": "name",
-    "en": "Quantum Blink VR"
+    "en": "1/10 Chance to Replace Nomai Text with the Bee Movie"
   },
   {
-    "unique_name": "Zra.QuantumBlinkVR",
-    "field": "description",
-    "en": "Interact with quantum objects by blinking, using PSVR2 eye tracking with NomaiVR."
-  },
-  {
-    "unique_name": "Zra.QuantumBlinkVR",
+    "unique_name": "23fallout.BeeMovieScriptInNomaiText",
     "field": "latestReleaseDescription",
-    "en": "Quantum Blink VR's first release."
+    "en": "A random line of the Bee Movie has a 1/10 chance of replacing nomai text. "
+  },
+  {
+    "unique_name": "23fallout.BodySnatch",
+    "field": "name",
+    "en": "Body Snatcher"
+  },
+  {
+    "unique_name": "23fallout.BodySnatch",
+    "field": "latestReleaseDescription",
+    "en": "Mod for snatching the bodies of your victims.\r\n Beta for this mod, please do let me know of any advice any of you guys have. Fixes for currently known issues* will be released later. \r\n \r\n * Known issues are:\r\n 1. Size issues with NPC's sitting down. \r\n 2. Size issues with spinel for some reason\r\n 3. You may sometimes be launched in a direction or clip into the ground at random"
+  },
+  {
+    "unique_name": "23fallout.UnfortunatelyTimedCannon",
+    "field": "name",
+    "en": "UnfortunatelyTimedCannon"
+  },
+  {
+    "unique_name": "23fallout.UnfortunatelyTimedCannon",
+    "field": "description",
+    "en": "A goofy mod that will send you to your demise at the most unfortunate of times"
+  },
+  {
+    "unique_name": "23fallout.UnfortunatelyTimedCannon",
+    "field": "latestReleaseDescription",
+    "en": "Full rework to firing procedure, introducing chance, it is now possible to beat the game with the mod active. "
+  },
+  {
+    "unique_name": "CrazyHasNoIdeaWhatToDo.CandyWorld",
+    "field": "name",
+    "en": "Candy World"
+  },
+  {
+    "unique_name": "CrazyHasNoIdeaWhatToDo.CandyWorld",
+    "field": "description",
+    "en": "Made a planet thats made out of candy"
+  },
+  {
+    "unique_name": "GameDev46.TimberHearthForest",
+    "field": "latestReleaseDescription",
+    "en": "# Updates and Patches\r\n\r\n## New Timber Hearth Forest Mod API\r\n* Created a new API (`ITimberHearthForestAPI`) for other mods to interact with the volumetric clouds (weather, scale, radius, etc), trees, grass, fireflies and bird song\r\n* Updated the README to include instructions for how to setup and use the API\r\n\r\n## Performance\r\n* Spread tree, grass and firefly spawning across multiple frames to hopefully remove the annoying stutter at the start of each loop"
+  },
+  {
+    "unique_name": "Hamstry.TheLongerTheyLoad",
+    "field": "latestReleaseDescription",
+    "en": "- Removed a bit of unused things\r\n- Added a funny thing in code\r\n- Moved a funny thing to the screen for better visibility. (Thank you Stacik for the update!)"
+  },
+  {
+    "unique_name": "Ixrec.ArchipelagoRandomizer",
+    "field": "latestReleaseDescription",
+    "en": "For installation instructions [see the README](https://github.com/Ixrec/OuterWildsArchipelagoRandomizer#installation).\r\n\r\n- @RS-Mind fixed a rare bug that would inconsistently prevent the game from loading HN1's cores, FQ's Lost Strings, and other planets with a \"cloud layer\" you have to fly through, making a large portion of those mods unplayable when it happened.\r\n- @msyverw fixed the logic around Deep Bramble spawn and Interstellar Warp Drive. Most importantly, the logic is now aware that you can warp back to Timber Hearth Village using only IWD; it used to incorrectly believe Launch Codes was also required.\r\n- Option improvements intended to reduce the need for `random`/weights/triggers, and reduce the risk of conflicts if you do need that complexity:\r\n\t- Added `required_friends: \"max\"` to automatically calculate the maximum friend count for a Song of the Universe goal.\r\n\t- `spawn: random_non_vanilla` is now finally capable of choosing `deep_bramble` if `enable_fc_mod: true`.\r\n\t- `early_key_item: any` will now do nothing on `spawn: vanilla` instead of placing an additional early item.\r\n- The ship log that lets you put a marker on The Stranger is now auto-revealed when playing a slot which enabled the story mod that requires visting it, not just slots that enabled the DLC\r\n- In-game tracker's AP Inventory Mode now shows the Stranger Light Modulator entry if the slot enabled a story mod that uses it, not just if the slot enabled DLC\r\n- Fixed an exception being thrown when receiving a death link on the main menu\r\n"
+  },
+  {
+    "unique_name": "kae-fyi.MouseFix",
+    "field": "name",
+    "en": "Mouse Fix"
+  },
+  {
+    "unique_name": "nice2cu1.OuterWildFixFont",
+    "field": "latestReleaseDescription",
+    "en": "- 改善简体中文下的周期性卡顿：移除飞船界面每秒一次的扫描，改为在需要时刷新字体（#9）。\n- 优化进入游戏时飞船日志的字体加载，缩短首次加载耗时。"
+  },
+  {
+    "unique_name": "orclecle.EyeWitness",
+    "field": "latestReleaseDescription",
+    "en": "* The Marker no longer returns to its original location once it has been used! (After watching the streams over the past three months, I realized that the mechanic where the marker returns to its original, distant spot upon a failed placement really needed to be changed.)"
+  },
+  {
+    "unique_name": "SairajLoke.Orbiter",
+    "field": "name",
+    "en": "Orbiter"
+  },
+  {
+    "unique_name": "SairajLoke.Orbiter",
+    "field": "description",
+    "en": "Orbiter Mode for OuterWilds"
+  },
+  {
+    "unique_name": "SairajLoke.Orbiter",
+    "field": "latestReleaseDescription",
+    "en": "Orbiter - Hold your ship's orbit around a planet or moon with hands off the stick.\r\n"
+  },
+  {
+    "unique_name": "SputnikSoyuz.modthatclosesthegamewhenitopens",
+    "field": "latestReleaseDescription",
+    "en": "Minor code fix that calls the code sooner. (Thanks, Idiot!)"
+  },
+  {
+    "unique_name": "Stacik.TeleportMod",
+    "field": "latestReleaseDescription",
+    "en": "Auto equip spacesuit in that one scary dimension that doesn't carry your spacesuit when you go through it not the intended way (fixed)"
+  },
+  {
+    "unique_name": "WannaCry.ScoutStreamingRevamp",
+    "field": "description",
+    "en": "Turns the scout snapshot into a live video feed. Inspired by Scout Streaming by Vesper-Works."
+  },
+  {
+    "unique_name": "WannaCry.ScoutStreamingRevamp",
+    "field": "latestReleaseDescription",
+    "en": "Made scout mode save\r\nAdded an option for colored scout cameras\r\nAdded an option to fix the green tint in the suits scout hud"
+  },
+  {
+    "unique_name": "xen.BetterModelShip",
+    "field": "latestReleaseDescription",
+    "en": "Update by Titch (if anything breaks ping them!)\r\n- Model Ship can now be left anywhere in the solar system without warping back to TH.\r\n- This is added as an extra option + keybind for both KB+M and Gamepads, default being the P key and D-Pad down.\r\n- Added prompt for the new action.\r\n- Added extra details for Model Ship in Dark Bramble - Anglerfishes now hear it and if its eaten it will emergency warp back to TH."
   }
 ]
