@@ -1,0 +1,267 @@
+{
+  "index": [
+    {
+      "key": "jam6",
+      "label": "Time Loop",
+      "url": "https://outerwildsmods.com/jam/aug-2026",
+      "date": "2026-08"
+    },
+    {
+      "key": null,
+      "page": "game-jam-2026",
+      "label": "Outer Wilds Game Jam",
+      "url": "https://outerwildsmods.com/jam/game-jam-2026",
+      "date": "2026-02"
+    },
+    {
+      "key": "jam5",
+      "label": "Mini Star System",
+      "url": "https://outerwildsmods.com/jam/jul-2025",
+      "date": "2025-07"
+    },
+    {
+      "key": "jam4",
+      "label": "Minimal Text",
+      "url": "https://outerwildsmods.com/jam/oct-2024",
+      "date": "2024-10"
+    },
+    {
+      "key": "jam3",
+      "label": "Single Planet",
+      "url": "https://outerwildsmods.com/jam/mar-2024",
+      "date": "2024-03"
+    },
+    {
+      "key": "jam2",
+      "page": "jul-2023",
+      "label": "Second Mod Jam",
+      "url": "https://outerwildsmods.com/jam/jul-2023",
+      "date": "2023-07"
+    },
+    {
+      "key": "jam1",
+      "page": "jan-2023",
+      "label": "New Horizons",
+      "url": "https://outerwildsmods.com/jam/jan-2023",
+      "date": "2023-01"
+    }
+  ],
+  "pages": {
+    "game-jam-2026": {
+      "titleZh": "Outer Wilds Game Jam 2026",
+      "url": "https://outerwildsmods.com/jam/game-jam-2026",
+      "summary": "Unlike the numbered Mod Jams, this event invited the community to make standalone games around Outer Wilds-inspired themes.",
+      "introZh": "The event ran in February and March 2026. The original event archive has the complete list of games and judging results."
+    },
+    "jul-2023": {
+      "titleZh": "Second Outer Wilds Mod Jam",
+      "url": "https://outerwildsmods.com/jam/jul-2023",
+      "introZh": "The themes were Bigger on the Inside and Hidden in Plain Sight, with no additional restriction."
+    },
+    "jan-2023": {
+      "titleZh": "New Horizons Jam",
+      "url": "https://outerwildsmods.com/jam/jan-2023",
+      "introZh": "The first Jam used New Horizons. Entries could follow Clockwork, Layers, or both."
+    }
+  },
+  "jam6": {
+    "name": "Time Loop Mod Jam",
+    "summary": "Past and Future was the theme. Entries had to use the time loop as a gameplay mechanic.",
+    "officialUrl": "https://outerwildsmods.com/jam/aug-2026",
+    "members": [
+      "Olallieberry.BorrowedTomorrows",
+      "LeeSpork.Jam6",
+      "TeamFred.ThroughTheAges",
+      "GameWyrm.HotelPenumbra",
+      "RiddleMajor.No_Time_To_Waste",
+      "orclecle.EyeWitness",
+      "Hawkbar.GhostInTheMachine"
+    ],
+    "results": [
+      [
+        "Hawkbar.GhostInTheMachine"
+      ],
+      [
+        "orclecle.EyeWitness"
+      ],
+      [
+        "GameWyrm.HotelPenumbra"
+      ],
+      [
+        "TeamFred.ThroughTheAges"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "Theme and rules",
+        "md": "Past and Future was the theme. Entries had to use the time loop as a gameplay mechanic."
+      }
+    ]
+  },
+  "jam5": {
+    "name": "Mini Star System Mod Jam",
+    "summary": "The theme was Miniature. All entries used the shared Jam 5 solar system and had to fit within a 2,500-metre radius.",
+    "officialUrl": "https://outerwildsmods.com/jam/jul-2025",
+    "members": [
+      "Boreas.Jam5CakeCapere",
+      "APOLLO.939sPlanetdotSTRUCTURE",
+      "Ender.Beryl.BrightSpark",
+      "Onbvb.catastrophe",
+      "Trifid.TrifidJam5",
+      "Etherpod.T0187",
+      "MegaPiggy.AnomalyResearchAndContainment",
+      "LeeSpork.ModJam5",
+      "Vambok.HearthianParable",
+      "Hawkbar.Terrarium",
+      "TeamGeswaldo.Jam5",
+      "orclecle.Jam5PingBox",
+      "CantAffordaName.OnARail",
+      "TheLoweDown256.TLDJam5",
+      "TheSignalJammers.FifthModJam",
+      "2walker2.OWJam5ModProject"
+    ],
+    "results": [
+      [
+        "2walker2.OWJam5ModProject"
+      ],
+      [
+        "Hawkbar.Terrarium"
+      ],
+      [
+        "TheSignalJammers.FifthModJam"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "Theme and rules",
+        "md": "The theme was Miniature. All entries used the shared Jam 5 solar system and had to fit within a 2,500-metre radius."
+      }
+    ]
+  },
+  "jam4": {
+    "name": "Minimal Text Mod Jam",
+    "summary": "Escape and Isolation were the themes. Entries relied mainly on visual or environmental storytelling instead of text.",
+    "officialUrl": "https://outerwildsmods.com/jam/oct-2024",
+    "members": [
+      "MegaPiggy.Jam4JokeEntry",
+      "TeamMitis.Liaison",
+      "pikpik_carrot,shoe,TextureTurtle.2024FallJam",
+      "AsymmetricalCavern.LonesomeLake",
+      "Echatsum.MisfiredJump",
+      "orclecle.Guardian",
+      "2walker2.OWJam4ModProject",
+      "Etherpod.LuminaTerra",
+      "xen.EscapeRoomJam4",
+      "Hawkbar.GreenFlameBlade"
+    ],
+    "results": [
+      [
+        "Hawkbar.GreenFlameBlade"
+      ],
+      [
+        "Etherpod.LuminaTerra"
+      ],
+      [
+        "2walker2.OWJam4ModProject",
+        "Echatsum.MisfiredJump"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "Theme and rules",
+        "md": "Escape and Isolation were the themes. Entries relied mainly on visual or environmental storytelling instead of text."
+      }
+    ]
+  },
+  "jam3": {
+    "name": "Single Planet Mod Jam",
+    "summary": "The theme was Community. Each entry told a story on a single new planet in the shared Jam 3 system.",
+    "officialUrl": "https://outerwildsmods.com/jam/mar-2024",
+    "members": [
+      "xen.UnofficialJam3Entry",
+      "Echatsum.CallisThesis",
+      "MegaPiggy.Axiom",
+      "CrypticBird.Jam3",
+      "coderCleric.JamHub",
+      "Hawkbar.SolarRangers",
+      "orclecle.Finis",
+      "TeamErnesto.OWJam3ModProject",
+      "Trifid.TrifidJam3",
+      "pikpik_carrot.BandTogether",
+      "GameWyrm.HearthsNeighbor2"
+    ],
+    "results": [
+      [
+        "GameWyrm.HearthsNeighbor2"
+      ],
+      [
+        "TeamErnesto.OWJam3ModProject"
+      ],
+      [
+        "Hawkbar.SolarRangers"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "Theme and rules",
+        "md": "The theme was Community. Each entry told a story on a single new planet in the shared Jam 3 system."
+      }
+    ]
+  },
+  "jam2": {
+    "name": "Second Outer Wilds Mod Jam",
+    "summary": "The themes were Bigger on the Inside and Hidden in Plain Sight, with no additional restriction.",
+    "officialUrl": "https://outerwildsmods.com/jam/jul-2023",
+    "members": [
+      "Turtle.FunDayOff",
+      "Trifid.QuasarProject",
+      "coderCleric.Mindscapes",
+      "Hawkbar.TheSurvivors",
+      "CantAffordaName.TesseractsSecret",
+      "hearth1an.Origins",
+      "GameWyrm.HearthsNeighbor"
+    ],
+    "results": [
+      [
+        "GameWyrm.HearthsNeighbor"
+      ],
+      [
+        "CantAffordaName.TesseractsSecret"
+      ],
+      [
+        "coderCleric.Mindscapes"
+      ]
+    ]
+  },
+  "jam1": {
+    "name": "New Horizons Jam",
+    "summary": "The first Jam used New Horizons. Entries could follow Clockwork, Layers, or both.",
+    "officialUrl": "https://outerwildsmods.com/jam/jan-2023",
+    "members": [
+      "clay.DaylightSavings",
+      "Cleric.ScavengerHunt",
+      "CreativeNameTxt.OrbitTest",
+      "Tetraminus.BrokenBalance",
+      "MikelSalazar.CelestialOrrery",
+      "Multiverse.Brightdusk",
+      "CantAffordaName.Archipelago",
+      "Spacepiano.TheSpiralSystem",
+      "smallbug.NHJam1",
+      "O32.TimeDialator",
+      "hearth1an.Intervention",
+      "artificialparanoia.Divergence",
+      "Hawkbar.ArcanumAdrift",
+      "2walker2.Evacuation"
+    ],
+    "results": [
+      [
+        "2walker2.Evacuation",
+        "Hawkbar.ArcanumAdrift"
+      ],
+      [
+        "smallbug.NHJam1",
+        "CantAffordaName.Archipelago"
+      ]
+    ]
+  }
+}

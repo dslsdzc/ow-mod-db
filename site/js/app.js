@@ -121,144 +121,174 @@ function sortMods(mods, mode) {
   return copy;
 }
 
-function jamKey(m) {
-  const u = (m.uniqueName || "") + " " + (m.name || "");
-  const hit = u.match(/(?:^|[._\sA-Za-z])(?:OW)?(?:Mod)?Jam\s*(\d+)/i);
-  return hit ? "jam" + hit[1] : (/jam/i.test(u) ? "other" : "");
+function jamKey(mod) {
+  const label = mod.uniqueName + " " + (mod.originalName || mod.name || "");
+  const hit = label.match(/jam[\s._-]*(\d+)/i);
+  return hit ? "jam" + Number(hit[1]) : "other";
 }
 
-function renderJams(mods) {
+function renderJams(mods, signal) {
   const root = document.getElementById("jams");
   if (!root) return;
-  try {
+  const restored = Boolean(root.querySelector(".jam-directory"));
+  const expanded = new Set([...root.querySelectorAll(".jam-event")].filter(
+    (node) => node.querySelector("details[open]")).map((node) => node.id));
+  const byId = new Map(mods.map((m) => [m.uniqueName, m]));
+  const urlOf = (value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : "";
+    } catch { return ""; }
+  };
+
   Promise.all([
     fetchContent("jams.json").catch(() => ({})),
-    fetchContent("jam_content.json").catch(() => ({})),
+    fetchContent("jam_content.json"),
   ]).then(([cfg, content]) => {
-    cfg = cfg || {};
-    content = content || {};
-    const overrides = cfg.overrides || {};
-    const buckets = new Map();
-    const byId = new Map(mods.map((m) => [m.uniqueName, m]));
-    const add = (k, m) => {
-      if (!buckets.has(k)) buckets.set(k, []);
-      buckets.get(k).push(m);
+    if (signal.aborted || !root.isConnected) return;
+    const groups = new Map();
+    const assigned = new Set();
+    const ranks = new Map();
+    const group = (key) => {
+      if (!groups.has(key)) groups.set(key, { key, works: [] });
+      return groups.get(key);
     };
-    // 无人工成员表(key 无 members)的才用自动识别,保证届次计数与官方一致
-    for (const m of mods) {
-      const k = jamKey(m);
-      if (!k) continue;
-      const curated = content[k] && content[k].members;
-      if (!curated) add(k, m);
-    }
-    for (const [k, c] of Object.entries(content)) {
-      for (const uid of (c && c.members) || []) {
-        const m = byId.get(uid);
-        if (m) add(k, m);
+
+    // 官方人工名单优先；名字或标签只用于未归档的条目。
+    for (const [key, info] of Object.entries(content)) {
+      if (!/^jam\d+$/.test(key) || !Array.isArray(info?.members)) continue;
+      group(key).info = info;
+      for (const uid of info.members) {
+        if (byId.has(uid) && !assigned.has(uid)) {
+          assigned.add(uid);
+          group(key).works.push(byId.get(uid));
+        }
       }
+      ranks.set(key, new Map((info.results || []).flatMap((ids, i) =>
+        ids.map((uid) => [uid, i + 1]))));
     }
-    const entries = [...buckets.entries()]
-      .sort((a, b) => (parseInt(b[0].replace("jam", "")) || 0) - (parseInt(a[0].replace("jam", "")) || 0));
+    for (const mod of mods) {
+      if (assigned.has(mod.uniqueName) || !mod.tags?.includes("jam")) continue;
+      const key = jamKey(mod);
+      group(Array.isArray(content[key]?.members) ? "other" : key).works.push(mod);
+    }
+
+    const entries = [];
+    const displayed = new Set();
+    for (const item of content.index || []) {
+      const key = item.key || item.page;
+      if (!key || displayed.has(key)) continue;
+      displayed.add(key);
+      const current = groups.get(key);
+      const info = { ...content.pages?.[item.page], ...content[item.key] };
+      entries.push({ ...item, key, info, works: current?.works || [], local: Boolean(current || Object.keys(info).length) });
+    }
+    for (const [key, current] of groups) {
+      if (!displayed.has(key)) entries.push({ ...current, local: true });
+    }
     if (!entries.length) {
-      root.innerHTML = `<p class="placeholder">${window.t ? t("jams.placeholder") : "暂未识别到 Jam 参赛 mod"}</p>`;
+      root.innerHTML = `<p class="placeholder">${t("jams.placeholder")}</p>`;
       return;
     }
-    // 历届索引:每个大赛一个跳转 chip(分组锚点或信息页锚点)
-    const navHtml = (content.index || []).map((it) => {
-      const hasPage = it.page && (content.pages || {})[it.page];
-      const hasBucket = it.key && entries.some(([k]) => k === it.key);
-      const label = (it.now ? "▶ " : "") + it.label;
-      if (hasPage) {
-        return `<button class="chip" data-scroll="sec-${esc(it.page)}">${esc(label)}</button>`;
-      }
-      if (hasBucket) {
-        return `<button class="chip" data-scroll="${esc(it.key)}">${esc(label)}</button>`;
-      }
-      return `<a class="chip" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
-    }).join("") || "";
-    const titleOf = (k) => {
-      if (content[k] && content[k].name) return content[k].name;
-      if (overrides[k] && overrides[k].name) return overrides[k].name;
-      if (k === "other") return (cfg.fallbackTitle || (window.t ? t("jams.fallbackTitle") : "其他 Jam 作品"));
-      return window.t ? t("jams.missingTitle") : "历届 Jam 届次(待补充)";   // 不做数字编号,保持可扩展
-    };
-    root.innerHTML = entries.map(([k, list]) => {
-      list.sort((a, b) => installs(b) - installs(a));
-      const o = overrides[k] || {};
-      const c = content[k] || {};
-      const sections = (c.sections || []).map((s, i) =>
-        `<div class="jam-sec"><h3>${esc(s.h)}</h3><div class="readme jam-md-${k}-${i}"></div></div>`).join("");
-      return `<section class="home-section" data-jam="${esc(k)}">
-        <h2>${esc(titleOf(k))} <span class="meta">· ${window.t ? t("jams.works", { n: list.length }) : (list.length + " 个作品")}</span></h2>
-        ${c.introZh ? `<div class="readme" data-bucket-md="${esc(k)}"></div>` : ""}
-        ${(c.officialUrl || o.officialUrl) ? `<p><a class="link" href="${esc(c.officialUrl || o.officialUrl)}" target="_blank" rel="noopener">${window.t ? t("jams.officialLink") : "官方届次页面"}</a></p>` : ""}
-        ${sections}
-        ${c.sections && c.sections.length ? `<p class="foot-note">${window.t ? t("jams.groupNote") : "译文依据官方 Jam 页面撰写,版权归主办方;参赛作品列表为本站自动聚合。"}</p>` : ""}
-        <div class="grid">${list.map((m) => cardHtml(m, THUMB_EAGER_N)).join("")}</div>
-      </section>`;
-    }).join("");
-    // 跳转条必须在 innerHTML 之后插入(否则会被覆盖)
-    if (navHtml) {
-      const nav = document.createElement("div");
-      nav.className = "chips";
-      nav.innerHTML = navHtml;
-      nav.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-scroll]");
-        if (!b) return;
-        const key = b.dataset.scroll;
-        const sec = key.startsWith("sec-")
-          ? root.querySelector(`[data-page="${key.slice(4)}"]`)
-          : root.querySelector(`section[data-jam="${key}"]`);
-        if (sec) {
-          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          sec.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        }
-      });
-      root.prepend(nav);
-    }
-    setupAllThumbs(root);
+
+    const monthFormat = new Intl.DateTimeFormat(document.documentElement.lang, {
+      year: "numeric", month: "long", timeZone: "UTC",
+    });
+    const dateText = (entry) => /^\d{4}-(0[1-9]|1[0-2])$/.test(entry.date || "")
+      ? monthFormat.format(new Date(entry.date + "-01T00:00:00Z")) : "";
+    const title = (entry) => entry.info?.name || entry.info?.titleZh || entry.label ||
+      cfg.overrides?.[entry.key]?.name ||
+      (entry.key === "other" ? t("jams.unfiled") : t("jams.round", { n: entry.key.slice(3) }));
+    const anchor = (entry) => "jam-event-" + entry.key;
+    const officialURL = (entry) => urlOf(entry.info?.officialUrl || entry.info?.url || entry.url ||
+      cfg.overrides?.[entry.key]?.officialUrl);
+    const jumpLink = (entry) => entry.local ? `href="${esc(location.pathname)}#${esc(anchor(entry))}" data-turbo="false"` :
+      `href="${esc(officialURL(entry))}" target="_blank" rel="noopener noreferrer"`;
+    const indexed = entries.filter((entry) => entry.local || officialURL(entry));
+    const directory = indexed.map((entry) => `
+      <li><a class="jam-index-link" ${jumpLink(entry)}>
+        <span><span class="jam-index-date">${esc(dateText(entry) || t("jams.archive"))}</span>
+        <strong>${esc(entry.label || title(entry))}</strong></span>
+        <span aria-hidden="true">${entry.local ? "↓" : "↗"}</span>
+      </a></li>`).join("");
+
+    const local = entries.filter((entry) => entry.local);
+    root.innerHTML = `
+      <nav class="jam-directory" aria-label="${esc(t("jams.directory"))}">
+        <h2>${t("jams.directory")}</h2>
+        <ul>${directory}</ul>
+      </nav>
+      <div class="jam-events">${local.map((entry, i) => {
+        const info = entry.info || {};
+        const cuts = Array.isArray(info.sections) ? info.sections : [];
+        const intro = Boolean(info.introZh);
+        const details = intro || cuts.length;
+        const rank = ranks.get(entry.key) || new Map();
+        const works = [...entry.works].sort((a, b) =>
+          (rank.get(a.uniqueName) || Infinity) - (rank.get(b.uniqueName) || Infinity) || installs(b) - installs(a));
+        const official = officialURL(entry);
+        const date = dateText(entry);
+        const detailCopy = details ? `
+          <details class="jam-rules"${expanded.has(anchor(entry)) ? " open" : ""}>
+            <summary>${t("jams.details")}</summary>
+            <div class="jam-rules-content">
+              ${intro ? '<div class="readme" data-jam-intro></div>' : ""}
+              ${cuts.map((section, j) => `<section class="jam-note"><h3>${esc(section.h)}</h3><div class="readme" data-jam-note="${j}"></div></section>`).join("")}
+              <p class="foot-note">${t("jams.groupNote")}</p>
+            </div>
+          </details>` : "";
+        return `
+          <section class="jam-event${i === 0 ? " jam-event-lead" : ""}" id="${esc(anchor(entry))}" data-jam="${esc(entry.key)}" aria-labelledby="${esc(anchor(entry))}-title">
+            <header class="jam-event-header">
+              <div>
+                <p class="jam-event-kicker">${esc(date || t("jams.archive"))}</p>
+                <h2 id="${esc(anchor(entry))}-title">${esc(title(entry))}</h2>
+              </div>
+              ${official ? `<a class="jam-official" href="${esc(official)}" target="_blank" rel="noopener noreferrer">${t("jams.officialLink")} <span aria-hidden="true">↗</span></a>` : ""}
+            </header>
+            ${info.summary ? `<p class="jam-summary">${esc(info.summary)}</p>` : ""}
+            ${works.length ? `<div class="jam-work-heading"><h3>${entry.key === "other" ? t("jams.unfiled") : t("jams.submissions")}</h3><span>${t("jams.works", { n: works.length })}</span></div>
+              <div class="grid jam-work-grid">${works.map((mod, j) => `<div class="jam-work">${rank.has(mod.uniqueName) ? `<span class="jam-rank">${t("jams.rank", { n: rank.get(mod.uniqueName) })}</span>` : ""}${cardHtml(mod, i === 0 ? j : THUMB_EAGER_N)}</div>`).join("")}</div>` : ""}
+            ${detailCopy}
+          </section>`;
+      }).join("")}</div>`;
+
+    const eventNodes = root.querySelectorAll(".jam-event");
+    local.forEach((entry, i) => {
+      const node = eventNodes[i];
+      const initNotes = () => {
+        if (!node.isConnected || node.dataset.notesReady) return;
+        node.dataset.notesReady = "true";
+        const intro = node.querySelector("[data-jam-intro]");
+        if (intro && entry.info?.introZh) renderMarkdownInto(intro, entry.info.introZh, "", true);
+        node.querySelectorAll("[data-jam-note]").forEach((box) => {
+          const md = entry.info?.sections?.[Number(box.dataset.jamNote)]?.md;
+          if (md) renderMarkdownInto(box, md, "", true);
+        });
+      };
+      const details = node.querySelector("details");
+      if (details?.open) initNotes();
+      else details?.addEventListener("toggle", () => { if (details.open) initNotes(); });
+    });
+    root.querySelectorAll(".jam-work .thumb-box img").forEach((img) => {
+      const box = img.parentElement;
+      const useFallback = () => box.classList.add("jam-thumb-failed");
+      img.addEventListener("error", useFallback, { once: true });
+      if (img.getAttribute("src") && img.complete && !img.naturalWidth) useFallback();
+    });
     setupLazyThumbs(root);
-    // 分组简介与章节正文: 统一走 markdown(保列表/换行),按组作用域查找
-    root.querySelectorAll("[data-bucket-md]").forEach((el) => {
-      const c = content[el.dataset.bucketMd];
-      if (c && c.introZh) renderMarkdownInto(el, c.introZh, "", true);
-    });
-    root.querySelectorAll(".jam-sec .readme").forEach((el) => {
-      const parts = el.className.match(/jam-md-(.+)-(\d+)$/);
-      if (!parts) return;
-      const c = content[parts[1]];
-      const sec = c && c.sections && c.sections[Number(parts[2])];
-      if (sec && sec.md) renderMarkdownInto(el, sec.md, "", true);
-    });
-    // 独立信息页(如 2026 Game Jam,无本地参赛分组)
-    const pagesHtml = Object.entries(content.pages || {}).map(([pk, p]) => `
-      <section class="home-section jam-sec" data-page="${esc(pk)}">
-        <h2>${esc(p.titleZh || "")}</h2>
-        <div class="readme" data-page-md></div>
-        <div class="cta-row" style="margin-top:.6rem;">
-          <a class="cta" href="${esc(p.url || "#")}" target="_blank" rel="noopener">${esc(p.urlLabelZh || (window.t ? t("jams.toOfficial") : "前往官方页面"))}</a>
-        </div>
-        ${(p.sections || []).map((s, i) => `<div class="jam-sec"><h3>${esc(s.h)}</h3><div class="readme" data-page-sec="${pk}-${i}"></div></div>`).join("")}
-        <p class="foot-note">${window.t ? t("jams.groupNote") : "译文依据官方 Jam 页面撰写,版权归主办方。"}</p>
-      </section>`).join("");
-    if (pagesHtml) root.insertAdjacentHTML("beforeend", pagesHtml);
-    // 信息页正文:按页作用域填充,避免全局选择器错位
-    Object.entries(content.pages || {}).forEach(([pk, p]) => {
-      const sec = root.querySelector(`[data-page="${pk}"]`);
-      if (!sec) return;
-      const mdBox = sec.querySelector("[data-page-md]");
-      if (mdBox && p.introZh) renderMarkdownInto(mdBox, p.introZh, "", true);
-      (p.sections || []).forEach((s, i) => {
-        const box = sec.querySelector(`[data-page-sec="${pk}-${i}"]`);
-        if (box && s.md) renderMarkdownInto(box, s.md, "", true);
-      });
-    });
+
+    // 原生链接管理历史与复制地址，首次直达等数据渲染完再定位。
+    const hash = location.hash.slice(1);
+    if (hash && !restored) {
+      const legacy = /^(jam\d+|sec-[\w-]+)$/.test(hash) ? "jam-event-" + hash.replace(/^sec-/, "") : hash;
+      const target = document.getElementById(legacy);
+      if (target && root.contains(target)) target.scrollIntoView();
+    }
   }).catch((err) => {
-    root.innerHTML = `<p class="placeholder">${window.t ? t("jams.renderFailed") : "Jam 页渲染失败:"}${esc(err && err.message ? err.message : String(err))}</p>`;
+    if (signal.aborted || !root.isConnected) return;
+    root.innerHTML = `<p class="placeholder" role="alert">${t("jams.renderFailed")} ${esc(err?.message || err)}</p>`;
   });
-  } catch (e) {
-    root.innerHTML = `<p class="placeholder">${window.t ? t("jams.renderFailed") : "Jam 页渲染失败:"}${esc(e && e.message ? e.message : String(e))}</p>`;
-  }
 }
 
 function renderHome(mods) {
@@ -1210,14 +1240,15 @@ async function boot() {
         : `数据同步于 ${ts} UTC · ${meta.zhDescriptions}/${meta.mods} 个简介已汉化`;
     }
     if (document.getElementById("featured")) renderHome(mods);
-    else if (document.getElementById("jams")) renderJams(mods);
+    else if (document.getElementById("jams")) renderJams(mods, bootAbort.signal);
     else if (document.getElementById("mod-grid")) renderList(mods);
     else renderDetail(mods);
   } catch (err) {
     if (seq !== bootSeq) return;  // 较早的请求失败也不能覆盖新页面。
     const target = document.getElementById("detail")
       || document.getElementById("mod-grid")
-      || document.getElementById("featured");
+      || document.getElementById("featured")
+      || document.getElementById("jams");
     if (target) target.innerHTML = `<p class="placeholder">${window.t ? t("load.failed") : "加载失败:"}${esc(err.message)}</p>`;
   }
 }

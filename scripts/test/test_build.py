@@ -167,3 +167,27 @@ def test_meta_with_lang_marks_language_and_counts_cjk():
     en_meta = build.meta_with_lang("en", en_mods, "2026-09-03T00:00:00Z")
     assert en_meta["lang"] == "en"
     assert en_meta["zhDescriptions"] == 0          # 官方原文不含中文
+
+
+def test_jam_archive_shares_rosters_and_tied_ranks_across_locales(monkeypatch):
+    monkeypatch.chdir(Path(__file__).resolve().parents[2])
+    english = build.build_jam_content("en")
+    official = build.load_json(Path("source/official.json"))
+    mod_ids = {mod["uniqueName"] for mod in official["releases"]}
+    rounds = [f"jam{n}" for n in range(1, 7)]
+    all_members = []
+    for key in rounds:
+        members = english[key]["members"]
+        winners = [uid for rank in english[key]["results"] for uid in rank]
+        assert set(winners) <= set(members) <= mod_ids
+        assert len(winners) == len(set(winners))
+        all_members.extend(members)
+    assert len(all_members) == len(set(all_members))
+    assert [len(group) for group in english["jam1"]["results"]] == [2, 2]
+    assert [len(group) for group in english["jam4"]["results"]] == [1, 1, 2]
+    for lang in ("zh_cn", "ja"):
+        local = build.build_jam_content(lang)
+        assert local["index"][0]["label"] != english["index"][0]["label"]
+        for key in rounds:
+            assert local[key]["members"] == english[key]["members"]
+            assert local[key]["results"] == english[key]["results"]

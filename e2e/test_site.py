@@ -572,3 +572,65 @@ def test_markdown_renderer_unavailable_keeps_plain_text(mocked_page, site_server
     expect(desc).to_have_text("第一行 <strong>第二行</strong>")
     expect(desc.locator("strong")).to_have_count(0)
     assert desc.evaluate("el => getComputedStyle(el).whiteSpace") == "pre-wrap"
+
+
+def test_jam_archive_mobile_results_and_rules(mocked_page, site_server):
+    """作品和评选先于规则；手机端目录及卡片不横向溢出。"""
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.route("**/thumbnails/**", lambda route: route.fulfill(status=404))
+    page.set_viewport_size({"width": 390, "height": 820})
+    page.goto(site_server + "/jams.html", wait_until="domcontentloaded")
+    event = page.locator("#jam-event-jam6")
+    cards = event.locator(".jam-work")
+    expect(cards).to_have_count(7)
+    assert cards.first.locator(".mod-card").get_attribute("href") == "mod/Hawkbar.GhostInTheMachine.html"
+    expect(cards.first.locator(".jam-rank")).to_have_text("第 1 名")
+    expect(cards.first.locator(".jam-thumb-failed")).to_be_visible()
+    assert page.locator(".jam-directory a").count() >= 7
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    assert page.locator("#lang-switch").evaluate("(node) => node.getBoundingClientRect().right <= innerWidth")
+    rules = event.locator("details")
+    assert not rules.evaluate("el => el.open")
+    assert rules.locator(".readme").first.inner_text() == ""
+    rules.locator("summary").click()
+    expect(rules.locator(".readme").first).to_contain_text("第六届")
+
+
+def test_jam_links_are_shareable_and_archive_not_duplicated(page, site_server):
+    from playwright.sync_api import expect
+
+    page.goto(site_server + "/jams.html#jam-event-jam5", wait_until="domcontentloaded")
+    section = page.locator("#jam-event-jam5")
+    expect(section).to_be_visible()
+    page.wait_for_function(
+        "() => Math.abs(document.querySelector('#jam-event-jam5').getBoundingClientRect().top) < 40")
+    expect(page.locator("#jam-event-jam1")).to_have_count(1)
+    expect(page.locator("#jam-event-jan-2023")).to_have_count(0)
+    page.locator('.jam-directory a[href$="#jam-event-jam4"]').click()
+    expect(page).to_have_url(re.compile(r"#jam-event-jam4$"))
+    page.go_back()
+    expect(page).to_have_url(re.compile(r"#jam-event-jam5$"))
+    page.select_option("#lang-switch", "ja")
+    expect(page.locator("html")).to_have_attribute("lang", "ja")
+    expect(page.locator(".jam-directory h2")).to_have_text("開催回一覧")
+    assert page.locator('.jam-directory a[href*="/jam/game-jam-2026"]').count() == 1
+
+
+def test_jam_official_archives_keep_ties_and_english_fallback(mocked_page, site_server):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.route("**/data/jam_content.json?*", lambda route: route.fulfill(status=503))
+    page.goto(site_server + "/jams.html#jam-event-jam4", wait_until="domcontentloaded")
+
+    latest = page.locator("#jam-event-jam6")
+    expect(latest.locator("h2")).to_have_text("Time Loop Mod Jam")
+    expect(latest.locator(".jam-work")).to_have_count(7)
+    expect(latest.locator(".jam-rank")).to_have_count(4)
+    first = page.locator("#jam-event-jam1")
+    expect(first.locator(".jam-work")).to_have_count(14)
+    expect(first.locator(".jam-rank")).to_have_text(["第 1 名", "第 1 名", "第 2 名", "第 2 名"])
+    fourth = page.locator("#jam-event-jam4")
+    expect(fourth.locator(".jam-rank")).to_have_text(["第 1 名", "第 2 名", "第 3 名", "第 3 名"])

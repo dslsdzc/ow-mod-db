@@ -416,6 +416,28 @@ def build_seo_files(dist: Path, mods: list[dict], generated_at: str,
         "User-agent: *\nAllow: /\n\nSitemap: " + site_url + "/sitemap.xml\n", encoding="utf-8")
 
 
+def build_jam_content(lang: str) -> dict:
+    """Localize descriptions without duplicating official entries or placements."""
+    archive = load_json(lang_file("jam_content", "en"))
+    if lang == "en":
+        return archive
+    localized = load_json(lang_file("jam_content", lang))
+    if not archive:
+        return localized
+    content = {**archive, **localized}
+    for key, event in archive.items():
+        if not re.fullmatch(r"jam\d+", key):
+            continue
+        local_event = localized.get(key, {})
+        # Early editions keep their localized introductions in the pages section.
+        # Do not add English summaries above localized archive text.
+        copy = {**event, **local_event} if not localized else {
+            "officialUrl": event["officialUrl"], **local_event,
+        }
+        content[key] = {**copy, "members": event["members"], "results": event["results"]}
+    return content
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate per-language site data and zh database.json")
     parser.add_argument("--lang", default="zh_cn",
@@ -461,7 +483,7 @@ def main() -> None:
         save_json(data_dir / "readmes.json", readmes)
         save_json(data_dir / "licenses.json", load_json(Path(args.licenses)))
         save_json(data_dir / "jams.json", load_json(lang_file("jams", lang)))
-        save_json(data_dir / "jam_content.json", load_json(lang_file("jam_content", lang)))
+        save_json(data_dir / "jam_content.json", build_jam_content(lang))
 
     deploy_site(Path(args.site), dist)
     # 静态详情页(SEO/社交抓取; 所有界面语言共享同一页面, JS 按所选语言取数渲染)
