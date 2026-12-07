@@ -39,31 +39,44 @@
   </nav>
 </header>
 <main id="content">
-  <section class="hero">
-    <h1 data-i18n="manager.title">Outer Wilds Mod Manager(OWMM)</h1>
-    <p class="intro" data-i18n="manager.intro">官方出品的 MOD 管理器:一键下载、安装、更新 MOD,管理游戏内翻译,加载 OWML 模组框架。本站(中文镜像)的数据可以直接在管理器里使用。</p>
+  <section class="hero page-hero">
+    <h1 data-i18n="manager.title">模组管理器与 OWML</h1>
+    <p class="intro" data-i18n="manager.intro">Mod Manager 管理下载、更新和启停；OWML 则在游戏运行时加载模组。想玩模组，从安装管理器开始。</p>
   </section>
 
-  <section class="home-section">
-    <h2 data-i18n="manager.dlTitle">下载与安装</h2>
-    <p data-i18n="manager.dlStep1">1. 到官方发布页下载最新版(Windows 便携版或安装版),解压后运行即可。</p>
-    <p data-i18n="manager.dlStep2">2. 管理器会自动安装 OWML 框架;首次运行按提示选择游戏安装目录。</p>
+  <section class="home-section" aria-labelledby="manager-download">
+    <h2 id="manager-download" data-i18n="manager.dlTitle">下载与安装</h2>
+    <ol class="manager-steps">
+      <li data-i18n="manager.dlStep1">打开社区下载页，按系统选择安装包。Steam Deck 用桌面模式的 Discover；macOS 版目前是实验性的。</li>
+      <li data-i18n="manager.dlStep2">打开管理器，按提示确认游戏目录并安装 OWML。然后在管理器里安装模组，第一次从管理器启动游戏。</li>
+    </ol>
     <div class="cta-row">
-      <a class="cta" href="https://github.com/ow-mods/ow-mod-manager/releases" target="_blank" rel="noopener" data-i18n="manager.dlLink">官方下载页面</a>
-      <a class="cta" href="https://outerwildsmods.com/mod-manager" target="_blank" rel="noopener" data-i18n="manager.officialPage">官网介绍页</a>
+      <a class="cta" href="https://outerwildsmods.com/mod-manager/" data-i18n="manager.dlLink">下载 Mod Manager</a>
+      <a class="cta manager-guide-cta" href="#owml-guide" data-turbo="false" data-i18n="manager.guideTitle">OWML 入门</a>
     </div>
   </section>
 
-  <section class="home-section">
-    <h2 data-i18n="manager.useTitle">使用本站中文数据库</h2>
-    <p data-i18n="manager.useStep1">在 Mod Manager 中打开 设置(齿轮) → Advanced / 高级,把 Database URL 改为本站地址,游戏内就会显示中文简介:</p>
-    <p><code data-i18n="footer.dbUrl">https://dslsdzc.github.io/ow-mod-db/database.json</code></p>
-    <p data-i18n="manager.useNote">之后每次启动管理器都会自动检查本站最新数据(约 30 分钟轮询同步上游,新增 MOD 自动翻译)。</p>
+  <section class="home-section" aria-labelledby="owml-guide">
+    <h2 id="owml-guide" data-i18n="manager.guideTitle">OWML 入门</h2>
+    <p data-i18n="manager.guidePlay">不用单独手动安装 OWML。如果模组没载入，先确认游戏和 OWML 的版本，再检查模组的依赖是否装齐。</p>
+    <p data-i18n="manager.guideDev">如果你想写模组，可以用项目模板起步。ModHelper 提供资源、配置和事件等接口；如果需要修改原版行为，可参考英文文档里的 Harmony 指南。</p>
+    <div class="catalog-shortcuts">
+      <a class="link" href="https://owml.outerwildsmods.com/start-here/" data-i18n="manager.guideStart">入门原文（英文）</a>
+      <a class="link" href="https://owml.outerwildsmods.com/mod-helper/mod-helper/" data-i18n="manager.guideApi">ModHelper 接口参考</a>
+      <a class="link" href="https://github.com/ow-mods/owml/blob/master/LICENSE" data-i18n="manager.guideLicense">OWML 许可（MIT）</a>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="manager-database">
+    <h2 id="manager-database" data-i18n="manager.useTitle">在管理器中显示中文简介</h2>
+    <p data-i18n="manager.useStep1">打开设置（齿轮）→ 通用设置 → 数据库网址，粘贴下面的地址，再点保存。</p>
+    <p><code class="manager-db-url" data-i18n="footer.dbUrl">https://dslsdzc.github.io/ow-mod-db/database.json</code></p>
+    <p data-i18n="manager.useNote">这只会改变管理器目录中的模组简介，不会汉化游戏或模组本身。游戏内语言支持以各模组为准。</p>
   </section>
 
   <section class="home-section">
     <h2 data-i18n="manager.noteTitle">说明</h2>
-    <p data-i18n="manager.note">本页为中文镜像站的介绍页,Mod Manager 本体与数据版权归 ow-mods 团队(MIT)。遇到管理器本身的问题请到官方 Discord 或仓库反馈。</p>
+    <p data-i18n="manager.note">本站是非官方翻译镜像。管理器和 OWML 本体都由上游社区维护；问题请到各自的仓库反馈。</p>
   </section>
 </main>
 <footer>

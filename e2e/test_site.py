@@ -588,7 +588,7 @@ def test_jam_archive_mobile_results_and_rules(mocked_page, site_server):
     expect(cards).to_have_count(7)
     assert cards.first.locator(".mod-card").get_attribute("href") == "mod/Hawkbar.GhostInTheMachine.html"
     expect(cards.first.locator(".jam-rank")).to_have_text("第 1 名")
-    expect(cards.first.locator(".jam-thumb-failed")).to_be_visible()
+    expect(cards.first.locator(".mod-cover.thumb-unavailable")).to_be_visible()
     assert page.locator(".jam-directory a").count() >= 7
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert page.locator("#lang-switch").evaluate("(node) => node.getBoundingClientRect().right <= innerWidth")
@@ -732,6 +732,31 @@ def test_home_search_submits_to_a_shareable_url(page, site_server):
     expect(page.locator(".mod-card").first).to_contain_text("EyeWitness", ignore_case=True)
 
 
+@pytest.mark.parametrize("width, lang, button_text", [
+    (320, "zh-CN", "搜索模组"),
+    (360, "zh-CN", "搜索模组"),
+    (390, "ja", "MODを検索"),
+    (1280, "zh-CN", "搜索模组"),
+])
+def test_home_search_input_and_button_share_one_row(page, site_server, width, lang, button_text):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": width, "height": 820})
+    page.add_init_script(f"localStorage.setItem('ui-lang', '{lang}')")
+    page.goto(site_server + "/index.html")
+    form = page.locator(".catalog-search")
+    field = form.locator("#home-search")
+    button = form.get_by_role("button", name=button_text)
+    expect(button).to_be_visible()
+    field_box, button_box, form_box = field.bounding_box(), button.bounding_box(), form.bounding_box()
+    assert abs(field_box["y"] - button_box["y"]) <= 1
+    assert field_box["x"] + field_box["width"] <= button_box["x"]
+    assert button_box["x"] + button_box["width"] <= form_box["x"] + form_box["width"] + 1
+    assert field_box["width"] >= 120
+    assert min(field_box["height"], button_box["height"]) >= 44
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
 def test_catalog_and_install_links_survive_without_js(browser, site_server):
     from playwright.sync_api import expect
 
@@ -767,6 +792,52 @@ def test_catalog_unavailable_thumbnails_use_fallback(mocked_page, site_server):
     expect(page.locator(".install-summary")).to_be_visible()
 
 
+def test_home_mod_covers_fill_card_and_only_use_backdrop_when_missing(mocked_page, site_server):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.set_viewport_size({"width": 390, "height": 820})
+    mods = [
+        {
+            "uniqueName": f"Test.{name}", "name": name, "authorDisplay": "Author",
+            "description": "Example", "version": "1.0", "downloadCount": index,
+            "thumbnail": {"main": image} if image else {},
+        }
+        for index, (name, image) in enumerate([
+            ("No cover", None), ("Failed cover", "failed.png"), ("Square cover", "square.svg"),
+        ], 1)
+    ]
+    page.route("**/data/mods.json?*", lambda route: route.fulfill(json={"mods": mods}))
+    page.route("**/thumbnails/failed.png", lambda route: route.fulfill(status=404))
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144"><rect width="100%" height="100%" fill="teal"/></svg>'
+    page.route("**/thumbnails/square.svg", lambda route: route.fulfill(content_type="image/svg+xml", body=svg))
+    page.goto(site_server + "/index.html")
+
+    main_section = page.locator("#featured section").first
+    for name, state in (("Square cover", "loaded"), ("No cover", "missing"), ("Failed cover", "failed")):
+        card = main_section.locator(".mod-card").filter(has=page.get_by_role("heading", name=name, exact=True))
+        cover = card.locator(".mod-cover")
+        expect(cover).to_be_visible()
+        geom = card.evaluate("""card => {
+            const box = card.querySelector('.mod-cover');
+            const c = card.getBoundingClientRect();
+            const b = box.getBoundingClientRect();
+            return {align: Math.abs(b.left - c.left) + Math.abs(b.right - c.right), ratio: b.width / b.height};
+        }""")
+        assert geom["align"] <= 1
+        assert geom["ratio"] == pytest.approx(16 / 9, rel=.01)
+        if state == "loaded":
+            expect(cover.locator("img")).to_have_js_property("naturalWidth", 144)
+            expect(cover.locator("img")).to_have_css("object-fit", "cover")
+            expect(cover).to_have_css("background-image", "none")
+            expect(cover.locator(".ph-text")).to_be_hidden()
+        else:
+            expect(cover.locator(".ph-text")).to_have_text(name)
+            expect(cover.locator(".ph-text")).to_be_visible()
+            assert "/png/16to9.webp" in cover.evaluate("box => getComputedStyle(box).backgroundImage")
+            expect(cover.locator("img")).to_be_hidden()
+
+
 @pytest.mark.parametrize("fault", ["network", "json", "shape"])
 def test_catalog_uses_english_when_local_payload_cannot_be_used(mocked_page, site_server, fault):
     from playwright.sync_api import expect
@@ -784,6 +855,23 @@ def test_catalog_uses_english_when_local_payload_cannot_be_used(mocked_page, sit
     page.goto(site_server + "/mods.html?q=EyeWitness")
     expect(page.locator(".mod-card h3")).to_have_text(["EyeWitness"])
     expect(page.locator(".catalog-error")).to_have_count(0)
+
+
+def test_catalog_keeps_search_typed_before_catalog_data_arrives(mocked_page, site_server):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    waiting = []
+    page.route("**/data/mods.json?*", lambda route: waiting.append(route))
+    with page.expect_request("**/data/mods.json?*"):
+        page.goto(site_server + "/mods.html?q=EyeWitness", wait_until="domcontentloaded")
+    expect(page.locator('meta[name="turbo-cache-control"]')).to_have_attribute("content", "no-preview")
+    page.locator("#search").fill("Heliostudy")
+    assert waiting
+    waiting[0].fulfill(json={"mods": _mods()})
+    expect(page.locator("#search")).to_have_value("Heliostudy")
+    expect(page.locator('.mod-card[href^="mod/2walker2.OWJam5ModProject.html?"]')).to_be_visible()
+    expect(page).to_have_url(site_server + "/mods.html?q=Heliostudy")
 
 
 def test_catalog_back_retains_each_detail_entry_across_history(page, site_server):
@@ -867,3 +955,56 @@ def test_mobile_navigation_fits_one_row_with_44px_targets(page, site_server, wid
         assert max(b["center"] for b in boxes) - min(b["center"] for b in boxes) <= 1, (path,boxes)
         assert all(b["width"] >= 44 and b["height"] >= 44 and b["left"] >= 0 and b["right"] <= width for b in boxes), (path,boxes)
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), path
+
+
+
+@pytest.mark.parametrize("width, lang, heading", [
+    (320, "zh-CN", "历届 Game Jam"),
+    (1280, "ja", "歴代 Game Jam"),
+])
+def test_jam_hero_matches_home_and_leads_to_the_archive(page, site_server, width, lang, heading):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": width, "height": 820})
+    page.add_init_script(f"localStorage.setItem('ui-lang', '{lang}')")
+    page.goto(site_server + "/index.html")
+    read_style = """box => {
+        const style = getComputedStyle(box);
+        return [box.getBoundingClientRect().left, style.padding, style.borderRadius,
+          style.backgroundImage, getComputedStyle(box.querySelector('h1')).fontSize];
+    }"""
+    home_style = page.locator(".page-hero").evaluate(read_style)
+    page.goto(site_server + "/jams.html")
+    jam = page.locator(".page-hero")
+    expect(jam.get_by_role("heading", level=1)).to_have_text(heading)
+    expect(jam.locator(":scope > .intro")).to_be_visible()
+    assert jam.evaluate(read_style) == home_style
+    expect(page.locator('.jam-directory a[href$="#jam-event-game-jam-2026"]')).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
+
+@pytest.mark.parametrize("width, lang, title, settings, db_path", [
+    (320, "zh-CN", "模组管理器与 OWML", "通用设置 → 数据库网址", "/database.json"),
+    (390, "ja", "MODマネージャーと OWML", "全般的な設定 → データベースURL", "/data/ja/database.json"),
+])
+def test_manager_guide_uses_current_download_and_localized_catalog_settings(page, site_server,
+                                                                           width, lang, title, settings, db_path):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": width, "height": 820})
+    page.add_init_script(f"localStorage.setItem('ui-lang', '{lang}')")
+    page.goto(site_server + "/mod-manager.html")
+    expect(page.get_by_role("heading", level=1)).to_have_text(title)
+    expect(page.locator('[data-i18n="manager.dlLink"]')).to_have_attribute(
+        "href", "https://outerwildsmods.com/mod-manager/"
+    )
+    assert page.locator("a[href*='ow-mod-manager/releases']").count() == 0
+    expect(page.locator('a[href="#owml-guide"]')).to_be_visible()
+    guide = page.locator('section[aria-labelledby="owml-guide"]')
+    expect(guide).to_be_visible()
+    expect(guide.locator("a").first).to_have_attribute("href", "https://owml.outerwildsmods.com/start-here/")
+    expect(guide.locator('a[href$="/LICENSE"]')).to_be_visible()
+    expect(page.locator('[data-i18n="manager.useStep1"]')).to_contain_text(settings)
+    expect(page.locator(".manager-db-url")).to_have_text("https://dslsdzc.github.io/ow-mod-db" + db_path)
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")

@@ -156,7 +156,7 @@ footer code { background: var(--md-surface-container-high); padding: .1rem .4rem
 .mod-card .thumb { width: 100%; aspect-ratio: 16/9; object-fit: contain;
                    background: var(--md-surface-container-high); }
 .thumb-box { display: block; overflow: hidden; border-radius: var(--md-corner-s);
-             aspect-ratio: 16/9;               /* 加载前默认比例,防跳动;JS 按原图比例覆盖 */
+             aspect-ratio: 16/9;               /* 卡片固定画幅；仅详情页按原图比例调整。 */
              background-size: cover; background-position: center;
              background-color: var(--md-surface-container-high); }
 .thumb-box img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -165,7 +165,23 @@ footer code { background: var(--md-surface-container-high); padding: .1rem .4rem
 .ph-text { color: var(--md-on-surface); font-size: 1.7rem; font-weight: 700;
            text-shadow: 0 1px 8px rgba(0,0,0,.55); letter-spacing: .06em;
            text-align: center; line-height: 1.3; padding: 0 .8rem; }
-.mod-card .ph-text { font-size: 1.1rem; font-weight: 600; }  /* 卡片空间小,全名用小字号 */
+/* Catalogue cards use the full card width; a background illustration is a fallback, not a second image. */
+.mod-card.has-cover { padding: 0; overflow: hidden; }
+.mod-card.has-cover .mod-cover { position: relative; border-radius: 0; }
+.mod-card.has-cover .mod-cover img { object-fit: cover; }
+.mod-card.has-cover .mod-cover:is(.ph-thumb, .thumb-unavailable) {
+  background: center / cover no-repeat url("../png/16to9.webp") var(--md-surface-container-high);
+}
+.mod-cover .ph-text { display: none; }
+.mod-cover:is(.ph-thumb, .thumb-unavailable) .ph-text {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  overflow: hidden; overflow-wrap: anywhere;
+  font-size: 1.1rem; font-weight: 600;
+  background: #1c100d65;
+}
+.mod-card-body { padding: var(--mod-card-padding, 1rem); }
+.mod-card-body h3:first-child { margin-top: 0; }
 .detail-thumb .ph-text { font-size: 2.6rem; }
 .mod-card h3 { margin: .7rem 0 .2rem; font-size: 1rem; font-weight: 600; overflow-wrap: break-word; }
 .mod-card .meta { color: var(--md-on-surface-variant); font-size: .82rem; overflow-wrap: break-word; }
@@ -321,32 +337,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .trend-tip span { color: var(--md-primary); font-weight: 600; font-size: .82rem; }
 
 /* Game Jam archive */
-.jam-page main { padding-top: 1.1rem; }
-.jam-hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: clamp(1.2rem, 4vw, 2.6rem);
-  border: 1px solid var(--md-outline-variant);
-  border-radius: 1.35rem;
-  background: radial-gradient(ellipse at 100% 0%, #694330 0%, transparent 69%), var(--md-surface-container);
-}
-.jam-hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: 18rem;
-  aspect-ratio: 1;
-  right: -4rem;
-  top: -8rem;
-  border: 1px solid #dca27855;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2.1rem #dca27816, 0 0 0 4.5rem #dca27815, 0 0 0 7rem #dca27811;
-}
-.jam-hero h1 { margin: .38rem 0 .5rem; font-size: clamp(1.8rem, 4.6vw, 3.25rem); line-height: 1.14; }
-.jam-hero p { margin: 0; max-width: 46ch; }
-.jam-eyebrow, .jam-event-kicker, .jam-index-date { color: var(--md-primary); font-size: .79rem; font-weight: 650; }
+.jam-event-kicker, .jam-index-date { color: var(--md-primary); font-size: .79rem; font-weight: 650; }
 .jam-directory { margin: 1.45rem 0; }
 .jam-directory h2 { margin: 0 0 .55rem; font-size: .95rem; }
 .jam-directory ul {
@@ -383,14 +374,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .jam-work-heading > span { font-size: .8rem; color: var(--md-on-surface-variant); }
 .jam-work-grid { grid-template-columns: repeat(4,minmax(0, 1fr)); gap: .65rem; }
 .jam-work { position: relative; min-width: 0; }
-.jam-work .mod-card { height: 100%; padding: .6rem; }
-.jam-work .mod-card .thumb-box { aspect-ratio: 16/9; }
-.jam-work .mod-card .jam-thumb-failed {
-  background: radial-gradient(circle at 65% 40%, #e7ba8655 0 7%, transparent 8%),
-              repeating-radial-gradient(ellipse at 65% 40%, #dca2781c 0 1px, transparent 2px 19px),
-              var(--md-surface-container-high);
-}
-.jam-thumb-failed img { visibility: hidden; }
+.jam-work .mod-card { height: 100%; --mod-card-padding: .6rem; }
 .jam-work .mod-card .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .jam-rank {
   position: absolute; z-index: 1; inset: .5rem auto auto .5rem;
@@ -422,7 +406,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .jam-directory ul, .jam-work-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
 }
 @media (max-width: 600px) {
-  .jam-page main { padding-inline: .75rem; }
   .jam-directory ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .jam-directory { margin: 1rem 0; }
   .jam-work-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
@@ -430,22 +413,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 /* Catalog: discovery controls and installation facts use the same surface tokens. */
-.catalog-hero, .install-summary {
+.page-hero, .install-summary {
   padding: clamp(.9rem, 3vw, 1.6rem);
   border: 1px solid var(--md-outline-variant);
   border-radius: var(--md-corner-m);
   background: var(--md-surface-container-low);
 }
-.catalog-hero {
-  background: radial-gradient(ellipse at 100% 0%, #694330 0%, transparent 69%), var(--md-surface-container);
+.page-hero {
+  background:
+    radial-gradient(circle at right top,
+      transparent 3.75rem, #dca27833 3.8rem 3.86rem,
+      transparent 3.92rem 5.5rem, #dca27824 5.55rem 5.61rem, transparent 5.67rem),
+    radial-gradient(ellipse at right top, #694330, transparent 69%),
+    var(--md-surface-container);
   margin-bottom: 1rem;
 }
-.catalog-hero h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); }
-.catalog-hero .intro { max-width: 62ch; }
-.catalog-search { display: flex; gap: .55rem; flex-wrap: wrap; max-width: 38rem; margin: .85rem 0; }
+.page-hero h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); }
+.page-hero .intro { max-width: 62ch; }
+.catalog-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .55rem;
+  max-width: 38rem;
+  margin: .85rem 0;
+}
 .catalog-search input {
-  flex: 1 1 13rem;
+  width: 100%;
   min-width: 0;
+  min-height: 44px;
   border: 1px solid var(--md-outline-variant);
   border-radius: var(--md-corner-full);
   background: var(--md-surface);
@@ -454,6 +449,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font: inherit;
 }
 .catalog-primary {
+  min-height: 44px;
+  white-space: nowrap;
   padding: .65rem 1rem;
   border: 0;
   border-radius: var(--md-corner-full);
@@ -465,6 +462,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .catalog-shortcuts, .catalog-badges, .catalog-results { display: flex; gap: .4rem .85rem; flex-wrap: wrap; align-items: center; }
 .catalog-shortcuts { font-size: .88rem; }
+.manager-steps { color: var(--md-on-surface-variant); line-height: 1.75; max-width: 70ch; padding-inline-start: 1.5em; }
+.manager-steps li + li { margin-top: .35rem; }
+.manager-guide-cta { background: var(--md-surface-container-high); color: var(--md-on-surface); }
+.manager-db-url { overflow-wrap: anywhere; }
 .catalog-results { margin: 0 0 .7rem; }
 .catalog-badges { margin: .3rem 0; padding: 0; list-style: none; }
 .catalog-badges > * {

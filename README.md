@@ -6,8 +6,8 @@
   - 首页三栏(热门 / 热门新 / 最近更新)与官方站点同构
   - 全部 MOD 列表:搜索、排序、tag 筛选
   - 详情页:中文简介与更新说明、README(中文优先,可切换英文原文)、许可白名单翻译、一键安装(需 OWMM)、讨论区(giscus)
-- **可替换 database.json**: 在 Outer Wilds Mod Manager 中把数据库网址改为
-  `https://dslsdzc.github.io/ow-mod-db/database.json`,游戏内即可看到中文简介
+- **可替换 database.json**: 在 Outer Wilds Mod Manager 的通用设置中，将数据库网址改为
+  `https://dslsdzc.github.io/ow-mod-db/database.json` 并保存。译文显示在管理器的模组目录，不会改变游戏语言。
 
 ## 工作方式
 

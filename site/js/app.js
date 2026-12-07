@@ -40,7 +40,7 @@ function setupThumbBox(box) {
   const img = box.querySelector("img");
   if (!img) return;
   const apply = () => {
-    if (!img.naturalWidth) return;
+    if (!img.naturalWidth || !box.classList.contains("detail-thumb")) return;
     const k = ratioKey(img.naturalWidth, img.naturalHeight);
     box.style.aspectRatio = k;
     box.style.backgroundImage = `url("${THUMB_BG[k]}")`;
@@ -115,20 +115,22 @@ function cardHtml(m, idx, catalogQuery = "") {
     : ((idx || 0) < THUMB_EAGER_N
       ? `<img src="${esc(thumb)}" alt="" loading="eager" fetchpriority="high" decoding="async">`
       : `<img data-src="${esc(thumb)}" alt="" decoding="async">`);
-  const visual = thumb
-    ? `<span class="thumb-box">${img}</span>`
-    : `<span class="thumb-box ph-thumb" style="background-image:url('png/16to9.webp')"><span class="ph-text">${esc(m.name || m.uniqueName || "?")}</span></span>`;
+  const visual = `<span class="thumb-box mod-cover${thumb ? "" : " ph-thumb"}" aria-hidden="true">
+    ${img}<span class="ph-text">${esc(m.name || m.uniqueName || "?")}</span>
+  </span>`;
   const context = catalogQuery ? "?" + new URLSearchParams({ catalog: catalogQuery }) : "";
-  return `<a class="mod-card" href="mod/${encodeURIComponent(m.uniqueName)}.html${esc(context)}">
+  return `<a class="mod-card has-cover" href="mod/${encodeURIComponent(m.uniqueName)}.html${esc(context)}">
     ${visual}
-    <h3>${esc(m.name)}</h3>
-    ${m.originalName && m.originalName !== m.name ? `<p class="catalog-original">${esc(m.originalName)}</p>` : ""}
-    <div class="meta">${esc(m.authorDisplay)} · v${esc(m.version)} · ${window.t ? t("meta.downloads", { n: m.downloadCount }) : (m.downloadCount + " 次下载")}</div>
-    ${(verifiedChinese(m) || modHasDlc(m)) ? `<div class="catalog-badges">
-      ${verifiedChinese(m) ? `<span>${t("catalog.zhConfirmed")}</span>` : ""}
-      ${modHasDlc(m) ? `<span>${t("tag.requires-dlc")}</span>` : ""}
+    <div class="mod-card-body">
+      <h3>${esc(m.name)}</h3>
+      ${m.originalName && m.originalName !== m.name ? `<p class="catalog-original">${esc(m.originalName)}</p>` : ""}
+      <div class="meta">${esc(m.authorDisplay)} · v${esc(m.version)} · ${window.t ? t("meta.downloads", { n: m.downloadCount }) : (m.downloadCount + " 次下载")}</div>
+      ${(verifiedChinese(m) || modHasDlc(m)) ? `<div class="catalog-badges">
+        ${verifiedChinese(m) ? `<span>${t("catalog.zhConfirmed")}</span>` : ""}
+        ${modHasDlc(m) ? `<span>${t("tag.requires-dlc")}</span>` : ""}
     </div>` : ""}
     <p class="desc">${esc(m.description)}</p>
+    </div>
   </a>`;
 }
 
@@ -324,12 +326,7 @@ function renderJams(mods, signal) {
       if (details?.open) initNotes();
       else details?.addEventListener("toggle", () => { if (details.open) initNotes(); });
     });
-    root.querySelectorAll(".jam-work .thumb-box img").forEach((img) => {
-      const box = img.parentElement;
-      const useFallback = () => box.classList.add("jam-thumb-failed");
-      img.addEventListener("error", useFallback, { once: true });
-      if (img.getAttribute("src") && img.complete && !img.naturalWidth) useFallback();
-    });
+    setupAllThumbs(root);
     setupLazyThumbs(root);
 
     // 原生链接管理历史与复制地址，首次直达等数据渲染完再定位。
@@ -377,6 +374,12 @@ function catalogBackHref() {
   return "mods.html" + (query ? "?" + query : "");
 }
 
+// 数据还没到时也允许输入；不要用链接中的旧查询覆盖本次输入。
+const editedCatalogSearch = new WeakSet();
+document.addEventListener("input", ({ target }) => {
+  if (target?.id === "search") editedCatalogSearch.add(target);
+});
+
 function renderList(mods) {
   const grid = document.getElementById("mod-grid");
   const search = document.getElementById("search");
@@ -396,7 +399,9 @@ function renderList(mods) {
   const setSelect = (select, value, fallback = "") => {
     select.value = [...select.options].some((option) => option.value === value) ? value : fallback;
   };
-  search.value = params.get("q") || "";
+  if (!editedCatalogSearch.has(search) && search.value === search.defaultValue) {
+    search.value = params.get("q") || "";
+  }
   setSelect(sort, params.get("sort"), "installs");
   setSelect(language, params.get("lang"));
   setSelect(dlc, params.get("dlc"));
