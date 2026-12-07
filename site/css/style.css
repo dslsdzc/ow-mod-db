@@ -242,6 +242,7 @@ footer code { background: var(--md-surface-container-high); padding: .1rem .4rem
 
 /* ---- readme rendering ---- */
 .readme { line-height: 1.8; font-size: .95rem; overflow-wrap: break-word; }
+.readme.markdown-plain { white-space: pre-wrap; overflow-wrap: anywhere; }
 .readme img { max-width: 100%; height: auto; border-radius: var(--md-corner-s); }
 .readme pre { background: var(--md-surface-container-high); padding: .8rem 1rem;
               border-radius: var(--md-corner-s); overflow-x: auto; }

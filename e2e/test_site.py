@@ -489,7 +489,7 @@ def test_turbo_back_preserves_filters_and_rebinds_language(page, site_server):
     assert 0 < filtered_count < full_count
     for _ in range(2):
         cards.first.click()
-        expect(page.locator("#detail .detail h1")).to_be_visible()
+        expect(page.locator("#detail > .detail > h1")).to_be_visible()
         page.go_back()
         expect(gameplay).to_have_count(1)
         expect(chips).to_have_count(chip_count)
@@ -529,3 +529,46 @@ def test_turbo_ignores_failure_from_previous_page(page, site_server):
         await new Promise(resolve => setTimeout(resolve, 0));
     }""")
     expect(page.locator("#featured .mod-card").first).to_be_visible(timeout=1000)
+
+
+def test_markdown_stays_readable_while_turbo_loads_renderer(mocked_page, site_server):
+    """截图回归：首次由列表进入配音模组，即使渲染器慢，正文也不会消失。"""
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    pending = []
+    page.route(re.compile(r"/js/vendor/(marked|purify)\.min\.js(?:\?|$)"), lambda route: pending.append(route))
+    page.goto(site_server + "/mods.html", wait_until="domcontentloaded")
+    page.locator("#search").fill("Voice Acting Mod")
+    page.locator('a.mod-card[href="mod/Krevace.VoiceMod.html"]').click()
+    desc = page.locator("#desc-md")
+    release = page.locator("#release-md")
+    expect(desc).to_contain_text("所有角色")
+    expect(release).to_contain_text("预告片")
+    expect(desc).to_have_class(re.compile(r"markdown-plain"))
+
+    # Playwright 保留这两个响应，模拟加载顺序滞后，不依赖网络速度。
+    assert len(pending) == 2
+    for route in pending:
+        route.continue_()
+    expect(desc.locator("p")).to_contain_text("所有角色")
+    expect(release.locator("p").last).to_contain_text("预告片")
+    expect(desc).not_to_have_class(re.compile(r"markdown-plain"))
+
+
+def test_markdown_renderer_unavailable_keeps_plain_text(mocked_page, site_server):
+    """本地脚本完全加载失败时，原文字段仍可见，且任何标签按文字显示。"""
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.route(re.compile(r"/js/vendor/(marked|purify)\.min\.js(?:\?|$)"),
+               lambda route: route.fulfill(status=503))
+    page.goto(site_server + "/mod/Krevace.VoiceMod.html", wait_until="domcontentloaded")
+    expect(page.locator("#desc-md")).to_contain_text("所有角色")
+    expect(page.locator("#release-md")).to_contain_text("预告片")
+    page.evaluate(r"""() => renderMarkdownInto(
+        document.getElementById('desc-md'), '第一行\n<strong>第二行</strong>', '')""")
+    desc = page.locator("#desc-md")
+    expect(desc).to_have_text("第一行 <strong>第二行</strong>")
+    expect(desc.locator("strong")).to_have_count(0)
+    assert desc.evaluate("el => getComputedStyle(el).whiteSpace") == "pre-wrap"

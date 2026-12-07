@@ -1,3 +1,6 @@
+// 以脚本自身为基准：Turbo 切换详情页时会改变文档的 <base>。
+const vendorRoot = new URL("vendor/", document.currentScript.src);
+
 // zh_cn 数据在根 data/ 下,其余语言在 data/<lang_dir>/ 下;统一带 DATA_V 缓存戳
 function contentUrl(name) {
   const base = (window.LANG_DIR_CODE === "zh_cn") ? "data/" : "data/" + window.LANG_DIR_CODE + "/";
@@ -422,13 +425,65 @@ function rewriteOfficialModLinks(scope) {
   });
 }
 
-function renderMarkdownInto(el, md, baseUrl, breaks) {
-  if (!window.marked || !window.DOMPurify) {
-    el.innerHTML = `<p class="placeholder">${window.t ? t("readme.libMissing") : "渲染库未加载(CDN 不可达)," }<a class="link" href="${esc(baseUrl)}" target="_blank" rel="noopener">${window.t ? t("readme.openRepo") : "打开仓库原文目录"}</a></p>`;
+const markdownJobs = new WeakMap();
+const vendorLoading = new Map();
+
+function loadVendor(file, ready) {
+  if (ready()) return Promise.resolve();
+  if (!vendorLoading.has(file)) {
+    const loading = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = new URL(file, vendorRoot).href;
+      const finish = () => {
+        clearTimeout(timer);
+        if (ready()) resolve();
+        else {
+          script.remove();
+          reject(new Error(file + " is unavailable"));
+        }
+      };
+      const timer = setTimeout(finish, 8000);
+      script.addEventListener("load", finish, { once: true });
+      script.addEventListener("error", finish, { once: true });
+      document.head.appendChild(script);
+    }).finally(() => vendorLoading.delete(file));
+    vendorLoading.set(file, loading);
+  }
+  return vendorLoading.get(file);
+}
+
+const hasMarked = () => typeof window.marked?.parse === "function";
+const hasPurify = () => typeof window.DOMPurify?.sanitize === "function" && window.DOMPurify.isSupported;
+
+async function renderMarkdownInto(el, md, baseUrl, breaks) {
+  const job = {};
+  markdownJobs.set(el, job);
+  const plain = () => {
+    el.classList.add("markdown-plain");
+    el.textContent = md;
+  };
+
+  if (!hasMarked() || !hasPurify()) {
+    plain();
+    try {
+      await Promise.all([
+        loadVendor("marked.min.js", hasMarked),
+        loadVendor("purify.min.js", hasPurify),
+      ]);
+    } catch {
+      return;  // 不管失败原因，原文仍可读；后续渲染可再次请求。
+    }
+    if (!el.isConnected || markdownJobs.get(el) !== job) return;
+  }
+
+  try {
+    const raw = window.marked.parse(md, { gfm: true, breaks: !!breaks });
+    el.innerHTML = window.DOMPurify.sanitize(raw);
+    el.classList.remove("markdown-plain");
+  } catch {
+    plain();
     return;
   }
-  const raw = marked.parse(md, { gfm: true, breaks: !!breaks });
-  el.innerHTML = DOMPurify.sanitize(raw);
   renderMermaidBlocks(el);
   // 加载失败的图(如徽章图无法访问)直接隐藏,不显示 alt 文本噪音; 懒加载避免一次性拉取大量图片
   el.querySelectorAll("img").forEach((img) => {
@@ -731,7 +786,7 @@ function initReadme(mod) {
     return resp.text();
   }
 
-  function showMd(md) { renderMarkdownInto(content, md, baseUrl); }
+  function showMd(md) { return renderMarkdownInto(content, md, baseUrl); }
 
   (async () => {
     try {
@@ -796,7 +851,7 @@ function initReadme(mod) {
           btn.textContent = window.t ? t("readme.msLoading") : "翻译中…";
           try {
             // 先渲染英文 HTML(链接/图片/代码块保持原样),再只翻译可见文本
-            showMd(md);
+            await showMd(md);
             await translateReadmeDom(content);
             setHint(window.t ? t("readme.msResult", { base: hintBase }) : "即时翻译结果 · " + hintBase);
             btn.dataset.showing = "translated";
