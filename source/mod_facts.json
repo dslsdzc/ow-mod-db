@@ -1,0 +1,55 @@
+{
+  "Hawkbar.GhostInTheMachine": {
+    "version": "1.1.12",
+    "chinese": true,
+    "languageSource": "https://outerwildsmods.com/mods/ghostinthemachine/",
+    "manifestSource": "https://github.com/Hawkbat/OuterWildsModJam6/blob/HEAD/manifest.json",
+    "owml": "2.15.1",
+    "dependencies": [
+      "xen.NewHorizons"
+    ],
+    "conflicts": [
+      "dgarro.SuitLog",
+      "Etherpod.ShipEnhancements"
+    ]
+  },
+  "orclecle.EyeWitness": {
+    "version": "1.5.2",
+    "chinese": true,
+    "languageSource": "https://outerwildsmods.com/mods/eyewitness/",
+    "manifestSource": "https://github.com/TRSasasusu/EyeWitness/blob/HEAD/EyeWitness/manifest.json",
+    "owml": "2.15.1",
+    "dependencies": [
+      "xen.NewHorizons"
+    ],
+    "conflicts": []
+  },
+  "2walker2.OWJam5ModProject": {
+    "version": "1.2.1",
+    "chinese": true,
+    "languageSource": "https://outerwildsmods.com/mods/heliostudy/",
+    "manifestSource": "https://github.com/2walker2/OWJam5ModProject/blob/HEAD/OWJam5ModProject/manifest.json",
+    "owml": "2.15.1",
+    "dependencies": [
+      "xen.NewHorizons",
+      "xen-42.ModJam5"
+    ],
+    "conflicts": [
+      "Raicuparta.QuantumSpaceBuddies"
+    ]
+  },
+  "TeamErnesto.OWJam3ModProject": {
+    "version": "0.2.0",
+    "chinese": true,
+    "languageSource": "https://outerwildsmods.com/mods/reflections/",
+    "manifestSource": "https://github.com/2walker2/OWJam3ModProject/blob/HEAD/OWJam3ModProject/manifest.json",
+    "owml": "2.9.8",
+    "dependencies": [
+      "xen.NewHorizons",
+      "xen.ModJam3"
+    ],
+    "conflicts": [
+      "Alek.LightBramble"
+    ]
+  }
+}

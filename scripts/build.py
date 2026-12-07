@@ -14,7 +14,7 @@ import shutil
 from datetime import datetime, timezone
 from html import escape as html_escape
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from translation_store import (
     TRANSLATABLE_FIELDS,
@@ -46,7 +46,21 @@ def translate_mod(mod: dict, translations: dict) -> dict:
     return out
 
 
-def build_all(official: dict, translations: dict) -> tuple[dict, list[dict]]:
+def verified_mod_facts(mod: dict, curated: dict) -> dict:
+    facts = curated.get(mod.get("uniqueName"), {})
+    version = str(mod.get("version") or "").removeprefix("v")
+    return facts if version and facts.get("version") == version else {}
+
+
+def https_url(value: str) -> str:
+    try:
+        parsed = urlsplit(value)
+        return value if parsed.scheme == "https" and parsed.hostname else ""
+    except ValueError:
+        return ""
+
+
+def build_all(official: dict, translations: dict, curated: dict | None = None) -> tuple[dict, list[dict]]:
     database_lang = dict(official)
     mods_data = []
     for group in ("releases", "alphaReleases"):
@@ -64,6 +78,7 @@ def build_all(official: dict, translations: dict) -> tuple[dict, list[dict]]:
                     "downloadUrl": out_mod.get("downloadUrl", ""),
                     "repo": out_mod.get("repo", ""),
                     "tags": out_mod.get("tags", []),
+                    "facts": verified_mod_facts(mod, curated or {}),
                     "slug": out_mod.get("slug", ""),
                     "thumbnail": out_mod.get("thumbnail", {}),
                     "downloadCount": out_mod.get("downloadCount", 0),
@@ -326,6 +341,21 @@ def mod_page_filename(unique_name: str) -> str:
     return "" if not unique_name or _SAFE_FILENAME.search(unique_name) else unique_name + ".html"
 
 
+def add_catalog_fallback(dist: Path, mods: list[dict]) -> None:
+    path = dist / "mods.html"
+    if not path.exists():
+        return
+    popular = sorted(mods, key=lambda m: m["installCount"] or m["downloadCount"], reverse=True)
+    links = "".join(
+        f'<li><a href="mod/{quote(m["uniqueName"], safe="")}.html">{html_escape(m["name"])}</a></li>'
+        for m in popular[:12] if mod_page_filename(m["uniqueName"])
+    )
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "<!-- CATALOG_FALLBACK -->", f'<div class="catalog-fallback"><p data-i18n="mods.staticList">热门模组</p><ul>{links}</ul></div>'),
+        encoding="utf-8")
+
+
+
 def build_mod_pages(template: str, mods: list[dict], translations: dict, dist: Path,
                     site_url: str = SITE_URL, og_map: dict[str, str] | None = None) -> int:
     """按 mod.html 模板为每个 mod 生成 dist/mod/<uniqueName>.html。
@@ -380,11 +410,19 @@ def build_mod_pages(template: str, mods: list[dict], translations: dict, dist: P
                       lambda _m, b=block: b, html, count=1, flags=re.S)
         # 静态页之间不预渲染; 预渲染规则由根页面覆盖"列表 -> 详情"主路径
         html = re.sub(r'<script type="speculationrules">.*?</script>\n', "", html, count=1, flags=re.S)
+        uid = quote(str(mod.get("uniqueName") or ""), safe="")
+        zip_url = https_url(str(out.get("downloadUrl") or ""))
+        download = (f'<a class="secondary" href="{html_escape(zip_url)}" data-i18n="detail.downloadZip">下载 ZIP</a>'
+                    if zip_url else "")
+        dlc_note = ('<p data-i18n="catalog.dlcRequired">需要《眼之回响》DLC</p>'
+                    if "requires-dlc" in (mod.get("tags") or []) else "")
         static_body = (
             '<div class="detail">'
             f"<h1>{html_escape(name)}</h1>"
             f'<div class="meta">{html_escape(meta_line)}</div>'
             f"<p>{html_escape(desc)}</p>"
+            f'{dlc_note}<div class="buttons"><a href="owmods://install-mod/{uid}" data-i18n="detail.install">一键安装</a>{download}</div>'
+            '<a class="link" href="mod-manager.html" data-i18n="catalog.getManager">获取 Mod Manager</a>' 
             '<p><a class="link" href="mods.html">← 返回全部 MOD</a></p>'
             "</div>")
         html = html.replace('<main id="detail"></main>',
@@ -459,15 +497,18 @@ def main() -> None:
     dist = Path(args.dist)
     generated_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     zh_mod_count = 0
+    curated = load_json(Path("source/mod_facts.json"))
+    zh_catalog = []
 
     for lang in LANGS:
         translations = {}
         if lang != "en":
             translations = load_translations(lang_file("translations", lang)) \
                 if lang_file("translations", lang).exists() else {}
-        database_lang, mods_lang = build_all(official, translations)
+        database_lang, mods_lang = build_all(official, translations, curated)
         if lang == "zh_cn":
             zh_mod_count = len(mods_lang)
+            zh_catalog = mods_lang
         data_dir = dist / site_data_dir(lang)
         (data_dir / "releases").mkdir(parents=True, exist_ok=True)
         save_json(data_dir / "mods.json", {"mods": mods_lang, "meta": meta_with_lang(lang, mods_lang, generated_at)})
@@ -491,6 +532,7 @@ def main() -> None:
         save_json(data_dir / "jam_content.json", build_jam_content(lang))
 
     deploy_site(Path(args.site), dist)
+    add_catalog_fallback(dist, zh_catalog)
     # 静态详情页(SEO/社交抓取; 所有界面语言共享同一页面, JS 按所选语言取数渲染)
     template = (Path(args.site) / "mod.html").read_text(encoding="utf-8")
     zh_path = lang_file("translations", "zh_cn")

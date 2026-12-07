@@ -245,7 +245,7 @@ def test_list_tag_chip_toggle(page, site_server):
     page.wait_for_timeout(500)
     ng = page.locator(".mod-card").count()
     assert 0 < ng < n0
-    assert page.locator("#tag-chips .chip.active").inner_text().strip() == "gameplay"
+    assert page.locator("#tag-chips .chip.active").inner_text().strip() == "玩法"
     page.click("#tag-chips .chip[data-tag='gameplay']")
     page.wait_for_timeout(500)
     assert page.locator(".mod-card").count() == n0
@@ -688,3 +688,80 @@ def test_offline_uncached_navigation_shows_retry_then_recovers(page, site_server
     page.get_by_role("link", name="重新加载").click()
     expect(page.locator("#featured .mod-card").first).to_be_visible()
     expect(page).to_have_url(retry_url)
+
+
+def test_catalog_path_from_home_to_verified_install_and_back(page, site_server):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": 390, "height": 820})
+    page.goto(site_server + "/index.html")
+    page.get_by_role("link", name="中文剧情模组").click()
+    expect(page).to_have_url(re.compile(r"mods\.html\?type=story&lang=zh"))
+    expect(page.locator("#game-language")).to_have_value("zh")
+    page.select_option("#dlc-filter", "required")
+    page.fill("#search", "EyeWitness")
+    card = page.locator(".mod-card")
+    expect(card).to_have_count(1)
+    expect(card).to_contain_text("已确认支持中文")
+    expect(card).to_contain_text("需要 DLC")
+    catalog_url = page.url
+    card.click()
+    summary = page.locator(".install-summary")
+    expect(summary.get_by_role("heading", name="安装前确认")).to_be_visible()
+    expect(summary).to_contain_text("OWML 版本要求：2.15.1")
+    expect(summary.get_by_role("link", name="一键安装")).to_have_attribute("href", "owmods://install-mod/orclecle.EyeWitness")
+    expect(summary.get_by_role("link", name="作者语言说明")).to_have_attribute("href", "https://outerwildsmods.com/mods/eyewitness/")
+    expect(summary.get_by_role("link", name="获取 Mod Manager")).to_have_attribute("href", "mod-manager.html")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    page.locator(".catalog-back").click()
+    expect(page).to_have_url(catalog_url)
+    expect(card).to_have_count(1)
+    page.locator("#reset-filters").click()
+    expect(page).to_have_url(site_server + "/mods.html")
+    expect(card.first).to_be_visible()
+
+
+def test_home_search_submits_to_a_shareable_url(page, site_server):
+    from playwright.sync_api import expect
+
+    page.goto(site_server + "/index.html")
+    page.locator("#home-search").fill("EyeWitness")
+    page.get_by_role("button", name="搜索模组").click()
+    expect(page).to_have_url(site_server + "/mods.html?q=EyeWitness")
+    expect(page.locator("#search")).to_have_value("EyeWitness")
+    expect(page.locator(".mod-card").first).to_contain_text("EyeWitness", ignore_case=True)
+
+
+def test_catalog_and_install_links_survive_without_js(browser, site_server):
+    from playwright.sync_api import expect
+
+    with browser.new_context(java_script_enabled=False) as context:
+        page = context.new_page()
+        page.goto(site_server + "/mods.html")
+        expect(page.locator(".catalog-fallback a").first).to_be_visible()
+        page.goto(site_server + "/mod/orclecle.EyeWitness.html")
+        expect(page.locator("a[href='owmods://install-mod/orclecle.EyeWitness']")).to_be_visible()
+        expect(page.locator("a[href='mod-manager.html']").last).to_be_visible()
+
+
+def test_catalog_detail_keeps_static_install_when_data_fails(mocked_page, site_server):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.route("**/mods.json?*", lambda route: route.fulfill(status=503))
+    page.goto(site_server + "/mod/orclecle.EyeWitness.html")
+    expect(page.locator(".catalog-error")).to_contain_text("模组数据暂时无法加载")
+    expect(page.locator("a[href='owmods://install-mod/orclecle.EyeWitness']")).to_be_visible()
+
+
+def test_catalog_unavailable_thumbnails_use_fallback(mocked_page, site_server):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.route("**/thumbnails/**", lambda route: route.fulfill(status=503))
+    page.goto(site_server + "/mods.html?q=EyeWitness")
+    expect(page.locator(".mod-card .thumb-unavailable")).to_be_visible()
+    page.locator(".mod-card").click()
+    expect(page.locator("#hero-thumb.thumb-unavailable")).to_be_visible()
+    expect(page.locator("#hero-thumb img")).to_be_hidden()
+    expect(page.locator(".install-summary")).to_be_visible()

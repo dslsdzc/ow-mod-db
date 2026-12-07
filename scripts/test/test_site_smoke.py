@@ -44,7 +44,7 @@ def test_dist_artifacts_and_json_valid(tmp_path):
     required_keys = {"uniqueName", "name", "originalName", "description", "authorDisplay", "downloadUrl",
                      "repo", "tags", "slug", "thumbnail", "downloadCount", "installCount",
                      "weeklyInstallCount", "version", "latestReleaseDate", "firstReleaseDate",
-                     "latestReleaseDescription", "readmeDownloadUrl", "parent", "repoVariations"}
+                     "latestReleaseDescription", "readmeDownloadUrl", "parent", "repoVariations", "facts"}
     for mod in mods:
         assert set(mod.keys()) == required_keys
 

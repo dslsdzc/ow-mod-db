@@ -43,7 +43,8 @@
 </header>
 <main id="content">
   <h1 data-i18n="mods.title">全部 MOD</h1>
-  <div class="controls">
+  <p class="catalog-note" data-i18n="catalog.filtersHint">筛选可组合并分享。游戏内中文支持以作者资料为准，不等于本站译文。</p>
+  <div class="controls catalog-controls">
     <label class="sr-only" for="search" data-i18n="mods.searchLabel">搜索 MOD</label>
     <input id="search" type="search" data-i18n-placeholder="mods.search" placeholder="搜索 MOD 名称 / 简介…（支持英文原名）">
     <label class="sr-only" for="sort" data-i18n="mods.sortLabel">排序方式</label>
@@ -53,10 +54,23 @@
       <option value="updated" data-i18n="mods.sort.updated">按最近更新</option>
       <option value="name" data-i18n="mods.sort.name">按名称</option>
     </select>
-    <span id="count" aria-live="polite"></span>
+    <label class="sr-only" for="game-language" data-i18n="catalog.gameLanguage">游戏内语言</label>
+    <select id="game-language">
+      <option value="" data-i18n="catalog.allLanguages">不限游戏内语言</option>
+      <option value="zh" data-i18n="catalog.zhConfirmed">已确认支持中文</option>
+    </select>
+    <label class="sr-only" for="dlc-filter">DLC</label>
+    <select id="dlc-filter">
+      <option value="" data-i18n="catalog.allDlc">不限 DLC</option>
+      <option value="required" data-i18n="catalog.dlcRequired">需要《眼之回响》DLC</option>
+      <option value="unmarked" data-i18n="catalog.dlcUnmarked">未标记需要 DLC</option>
+    </select>
   </div>
   <div id="tag-chips" class="chips"></div>
-  <div id="mod-grid" class="grid"></div>
+  <div class="catalog-results"><span id="count" role="status" aria-live="polite"></span>
+    <button type="button" class="chip" id="reset-filters" hidden data-i18n="catalog.reset">清除筛选</button>
+  </div>
+  <div id="mod-grid" class="grid"><!-- CATALOG_FALLBACK --></div>
 </main>
 </body>
 </html>

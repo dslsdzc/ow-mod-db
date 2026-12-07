@@ -45,8 +45,14 @@ function setupThumbBox(box) {
     box.style.aspectRatio = k;
     box.style.backgroundImage = `url("${THUMB_BG[k]}")`;
   };
-  if (img.complete && img.naturalWidth) apply();
-  else img.addEventListener("load", apply);
+  const fallback = () => box.classList.add("thumb-unavailable");
+  if (img.complete && img.getAttribute("src")) {
+    if (img.naturalWidth) apply();
+    else fallback();
+  } else {
+    img.addEventListener("load", apply, { once: true });
+    img.addEventListener("error", fallback, { once: true });
+  }
 }
 
 function setupAllThumbs(root) {
@@ -78,6 +84,27 @@ function setupLazyThumbs(root) {
   imgs.forEach((img) => thumbObserver.observe(img));
 }
 
+function tagLabel(tag) {
+  const key = "tag." + tag;
+  const label = t(key);
+  return label === key ? tag : label;
+}
+
+function modHasDlc(mod) {
+  return (mod.tags || []).includes("requires-dlc");
+}
+
+function verifiedChinese(mod) {
+  return mod.facts?.chinese === true;
+}
+
+function publicUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch { return ""; }
+}
+
 function cardHtml(m, idx) {
   const thumb = thumbUrl(m);
   const img = !thumb ? ""
@@ -90,7 +117,12 @@ function cardHtml(m, idx) {
   return `<a class="mod-card" href="mod/${encodeURIComponent(m.uniqueName)}.html">
     ${visual}
     <h3>${esc(m.name)}</h3>
+    ${m.originalName && m.originalName !== m.name ? `<p class="catalog-original">${esc(m.originalName)}</p>` : ""}
     <div class="meta">${esc(m.authorDisplay)} · v${esc(m.version)} · ${window.t ? t("meta.downloads", { n: m.downloadCount }) : (m.downloadCount + " 次下载")}</div>
+    ${(verifiedChinese(m) || modHasDlc(m)) ? `<div class="catalog-badges">
+      ${verifiedChinese(m) ? `<span>${t("catalog.zhConfirmed")}</span>` : ""}
+      ${modHasDlc(m) ? `<span>${t("tag.requires-dlc")}</span>` : ""}
+    </div>` : ""}
     <p class="desc">${esc(m.description)}</p>
   </a>`;
 }
@@ -325,63 +357,92 @@ function renderHome(mods) {
   setupLazyThumbs(featured);
 }
 
+let lastCatalogUrl = "mods.html";
+
 function renderList(mods) {
   const grid = document.getElementById("mod-grid");
   const search = document.getElementById("search");
   const sort = document.getElementById("sort");
-  const chipsEl = document.getElementById("tag-chips");
+  const chips = document.getElementById("tag-chips");
   const count = document.getElementById("count");
+  const language = document.getElementById("game-language");
+  const dlc = document.getElementById("dlc-filter");
+  const reset = document.getElementById("reset-filters");
   if (!grid) return;
 
-  const allTags = [...new Set(mods.flatMap((m) => m.tags || []))].sort();
-  const savedTag = chipsEl?.dataset.activeTag;
-  let tag = allTags.includes(savedTag) ? savedTag : "";
-  if (chipsEl) {
-    const mk = (label, value) => {
-      const b = document.createElement("button");
-      b.className = "chip";
-      b.textContent = label;
-      b.dataset.tag = value;
-      b.onclick = () => { tag = tag === value ? "" : value; refreshChips(); draw(); };
-      return b;
+  const tags = [...new Set(mods.flatMap((m) => m.tags || []))].sort(
+    (a, b) => a === b ? 0 : a === "story" ? -1 : b === "story" ? 1 : a.localeCompare(b));
+  const params = new URLSearchParams(location.search);
+  const initialTag = params.get("type");
+  let tag = tags.includes(initialTag) ? initialTag : "";
+  const setSelect = (select, value, fallback = "") => {
+    select.value = [...select.options].some((option) => option.value === value) ? value : fallback;
+  };
+  search.value = params.get("q") || "";
+  setSelect(sort, params.get("sort"), "installs");
+  setSelect(language, params.get("lang"));
+  setSelect(dlc, params.get("dlc"));
+
+  chips.replaceChildren(...["", ...tags].map((value) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = value ? tagLabel(value) : t("mods.allTag");
+    button.dataset.tag = value;
+    button.onclick = () => {
+      tag = tag === value ? "" : value;
+      draw();
     };
-    // Turbo 的快照保留 DOM 和筛选状态，但不会保留按钮的监听器。
-    chipsEl.replaceChildren(mk(window.t ? t("mods.allTag") : "全部", ""),
-      ...allTags.map((value) => mk(value, value)));
-    refreshChips();  // 初始 "全部" 处于选中态(并同步 aria-pressed)
-  }
-  function refreshChips() {
-    if (!chipsEl) return;
-    chipsEl.dataset.activeTag = tag;
-    [...chipsEl.children].forEach((b) => {
-      const on = b.dataset.tag === tag;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
-  }
+    return button;
+  }));
 
   function draw() {
-    if (!grid.isConnected) return;  // 搜索防抖可能在离开列表页后才触发。
-    const q = search.value.trim().toLowerCase();
-    const mode = sort ? sort.value : "installs";
-    let shown = mods.filter((m) => {
+    if (!grid.isConnected) return;
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({
+      q: search.value.trim(), type: tag, lang: language.value, dlc: dlc.value,
+      sort: sort.value === "installs" ? "" : sort.value,
+    })) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    lastCatalogUrl = "mods.html" + url.search;
+    reset.hidden = !(search.value || tag || language.value || dlc.value || sort.value !== "installs");
+    for (const button of chips.children) {
+      const active = button.dataset.tag === tag;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+
+    const q = search.value.trim().toLocaleLowerCase();
+    const entries = mods.filter((m) => {
       if (tag && !(m.tags || []).includes(tag)) return false;
-      if (!q) return true;
-      return (m.name + " " + (m.originalName || "") + " " + m.description + " " + m.authorDisplay).toLowerCase().includes(q);
+      if (language.value === "zh" && !verifiedChinese(m)) return false;
+      if (dlc.value && modHasDlc(m) !== (dlc.value === "required")) return false;
+      const haystack = [m.name, m.originalName, m.uniqueName, m.description, m.authorDisplay]
+        .join(" ").toLocaleLowerCase();
+      return !q || haystack.includes(q);
     });
-    shown = sortMods(shown, mode);
-    count.textContent = (window.t ? t("mods.count", { n: shown.length, m: mods.length }) : (shown.length + " / " + mods.length + " 个 MOD"));
-    grid.innerHTML = shown.map(cardHtml).join("") || `<p class="placeholder">${window.t ? t("mods.none") : "没有匹配的 MOD"}</p>`;
+    const shown = sortMods(entries, sort.value);
+    count.textContent = t("mods.count", { n: shown.length, m: mods.length });
+    grid.innerHTML = shown.map(cardHtml).join("") || `<p class="placeholder">${t("mods.none")}</p>`;
     setupAllThumbs(grid);
     setupLazyThumbs(grid);
   }
 
   let searchTimer = 0;
-  search.addEventListener("input", () => {
+  search.oninput = () => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(draw, 120);  // 防抖: 快速输入时避免每次按键都重建列表
-  });
-  if (sort) sort.addEventListener("change", draw);
+    searchTimer = setTimeout(draw, 120);
+  };
+  for (const select of [sort, language, dlc]) select.onchange = draw;
+  reset.onclick = () => {
+    search.value = tag = language.value = dlc.value = "";
+    sort.value = "installs";
+    draw();
+    search.focus();
+  };
   draw();
 }
 
@@ -1109,6 +1170,38 @@ function initTrend(mod) {
   }
 }
 
+function installSummary(mod, mods) {
+  const facts = mod.facts || {};
+  const names = new Map(mods.map((m) => [m.uniqueName, m.name]));
+  const modLinks = (ids) => (ids || []).map((id) => names.has(id)
+    ? `<a class="link" href="mod/${encodeURIComponent(id)}.html">${esc(names.get(id))}</a>`
+    : esc(id)).join(" · ");
+  const manifest = publicUrl(facts.manifestSource);
+  const languageSource = publicUrl(facts.languageSource);
+  const sourceLink = (url, key) => url
+    ? `<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t(key)}</a>` : "";
+  const zip = publicUrl(mod.downloadUrl);
+  return `<section class="install-summary" aria-labelledby="install-heading">
+    <h2 id="install-heading">${t("catalog.compatibility")}</h2>
+    <ul class="catalog-badges">
+      <li>${t(modHasDlc(mod) ? "catalog.dlcRequired" : "catalog.dlcUnmarked")}</li>
+      <li>${t(verifiedChinese(mod) ? "catalog.zhConfirmed" : "catalog.languageUnknown")}</li>
+    </ul>
+    ${manifest ? `<div class="install-facts">
+      <p>${facts.owml ? esc(t("catalog.owml", { v: facts.owml })) : ""}</p>
+      <p>${facts.dependencies?.length ? `<strong>${t("catalog.deps")}：</strong>${modLinks(facts.dependencies)}` : t("catalog.noDeps")}</p>
+      ${facts.conflicts?.length ? `<p><strong>${t("catalog.conflicts")}：</strong>${modLinks(facts.conflicts)}</p>` : ""}
+    </div>` : `<p class="catalog-note">${t("catalog.requirementsUnknown")}</p>`}
+    <div class="catalog-shortcuts">${sourceLink(manifest, "catalog.manifest")}${sourceLink(languageSource, "catalog.languageSource")}</div>
+    <div class="buttons">
+      <a href="owmods://install-mod/${encodeURIComponent(mod.uniqueName)}">${t("detail.install")}</a>
+      ${zip ? `<a class="secondary" href="${esc(zip)}" target="_blank" rel="noopener noreferrer">${t("detail.downloadZip")}${mod.version ? ` (v${esc(mod.version)})` : ""}</a>` : ""}
+      <a class="secondary" href="mod-manager.html">${t("catalog.getManager")}</a>
+    </div>
+    <p class="catalog-note">${t("catalog.installHelp")}${zip ? "" : " " + t("catalog.installUnavailable")}</p>
+  </section>`;
+}
+
 function renderDetail(mods) {
   const params = new URLSearchParams(location.search);
   const pathHit = location.pathname.match(/\/mod\/([^/]+)\.html$/);
@@ -1131,15 +1224,14 @@ function renderDetail(mods) {
   const repoOwner = repoParts.length >= 2 ? (repoParts[repoParts.length - 2] || "") : "";
   main.innerHTML = `
     <div class="detail">
+      <a class="link catalog-back" href="${esc(lastCatalogUrl)}">← ${t("detail.backList")}</a>
+      <h1>${esc(mod.name)}</h1>
+      <div class="meta">${repoOwner ? `<a class="link" href="https://github.com/${esc(repoOwner)}" target="_blank" rel="noopener">@${esc(repoOwner)}</a>` : esc(mod.authorDisplay)} · v${esc(mod.version)} · ${window.t ? t("meta.downloads", { n: mod.downloadCount }) : esc(mod.downloadCount) + " 次下载"} · ${window.t ? t("meta.updatedAt", { d: esc((mod.latestReleaseDate || "").slice(0, 10)) }) : "更新于 " + esc((mod.latestReleaseDate || "").slice(0, 10))}</div>
+      <div class="catalog-detail-grid">
+        ${installSummary(mod, mods)}
       ${thumb
         ? `<span class="thumb-box detail-thumb" id="hero-thumb"><img src="${esc(thumb)}" alt="" fetchpriority="high" decoding="async"></span>`
         : `<span class="thumb-box detail-thumb ph-thumb" style="background-image:url('png/21to9.webp')"><span class="ph-text">${esc(mod.name || mod.uniqueName)}</span></span>`}
-      <h1>${esc(mod.name)}</h1>
-      <div class="meta">${repoOwner ? `<a class="link" href="https://github.com/${esc(repoOwner)}" target="_blank" rel="noopener">@${esc(repoOwner)}</a>` : esc(mod.authorDisplay)} · v${esc(mod.version)} · ${window.t ? t("meta.downloads", { n: mod.downloadCount }) : esc(mod.downloadCount) + " 次下载"} · ${window.t ? t("meta.updatedAt", { d: esc((mod.latestReleaseDate || "").slice(0, 10)) }) : "更新于 " + esc((mod.latestReleaseDate || "").slice(0, 10))}</div>
-      <div>${(mod.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <div class="buttons">
-        <a href="owmods://install-mod/${encodeURIComponent(mod.uniqueName)}" title="${window.t ? t("detail.installHint") : "需要已安装 Outer Wilds Mod Manager"}">${window.t ? t("detail.install") : "一键安装"}</a>
-        <a class="secondary" href="${esc(mod.downloadUrl)}" target="_blank" rel="noopener">${window.t ? t("detail.downloadZip") : "下载 zip"}${mod.version ? ` (v${esc(mod.version)})` : ""}</a>
       </div>
       <div class="buttons-links">
         ${mod.repo ? `<a href="${esc(mod.repo)}" target="_blank" rel="noopener">${window.t ? t("detail.repoLink") : "源代码仓库"}</a>` : ""}
@@ -1255,6 +1347,7 @@ async function boot() {
         ? t("home.syncInfo", { t: ts, done: meta.zhDescriptions, total: meta.mods })
         : `数据同步于 ${ts} UTC · ${meta.zhDescriptions}/${meta.mods} 个简介已汉化`;
     }
+    if (!document.getElementById("mod-grid") && !document.getElementById("detail")) lastCatalogUrl = "mods.html";
     if (document.getElementById("featured")) renderHome(mods);
     else if (document.getElementById("jams")) renderJams(mods, bootAbort.signal);
     else if (document.getElementById("mod-grid")) renderList(mods);
@@ -1265,7 +1358,19 @@ async function boot() {
       || document.getElementById("mod-grid")
       || document.getElementById("featured")
       || document.getElementById("jams");
-    if (target) target.innerHTML = `<p class="placeholder">${window.t ? t("load.failed") : "加载失败:"}${esc(err.message)}</p>`;
+    if (target && !target.querySelector(".catalog-error")) {
+      const failure = document.createElement("p");
+      failure.className = "placeholder catalog-error";
+      failure.setAttribute("role", "alert");
+      failure.append(t("catalog.loadFailed") + " ");
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "chip";
+      retry.textContent = t("catalog.retry");
+      retry.onclick = () => { failure.remove(); boot(); };
+      failure.append(retry);
+      target.prepend(failure);
+    }
   }
 }
 

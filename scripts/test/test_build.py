@@ -83,7 +83,7 @@ def test_site_data_has_exact_key_set():
     expected = {"uniqueName", "name", "originalName", "description", "authorDisplay", "downloadUrl",
                 "repo", "tags", "slug", "thumbnail", "downloadCount", "installCount",
                 "weeklyInstallCount", "version", "latestReleaseDate", "firstReleaseDate",
-                "latestReleaseDescription", "readmeDownloadUrl", "parent", "repoVariations"}
+                "latestReleaseDescription", "readmeDownloadUrl", "parent", "repoVariations", "facts"}
     for mod in mods_data:
         assert set(mod.keys()) == expected
 
@@ -200,3 +200,11 @@ def test_standalone_jam_winners_are_shared_across_languages(monkeypatch):
     assert [entry["title"] for entry in archives[0]["gameResults"]] == [
         "ChronoGreaser", "glongoboy", "THRUSTSPARK SCANCAM-22"
     ]
+
+
+def test_verified_mod_facts_are_only_used_for_the_matching_release():
+    mod = {"uniqueName": "Test.Mod", "version": "v1.2.3"}
+    facts = {"Test.Mod": {"version": "1.2.3", "dependencies": ["A.Mod"]}}
+    assert build.verified_mod_facts(mod, facts) == facts["Test.Mod"]
+    assert build.verified_mod_facts({**mod, "version": "1.2.4"}, facts) == {}
+    assert build.verified_mod_facts({**mod, "version": ""}, facts) == {}

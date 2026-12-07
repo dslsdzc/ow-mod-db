@@ -42,11 +42,21 @@
   </nav>
 </header>
 <main id="content">
-  <section class="hero">
+  <section class="hero catalog-hero">
     <h1 data-i18n="home.title">星际拓荒 MOD</h1>
     <p class="intro"><span data-i18n="home.intro1">是《星际拓荒》的非官方修改,可添加新功能、改进与额外内容。使用</span>
       <a class="link" href="https://outerwildsmods.com/mod-manager" target="_blank" rel="noopener">Mod Manager</a>
       <span data-i18n="home.intro2">即可轻松下载安装。</span><span id="mod-total"></span></p>
+    <form class="catalog-search" action="mods.html" method="get" data-turbo="false">
+      <label class="sr-only" for="home-search" data-i18n="mods.searchLabel">搜索 MOD</label>
+      <input id="home-search" name="q" type="search" data-i18n-placeholder="mods.search" placeholder="搜索模组名称、作者或简介">
+      <button class="catalog-primary" type="submit" data-i18n="catalog.search">搜索模组</button>
+    </form>
+    <div class="catalog-shortcuts">
+      <a class="link" href="mods.html" data-i18n="nav.mods">全部 MOD</a>
+      <a class="link" href="mods.html?type=story&amp;lang=zh" data-i18n="catalog.zhStory">中文剧情模组</a>
+      <a class="link" href="mod-manager.html" data-i18n="catalog.getManager">获取 Mod Manager</a>
+    </div>
   </section>
   <section id="featured"></section>
 
