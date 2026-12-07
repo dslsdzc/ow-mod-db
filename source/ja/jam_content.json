@@ -46,7 +46,13 @@
       "date": "2023-01"
     }
   ],
-  "pages": {},
+  "pages": {
+    "game-jam-2026": {
+      "titleZh": "アウターワイルズ Game Jam 2026",
+      "summary": "MODではなく、アウターワイルズを題材にした独立したゲームを作るイベントです。順位はコミュニティ投票で決まりました。",
+      "url": "https://outerwildsmods.com/jam/game-jam-2026/"
+    }
+  },
   "jam3": {
     "name": "第3回アウターワイルズ モッドジャム:単一惑星",
     "officialUrl": "https://outerwildsmods.com/jam/mar-2024"

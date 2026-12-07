@@ -191,3 +191,12 @@ def test_jam_archive_shares_rosters_and_tied_ranks_across_locales(monkeypatch):
         for key in rounds:
             assert local[key]["members"] == english[key]["members"]
             assert local[key]["results"] == english[key]["results"]
+
+
+def test_standalone_jam_winners_are_shared_across_languages(monkeypatch):
+    monkeypatch.chdir(Path(__file__).resolve().parents[2])
+    archives = [build.build_jam_content(lang)["pages"]["game-jam-2026"] for lang in build.LANGS]
+    assert all(a["gameResults"] == archives[0]["gameResults"] for a in archives)
+    assert [entry["title"] for entry in archives[0]["gameResults"]] == [
+        "ChronoGreaser", "glongoboy", "THRUSTSPARK SCANCAM-22"
+    ]

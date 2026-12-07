@@ -226,6 +226,21 @@ function renderJams(mods, signal) {
         const rank = ranks.get(entry.key) || new Map();
         const works = [...entry.works].sort((a, b) =>
           (rank.get(a.uniqueName) || Infinity) - (rank.get(b.uniqueName) || Infinity) || installs(b) - installs(a));
+        const gameResults = Array.isArray(info.gameResults) ? info.gameResults : [];
+        const gameResultsHtml = gameResults.length ? `
+          <section class="jam-game-results" aria-labelledby="${esc(anchor(entry))}-results">
+            <h3 id="${esc(anchor(entry))}-results">${t("jams.gameResults")}</h3>
+            <ol>${gameResults.map((game, index) => {
+              const url = urlOf(game.url);
+              return `<li>
+                <span class="jam-game-place">${t("jams.rank", { n: index + 1 })}</span>
+                <div>
+                  ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(game.title)}</a>` : `<strong>${esc(game.title)}</strong>`}
+                  <span class="jam-game-authors">${esc(game.authors.join(", "))}</span>
+                </div>
+              </li>`;
+            }).join("")}</ol>
+          </section>` : "";
         const official = officialURL(entry);
         const date = dateText(entry);
         const detailCopy = details ? `
@@ -247,6 +262,7 @@ function renderJams(mods, signal) {
               ${official ? `<a class="jam-official" href="${esc(official)}" target="_blank" rel="noopener noreferrer">${t("jams.officialLink")} <span aria-hidden="true">↗</span></a>` : ""}
             </header>
             ${info.summary ? `<p class="jam-summary">${esc(info.summary)}</p>` : ""}
+            ${gameResultsHtml}
             ${works.length ? `<div class="jam-work-heading"><h3>${entry.key === "other" ? t("jams.unfiled") : t("jams.submissions")}</h3><span>${t("jams.works", { n: works.length })}</span></div>
               <div class="grid jam-work-grid">${works.map((mod, j) => `<div class="jam-work">${rank.has(mod.uniqueName) ? `<span class="jam-rank">${t("jams.rank", { n: rank.get(mod.uniqueName) })}</span>` : ""}${cardHtml(mod, i === 0 ? j : THUMB_EAGER_N)}</div>`).join("")}</div>` : ""}
             ${detailCopy}

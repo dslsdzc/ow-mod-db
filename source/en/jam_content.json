@@ -51,7 +51,31 @@
       "titleZh": "Outer Wilds Game Jam 2026",
       "url": "https://outerwildsmods.com/jam/game-jam-2026",
       "summary": "Unlike the numbered Mod Jams, this event invited the community to make standalone games around Outer Wilds-inspired themes.",
-      "introZh": "The event ran in February and March 2026. The original event archive has the complete list of games and judging results."
+      "introZh": "The event ran in February and March 2026. The original event archive has the complete list of games and judging results.",
+      "gameResults": [
+        {
+          "title": "ChronoGreaser",
+          "authors": [
+            "hawkbar",
+            "insmoshable"
+          ],
+          "url": "https://owjam.raicuparta.com/jams/180442969587843074"
+        },
+        {
+          "title": "glongoboy",
+          "authors": [
+            "raicuparta"
+          ],
+          "url": "https://owjam.raicuparta.com/jams/522057538582216712"
+        },
+        {
+          "title": "THRUSTSPARK SCANCAM-22",
+          "authors": [
+            "thelowedown"
+          ],
+          "url": "https://owjam.raicuparta.com/jams/605874481419780107"
+        }
+      ]
     },
     "jul-2023": {
       "titleZh": "Second Outer Wilds Mod Jam",

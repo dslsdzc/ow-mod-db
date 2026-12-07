@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+import pytest
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 
@@ -615,7 +616,7 @@ def test_jam_links_are_shareable_and_archive_not_duplicated(page, site_server):
     page.select_option("#lang-switch", "ja")
     expect(page.locator("html")).to_have_attribute("lang", "ja")
     expect(page.locator(".jam-directory h2")).to_have_text("開催回一覧")
-    assert page.locator('.jam-directory a[href*="/jam/game-jam-2026"]').count() == 1
+    expect(page.locator('.jam-directory a[href$="#jam-event-game-jam-2026"]')).to_have_count(1)
 
 
 def test_jam_official_archives_keep_ties_and_english_fallback(mocked_page, site_server):
@@ -634,3 +635,38 @@ def test_jam_official_archives_keep_ties_and_english_fallback(mocked_page, site_
     expect(first.locator(".jam-rank")).to_have_text(["第 1 名", "第 1 名", "第 2 名", "第 2 名"])
     fourth = page.locator("#jam-event-jam4")
     expect(fourth.locator(".jam-rank")).to_have_text(["第 1 名", "第 2 名", "第 3 名", "第 3 名"])
+
+
+def test_february_game_jam_shows_linked_winners_before_collapsed_rules(page, site_server):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": 390, "height": 820})
+    page.goto(site_server + "/jams.html#jam-event-game-jam-2026", wait_until="domcontentloaded")
+    event = page.locator("#jam-event-game-jam-2026")
+    results = event.locator(".jam-game-results")
+    winners = ["ChronoGreaser", "glongoboy", "THRUSTSPARK SCANCAM-22"]
+    expect(results.locator("ol a")).to_have_text(winners)
+    expect(results.locator(".jam-game-place")).to_have_text(["第 1 名", "第 2 名", "第 3 名"])
+    expect(results.locator("ol a").first).to_have_attribute("href", "https://owjam.raicuparta.com/jams/180442969587843074")
+    rules = event.locator("details")
+    assert not rules.evaluate("(el) => el.open")
+    assert results.bounding_box()["y"] < rules.bounding_box()["y"]
+    page.select_option("#lang-switch", "ja")
+    expect(results.locator("h3")).to_have_text("受賞作品")
+    expect(results.locator("ol a")).to_have_text(winners)
+
+
+@pytest.mark.parametrize("width", [320, 390, 1280])
+def test_jam_header_matches_mod_list(page, site_server, width):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": width, "height": 820})
+    bounds = []
+    for path in ("/mods.html", "/jams.html"):
+        page.goto(site_server + path, wait_until="domcontentloaded")
+        switcher = page.locator("#lang-switch")
+        expect(switcher).to_be_visible()
+        box = switcher.bounding_box()
+        assert 0 <= box["x"] and box["x"] + box["width"] <= width
+        bounds.append(box)
+    assert bounds[0] == bounds[1]

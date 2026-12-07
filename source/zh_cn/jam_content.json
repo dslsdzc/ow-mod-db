@@ -82,14 +82,10 @@
     },
     "game-jam-2026": {
       "titleZh": "星际拓荒 Game Jam 2026",
-      "introZh": "2026 年 2 月至 3 月,主办方尝试了点不一样的形式:不再是常规的 mod jam,而是在星际拓荒 mod 社区成员之间组织了一场 Game Jam。所有投稿须围绕以星际拓荒为中心的不同主题,但投稿本身不一定与星际拓荒相关。\n\n整场活动在另一个网站上举行,规则也与多数 game jam 略有不同。想了解更多、或查看全部游戏,可访问该网站的存档快照:",
+      "introZh": "2026 年 2 月至 3 月,主办方尝试了点不一样的形式:不再是常规的 mod jam,而是在星际拓荒 mod 社区成员之间组织了一场 Game Jam。所有投稿须围绕以星际拓荒为中心的不同主题,但投稿本身不一定与星际拓荒相关。\n\n整场活动在另一个网站上举行,规则也与多数 game jam 略有不同。",
       "url": "https://outerwildsmods.com/jam/game-jam-2026",
       "urlLabelZh": "前往星际拓荒 Game Jam(存档快照)",
       "sections": [
-        {
-          "h": "获奖名单",
-          "md": "🥇 第一名:ChronoGreaser(by hawkbar、insmoshable)\n🥈 第二名:glongoboy(by raicuparta)\n🥉 第三名:THRUSTSPARK SCANCAM-22(by thelowedown)"
-        },
         {
           "h": "这是什么?",
           "md": "这是 Game Jam(不是 Mod Jam),与多数 game jam 有几处不同:\n\n- **纯社区投票**:没有做最终决定的评委——这样组织者也能参赛。\n- **一切公开**:活动完全由社区驱动,所有过程记录公开,评分同样公开,社区可监督防止不公。在这里的言行等同于在 Discord 服务器里的言行,违规会牵连你在那边的信誉。\n- **队伍自定开赛时间**:在 jam 进行阶段,队伍准备好即可自行开赛——更容易找到全员合适的时间,同时保持实际制作期很短(2-3 天)。\n- **每队主题不同**:开赛时队伍会随机获得组合主题,这是上一点的必然结果——否则在开赛前就能猜到主题了。"
@@ -102,7 +98,8 @@
           "h": "主题库(73 个,由 18 人提交)",
           "md": "- 建设未来(vlad_is_slav)\n- 选择的幻觉(vambok)\n- 牺牲(thelowedown)\n- 不放手(thelowedown)\n- 模拟(thelowedown)\n- 记忆(thelowedown)\n- 学习(.boook)\n- 必然(.boook)\n- 直面恐惧(vlad_is_slav)\n- 放手(vlad_is_slav)\n- 虚无主义(vlad_is_slav)\n- 营火(codercleric)\n- 沙漏(spatialx)\n- 剧情反转(vambok)\n- 探测器/侦察(mdj287)\n- 关灯(mdj287)\n- 真相藏于黑暗(mdj287)\n- 命运的幻觉(vambok)\n- 口袋次元(tertutrocina)\n- 废弃(spacecornet)\n- 安康鱼(xen42)\n- 龙卷风(xen42)\n- 流星(xen42)\n- 旅人(xen42)\n- 终末之时(xen42)\n- 超新星(xen42)\n- 143 亿年(xen42)\n- 喷气背包(xen42)\n- 跃迁(xen42)\n- 热寂(xen42)\n- 垂死恒星(xen42)\n- 揭示(xen42)\n- 隐藏(xen42)\n- 速通(rokevicius)\n- 朝圣(rokevicius)\n- 误导信号(rokevicius)\n- 不可靠的翻译(rokevicius)\n- 埃内斯托(xen42)\n- 迷你行星(xen42)\n- 考古学(xen42)\n- 动态物理模拟(xen42)\n- 失明(leespork)\n- 不祥的环境(thelowedown)\n- 牛顿壳层定理(leespork)\n- 数千年后(leespork)\n- 低太阳轨道(leespork)\n- 生命循环(etherpod)\n- 对知识的恐惧(etherpod)\n- 不确定性(etherpod)\n- 无语言的交流(_ditzy_)\n- 翻译(_ditzy_)\n- 异星语言(_ditzy_)\n- 远古科技(_ditzy_)\n- 宇宙飞船(_ditzy_)\n- 驾驶(_ditzy_)\n- 宇宙恐怖(_ditzy_)\n- 非人类物种(_ditzy_)\n- 揭开过去(_ditzy_)\n- 探索(_ditzy_)\n- 孤立(_ditzy_)\n- 孤立(tertutrocina)\n- 时间循环(_ditzy_)\n- 时间循环(locochoco)\n- 时间逆转(locochoco)\n- 露营(jim2)\n- 视觉小说(jim2)\n- 物理定律(locochoco)\n- 远征(locochoco)\n- 轨道(_.vesper)\n- 太空(locochoco)\n- 相互作用系统(locochoco)\n- 乐器(_.vesper)\n- 棉花糖(raicuparta)"
         }
-      ]
+      ],
+      "summary": "这届制作的是独立游戏，不是《星际拓荒》模组。名次由社区投票决定。"
     }
   },
   "index": [

@@ -435,6 +435,11 @@ def build_jam_content(lang: str) -> dict:
             "officialUrl": event["officialUrl"], **local_event,
         }
         content[key] = {**copy, "members": event["members"], "results": event["results"]}
+    pages = content.get("pages", {})
+    for key, event in archive.get("pages", {}).items():
+        if "gameResults" in event:
+            pages[key] = {**pages.get(key, event), "gameResults": event["gameResults"]}
+    content["pages"] = pages
     return content
 
 
