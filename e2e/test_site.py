@@ -94,8 +94,9 @@ def test_ja_mode_has_no_chinese_ui_leaks(page, site_server):
             assert w not in body, f"{path} 出现中文界面残留: {w}"
 
 
-def test_detail_trend_falls_back_without_official_api(page, site_server):
+def test_detail_trend_falls_back_without_official_api(mocked_page, site_server):
     """官方统计 API 不可达时, 趋势区块优雅降级为提示+外链(不报错)。"""
+    page = mocked_page
     page.route(re.compile(r"outerwildsmods\.com"), lambda route: route.abort())
     page.goto(site_server + "/mod/xen.NewHorizons.html")
     page.wait_for_selector("#detail h1")
@@ -106,8 +107,9 @@ def test_detail_trend_falls_back_without_official_api(page, site_server):
     assert page.locator("#trend-section a.link").count() == 1  # 官方站查看链接
 
 
-def test_detail_trend_shows_no_data_state(page, site_server):
+def test_detail_trend_shows_no_data_state(mocked_page, site_server):
     """官方统计返回空数组(新 MOD)时显示"暂无趋势数据"而不是"无法获取"。"""
+    page = mocked_page
     page.route(re.compile(r"outerwildsmods\.com"), lambda route: route.fulfill(
         status=200, content_type="application/json", body="[]"))
     page.goto(site_server + "/mod/Hamstry.TheLongerTheyLoad.html")
@@ -119,8 +121,9 @@ def test_detail_trend_shows_no_data_state(page, site_server):
     assert "无法获取" not in text
 
 
-def test_detail_readme_toggle_between_translation_and_original(page, site_server):
+def test_detail_readme_toggle_between_translation_and_original(mocked_page, site_server):
     """README 译文/原文切换: 点"查看英文原文"后必须仍有"回到译文"按钮(防回归)。"""
+    page = mocked_page
     page.route(re.compile(r"raw\.githubusercontent\.com"), lambda route: route.fulfill(
         status=200, content_type="text/plain", body="# Hello Original"))
     page.goto(site_server + "/mod/xen.NewHorizons.html")
@@ -155,9 +158,12 @@ def _install_ms_mock(page, text="测试译文", counter=None):
     page.route(re.compile(r"edge\.microsoft\.com"), handler)
 
 
-def test_readme_ms_translate_button_toggles_between_translation_and_original(page, site_server):
+def test_readme_ms_translate_button_toggles_between_translation_and_original(mocked_page, site_server):
     """README 翻译按钮: 翻译完成后应变为"查看英文原文", 再点切回原文(而非重复翻译)。"""
+    page = mocked_page
     _install_ms_mock(page)
+    page.route(re.compile(r"raw\.githubusercontent\.com"), lambda route: route.fulfill(
+        status=200, content_type="text/plain", body="# Original README\n\nA sample paragraph."))
     page.goto(site_server + "/mod/Tlya.OnlyTH.html")
     page.wait_for_selector("#detail h1")
     page.locator("#readme-section").scroll_into_view_if_needed()
@@ -172,8 +178,9 @@ def test_readme_ms_translate_button_toggles_between_translation_and_original(pag
     assert "测试译文" not in page.locator("#readme-content").inner_text()
 
 
-def test_releases_translate_all_bulk_translates_and_hides(page, site_server):
+def test_releases_translate_all_bulk_translates_and_hides(mocked_page, site_server):
     """版本历史"全部翻译": 一键翻译所有待翻版本, 完成后按钮隐藏、各版本可切回原文。"""
+    page = mocked_page
     _install_ms_mock(page)
     page.goto(site_server + "/mod/Tlya.OnlyTH.html")
     page.wait_for_selector("#detail h1")
@@ -259,10 +266,11 @@ def test_lang_switch_roundtrip(page, site_server):
     assert page.locator("main h1").inner_text() == "全部 MOD"
 
 
-def test_releases_zh_toggle_roundtrip(page, site_server):
+def test_releases_zh_toggle_roundtrip(mocked_page, site_server):
     """版本历史按钮状态机闭环:
     有预翻译版本 原文↔译文 往返全程 0 次机翻请求;
     无预翻译版本 机翻 1 次后, 往返复用缓存不重复请求(回归: 曾误走机翻)。"""
+    page = mocked_page
     import json as _json
 
     rels = {"releases": [
@@ -335,12 +343,13 @@ def test_detail_mermaid_not_loaded_without_diagram(page, site_server):
     assert page.evaluate("typeof window.mermaid") == "undefined"
 
 
-def test_detail_mermaid_renders_when_needed(page, site_server):
+def test_detail_mermaid_renders_when_needed(mocked_page, site_server):
     """更新说明含 ```mermaid 代码块时: 动态拉取并渲染为 SVG(按需路径闭环)。"""
+    page = mocked_page
     import json as _json
 
     fake = ("window.mermaid = { initialize(){}, "
-            "render: async () => '<svg class=\"fake-mermaid\"></svg>' };")
+            "render: async () => ({svg: '<svg class=\"fake-mermaid\"></svg>'}) };")
     page.route(re.compile(r"cdn\.jsdelivr\.net.*mermaid"), lambda route: route.fulfill(
         status=200, content_type="application/javascript", body=fake))
     rels = {"releases": [{"tag": "1.0.0", "name": "1.0.0", "date": "2026-01-01",
@@ -352,7 +361,7 @@ def test_detail_mermaid_renders_when_needed(page, site_server):
     page.wait_for_selector("#detail h1")
     page.locator("#releases-section").scroll_into_view_if_needed()
     page.locator("#releases-section .rel-body").first.wait_for(timeout=10000)
-    page.locator("#releases-section svg.fake-mermaid").wait_for(timeout=10000)
+    page.locator("#releases-section svg.fake-mermaid").wait_for(state="attached", timeout=10000)
 
 
 def test_home_cta_buttons_no_overlap_and_contained(page, site_server):
@@ -437,8 +446,9 @@ def test_to_top_button(page, site_server):
     assert page.evaluate("window.scrollY") < 10
 
 
-def test_detail_trend_chart_with_data_and_labels_inside(page, site_server):
+def test_detail_trend_chart_with_data_and_labels_inside(mocked_page, site_server):
     """趋势图有数据态: 折线渲染, 且所有文本标签几何上不越出画布(防裁剪回归)。"""
+    page = mocked_page
     import json as _json
     import time as _time
 
@@ -461,3 +471,61 @@ def test_detail_trend_chart_with_data_and_labels_inside(page, site_server):
       });
     }""")
     assert inside is True
+
+
+def test_turbo_back_preserves_filters_and_rebinds_language(page, site_server):
+    """从详情返回时保留筛选，且不会留下快照中的失效控件。"""
+    from playwright.sync_api import expect
+
+    page.goto(site_server + "/mods.html")
+    cards = page.locator(".mod-card")
+    expect(cards.first).to_be_visible()
+    chips = page.locator("#tag-chips .chip")
+    gameplay = page.locator('#tag-chips [data-tag="gameplay"]')
+    full_count, chip_count = cards.count(), chips.count()
+    gameplay.click()
+    page.select_option("#sort", "newest")
+    filtered_count = cards.count()
+    assert 0 < filtered_count < full_count
+    for _ in range(2):
+        cards.first.click()
+        expect(page.locator("#detail .detail h1")).to_be_visible()
+        page.go_back()
+        expect(gameplay).to_have_count(1)
+        expect(chips).to_have_count(chip_count)
+        expect(gameplay).to_have_attribute("aria-pressed", "true")
+        expect(cards).to_have_count(filtered_count)
+        expect(page.locator("#sort")).to_have_value("newest")
+
+    gameplay.click()
+    expect(cards).to_have_count(full_count)
+    page.select_option("#lang-switch", "ja")
+    expect(page.locator("html")).to_have_attribute("lang", "ja")
+    expect(page.locator("main h1")).to_have_text("すべてのMOD")
+
+
+def test_turbo_ignores_failure_from_previous_page(page, site_server):
+    """上一页的数据请求迟到失败时，不应覆盖当前页面。"""
+    from playwright.sync_api import expect
+
+    page.add_init_script(r"""(() => {
+        const realFetch = window.fetch;
+        window.fetch = (url, ...opts) => {
+            if (typeof url === "string" && /(^|\/)mods\.json(?:\?|$)/.test(url)
+                && !window.rejectPreviousMods) {
+                return new Promise((_, reject) => {
+                    window.rejectPreviousMods = () => reject(new Error("late test failure"));
+                });
+            }
+            return realFetch(url, ...opts);
+        };
+    })()""")
+    page.goto(site_server + "/mods.html")
+    page.wait_for_function("typeof window.rejectPreviousMods === 'function'", timeout=5000)
+    page.locator(".site-header .brand").click()
+    expect(page.locator("#featured .mod-card").first).to_be_visible()
+    page.evaluate("""async () => {
+        window.rejectPreviousMods();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    }""")
+    expect(page.locator("#featured .mod-card").first).to_be_visible(timeout=1000)

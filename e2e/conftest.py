@@ -84,3 +84,10 @@ def page(browser):
     pg = ctx.new_page()
     yield pg
     ctx.close()
+
+
+@pytest.fixture()
+def mocked_page(browser):
+    """网络模拟测试关闭 Service Worker，避免缓存绕过 Playwright 请求拦截。"""
+    with browser.new_context(service_workers="block") as ctx:
+        yield ctx.new_page()

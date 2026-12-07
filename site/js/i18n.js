@@ -311,19 +311,26 @@ window.I18N = {
 
   function addLangSwitcher() {
     const nav = document.querySelector(".site-header nav");
-    if (!nav || document.getElementById("lang-switch")) return;
-    const sel = document.createElement("select");
-    sel.id = "lang-switch";
-    sel.className = "lang-switch";
-    sel.setAttribute("aria-label", "Language / 語言");
-    sel.innerHTML = '<option value="zh-CN">中文</option><option value="ja">日本語</option>';
+    if (!nav) return;
+    let sel = nav.querySelector("#lang-switch");
+    if (!sel) {
+      sel = document.createElement("select");
+      sel.id = "lang-switch";
+      sel.className = "lang-switch";
+      sel.setAttribute("aria-label", "Language / 語言");
+      sel.innerHTML = '<option value="zh-CN">中文</option><option value="ja">日本語</option>';
+      nav.appendChild(sel);
+    }
     sel.value = lang;
-    sel.addEventListener("change", () => {
-      try { localStorage.setItem(LANG_KEY, sel.value); } catch (e) { /* ignore */ }
-      location.reload();
-    });
-    nav.appendChild(sel);
   }
+
+  // 监听绑定在不会被 Turbo 替换的 document 上，快照还原的下拉框也能用。
+  document.addEventListener("change", (event) => {
+    const sel = event.target;
+    if (sel.id !== "lang-switch" || !DICT[sel.value] || sel.value === lang) return;
+    try { localStorage.setItem(LANG_KEY, sel.value); } catch (e) { /* ignore */ }
+    location.reload();
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
     apply();

@@ -284,9 +284,9 @@ function renderList(mods) {
   const count = document.getElementById("count");
   if (!grid) return;
 
-  let tag = "";
-
   const allTags = [...new Set(mods.flatMap((m) => m.tags || []))].sort();
+  const savedTag = chipsEl?.dataset.activeTag;
+  let tag = allTags.includes(savedTag) ? savedTag : "";
   if (chipsEl) {
     const mk = (label, value) => {
       const b = document.createElement("button");
@@ -294,15 +294,16 @@ function renderList(mods) {
       b.textContent = label;
       b.dataset.tag = value;
       b.onclick = () => { tag = tag === value ? "" : value; refreshChips(); draw(); };
-      chipsEl.appendChild(b);
       return b;
     };
-    mk(window.t ? t("mods.allTag") : "全部", "");
-    for (const t of allTags) mk(t, t);
+    // Turbo 的快照保留 DOM 和筛选状态，但不会保留按钮的监听器。
+    chipsEl.replaceChildren(mk(window.t ? t("mods.allTag") : "全部", ""),
+      ...allTags.map((value) => mk(value, value)));
     refreshChips();  // 初始 "全部" 处于选中态(并同步 aria-pressed)
   }
   function refreshChips() {
     if (!chipsEl) return;
+    chipsEl.dataset.activeTag = tag;
     [...chipsEl.children].forEach((b) => {
       const on = b.dataset.tag === tag;
       b.classList.toggle("active", on);
@@ -311,6 +312,7 @@ function renderList(mods) {
   }
 
   function draw() {
+    if (!grid.isConnected) return;  // 搜索防抖可能在离开列表页后才触发。
     const q = search.value.trim().toLowerCase();
     const mode = sort ? sort.value : "installs";
     let shown = mods.filter((m) => {
@@ -388,9 +390,9 @@ async function renderMermaidBlocks(scope) {
   blocks.forEach(async (code) => {
     try {
       const id = "mmd-" + Math.random().toString(36).slice(2, 9);
-      const svg = await mermaid.render(id, code.textContent);
+      const { svg } = await mermaid.render(id, code.textContent);
       const pre = code.closest("pre");
-      pre.outerHTML = svg;
+      if (pre?.isConnected && typeof svg === "string") pre.outerHTML = svg;
     } catch (e) {
       // 图语法错误则保留代码原文展示
     }
@@ -1157,6 +1159,7 @@ async function boot() {
     else if (document.getElementById("mod-grid")) renderList(mods);
     else renderDetail(mods);
   } catch (err) {
+    if (seq !== bootSeq) return;  // 较早的请求失败也不能覆盖新页面。
     const target = document.getElementById("detail")
       || document.getElementById("mod-grid")
       || document.getElementById("featured");
