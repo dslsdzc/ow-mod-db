@@ -670,3 +670,21 @@ def test_jam_header_matches_mod_list(page, site_server, width):
         assert 0 <= box["x"] and box["x"] + box["width"] <= width
         bounds.append(box)
     assert bounds[0] == bounds[1]
+
+
+def test_offline_uncached_navigation_shows_retry_then_recovers(page, site_server):
+    from playwright.sync_api import expect
+
+    page.goto(site_server + "/index.html", wait_until="domcontentloaded")
+    page.wait_for_function("() => !!navigator.serviceWorker.controller")
+    retry_url = site_server + "/index.html?offline-test=uncached"
+
+    page.context.set_offline(True)
+    response = page.goto(retry_url, wait_until="domcontentloaded")
+    assert response.status == 503
+    expect(page.get_by_role("heading", name="暂时无法连接站点")).to_be_visible()
+
+    page.context.set_offline(False)
+    page.get_by_role("link", name="重新加载").click()
+    expect(page.locator("#featured .mod-card").first).to_be_visible()
+    expect(page).to_have_url(retry_url)
