@@ -185,7 +185,7 @@ def test_releases_translate_all_bulk_translates_and_hides(mocked_page, site_serv
     _install_ms_mock(page)
     page.goto(site_server + "/mod/Tlya.OnlyTH.html")
     page.wait_for_selector("#detail h1")
-    page.locator("#releases-section").scroll_into_view_if_needed()
+    page.locator("#releases-section summary").click()
     all_btn = page.locator("#releases-translate-all")
     all_btn.wait_for(state="visible", timeout=10000)
     assert page.locator("#releases-section .rel-tr").first.inner_text().strip() == "翻译"
@@ -287,7 +287,7 @@ def test_releases_zh_toggle_roundtrip(mocked_page, site_server):
     _install_ms_mock(page, text="机翻结果", counter=ms_calls)
     page.goto(site_server + "/mod/xen.NewHorizons.html")
     page.wait_for_selector("#detail h1")
-    page.locator("#releases-section").scroll_into_view_if_needed()
+    page.locator("#releases-section summary").click()
     page.locator("#releases-section .rel-tr").first.wait_for(timeout=10000)
     assert page.locator("#releases-translate-all").is_visible()   # 0.9.0 待翻
 
@@ -360,7 +360,7 @@ def test_detail_mermaid_renders_when_needed(mocked_page, site_server):
         body=_json.dumps(rels, ensure_ascii=False)))
     page.goto(site_server + "/mod/xen.NewHorizons.html")
     page.wait_for_selector("#detail h1")
-    page.locator("#releases-section").scroll_into_view_if_needed()
+    page.locator("#releases-section summary").click()
     page.locator("#releases-section .rel-body").first.wait_for(timeout=10000)
     page.locator("#releases-section svg.fake-mermaid").wait_for(state="attached", timeout=10000)
 
@@ -1036,8 +1036,10 @@ def test_manager_guide_uses_current_download_and_localized_catalog_settings(page
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
 
 
-@pytest.mark.parametrize("width, mobile, cover_ok", [(390, True, True), (980, False, True), (390, True, False)])
-def test_owml_detail_stacks_cover_and_install_and_groups_readme_badges(browser, site_server, width, mobile, cover_ok):
+@pytest.mark.parametrize("width, mobile, cover_ok", [
+    (320, True, True), (390, True, True), (980, False, True), (1280, False, True), (390, True, False),
+])
+def test_owml_detail_uses_responsive_version_sidebar_and_groups_readme_badges(browser, site_server, width, mobile, cover_ok):
     from playwright.sync_api import expect
 
     svg = '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="150"><rect width="100%" height="100%" fill="teal"/></svg>'
@@ -1072,6 +1074,19 @@ def test_owml_detail_stacks_cover_and_install_and_groups_readme_badges(browser, 
         assert badges.nth(0).bounding_box()["y"] == pytest.approx(badges.nth(1).bounding_box()["y"], abs=1)
         install = page.locator(".install-summary").bounding_box()
         art = cover.bounding_box()
-        assert art["y"] + art["height"] <= install["y"]
-        assert art["width"] == pytest.approx(install["width"], abs=1)
+        sidebar = page.get_by_role("complementary", name="模组版本与安装")
+        expect(sidebar.locator(".detail-current-release")).to_contain_text("v2.16.3")
+        history = sidebar.locator("#releases-section")
+        expect(history.locator("summary")).to_be_visible()
+        expect(history.locator(".rel-item").first).to_be_hidden()
+        if width > 760:
+            side = sidebar.bounding_box()
+            assert side["x"] >= art["x"] + art["width"]
+            assert side["y"] == pytest.approx(art["y"], abs=1)
+            assert panel.bounding_box()["x"] == pytest.approx(art["x"], abs=1)
+        else:
+            assert art["y"] + art["height"] <= sidebar.bounding_box()["y"]
+            assert art["width"] == pytest.approx(install["width"], abs=1)
+        history.locator("summary").click()
+        expect(history.locator(".rel-item").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")

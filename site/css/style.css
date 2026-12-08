@@ -510,10 +510,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .catalog-fallback ul { display: grid; gap: .35rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .catalog-fallback a { color: var(--md-primary); }
 .catalog-back { display: inline-block; margin: 0 0 .55rem; font-size: .88rem; }
-.detail { max-width: 780px; margin-inline: auto; min-width: 0; overflow-wrap: anywhere; }
-.catalog-detail-overview { display: grid; gap: .9rem; }
-.catalog-detail-overview .thumb-box { margin: 0; max-width: none; }
-.catalog-detail-overview + .buttons-links { margin: .65rem 0 .4rem; }
+.detail { max-width: 1100px; margin-inline: auto; min-width: 0; overflow-wrap: anywhere; }
+.detail-layout {
+  display: grid; grid-template: "cover sidebar" auto "content sidebar" 1fr / minmax(0, 1fr) minmax(245px, 29%);
+  gap: .9rem 1.25rem; align-items: start;
+}
+.detail-cover-slot { grid-area: cover; min-width: 0; }
+.detail-cover-slot .thumb-box { margin: 0; max-width: none; }
+.detail-sidebar { grid-area: sidebar; display: grid; gap: .8rem; min-width: 0; }
+.detail-content { grid-area: content; min-width: 0; }
+.detail-content > .buttons-links { margin: 0 0 .4rem; }
+.detail-current-release, .detail-sidebar #releases-section {
+  margin: 0; padding: .8rem 1rem;
+  border: 1px solid var(--md-outline-variant); border-radius: var(--md-corner-m);
+  background: var(--md-surface-container-low);
+}
+.detail-current-release h2 { font-size: .9rem; margin: 0 0 .45rem; }
+.detail-current-release > div { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: baseline; }
+.detail-current-release time { color: var(--md-on-surface-variant); font-size: .8rem; }
+.detail-sidebar #releases-section summary { cursor: pointer; line-height: 1.5; font-weight: 600; }
+.detail-sidebar #releases-section[open] summary { margin-bottom: .55rem; }
+@media (max-width: 760px) {
+  .detail-layout { grid-template: "cover" "sidebar" "content" / minmax(0, 1fr); }
+}
 .detail-cover-loaded .readme-repeated-cover { display: none; }
 .readme-intro-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .55rem 0; }
 .readme-intro-badges img { display: block; width: auto; height: 20px; border-radius: 3px; }

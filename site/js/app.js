@@ -1279,17 +1279,33 @@ function renderDetail(mods) {
     + encodeURIComponent(`[翻译] ${mod.name} (${mod.uniqueName})`)
     + "&body=" + encodeURIComponent(reportBody);
   const repoOwner = repoParts.length >= 2 ? (repoParts[repoParts.length - 2] || "") : "";
+  const releaseDate = (mod.latestReleaseDate || "").slice(0, 10);
+  const releaseVersion = mod.version ? String(mod.version).replace(/^v?/i, "v") : "";
   main.innerHTML = `
     <div class="detail">
       <a class="link catalog-back" href="${esc(catalogBackHref())}">← ${t("detail.backList")}</a>
       <h1>${esc(mod.name)}</h1>
-      <div class="meta">${repoOwner ? `<a class="link" href="https://github.com/${esc(repoOwner)}" target="_blank" rel="noopener">@${esc(repoOwner)}</a>` : esc(mod.authorDisplay)} · v${esc(mod.version)} · ${window.t ? t("meta.downloads", { n: mod.downloadCount }) : esc(mod.downloadCount) + " 次下载"} · ${window.t ? t("meta.updatedAt", { d: esc((mod.latestReleaseDate || "").slice(0, 10)) }) : "更新于 " + esc((mod.latestReleaseDate || "").slice(0, 10))}</div>
-      <div class="catalog-detail-overview">
-      ${thumb
-        ? `<span class="thumb-box detail-thumb" id="hero-thumb"><img src="${esc(thumb)}" alt="" fetchpriority="high" decoding="async"></span>`
-        : `<span class="thumb-box detail-thumb ph-thumb" style="background-image:url('png/21to9.webp')"><span class="ph-text">${esc(mod.name || mod.uniqueName)}</span></span>`}
-        ${installSummary(mod, mods)}
-      </div>
+      <div class="meta">${repoOwner ? `<a class="link" href="https://github.com/${esc(repoOwner)}" target="_blank" rel="noopener">@${esc(repoOwner)}</a>` : esc(mod.authorDisplay)} · ${t("meta.downloads", { n: mod.downloadCount })}</div>
+      <div class="detail-layout">
+        <div class="detail-cover-slot">
+          ${thumb
+            ? `<span class="thumb-box detail-thumb" id="hero-thumb"><img src="${esc(thumb)}" alt="" fetchpriority="high" decoding="async"></span>`
+            : `<span class="thumb-box detail-thumb ph-thumb" style="background-image:url('png/21to9.webp')"><span class="ph-text">${esc(mod.name || mod.uniqueName)}</span></span>`}
+        </div>
+        <aside class="detail-sidebar" aria-label="${esc(t("detail.releaseSidebar"))}">
+          ${releaseVersion || releaseDate ? `<section class="detail-current-release">
+            <h2>${t("detail.currentRelease")}</h2>
+            <div>${releaseVersion ? `<strong>${esc(releaseVersion)}</strong>` : ""}
+              ${releaseDate ? `<time datetime="${esc(releaseDate)}">${esc(releaseDate)}</time>` : ""}</div>
+          </section>` : ""}
+          ${installSummary(mod, mods)}
+          <details class="section" id="releases-section" hidden>
+            <summary>${t("detail.releaseHistory")}</summary>
+            <button id="releases-translate-all" class="chip" hidden>${t("releases.translateAll")}</button>
+            <div id="releases-list"></div>
+          </details>
+        </aside>
+        <div class="detail-content">
       <div class="buttons-links">
         ${mod.repo ? `<a href="${esc(mod.repo)}" target="_blank" rel="noopener">${window.t ? t("detail.repoLink") : "源代码仓库"}</a>` : ""}
         <button type="button" id="share-btn">${window.t ? t("detail.share") : "分享"}</button>
@@ -1308,13 +1324,6 @@ function renderDetail(mods) {
         <h3>${window.t ? t("detail.addons") : "附属与变体"}</h3>
         <div id="addons-list"></div>
       </div>
-      <div class="section" id="releases-section" hidden>
-        <div class="section-head">
-          <h3>${window.t ? t("detail.releaseHistory") : "版本历史"}</h3>
-          <button id="releases-translate-all" class="chip" hidden>${window.t ? t("releases.translateAll") : "全部翻译"}</button>
-        </div>
-        <div id="releases-list"></div>
-      </div>
       <div class="section" id="patch-section" hidden>
         <h3>${window.t ? t("detail.patchSection") : "中文支持"}</h3>
         <div id="patch-box"></div>
@@ -1327,6 +1336,8 @@ function renderDetail(mods) {
       <div class="section" id="trend-section">
         <h3>${window.t ? t("trend.title") : "下载趋势"}</h3>
         <div id="trend-chart"><p class="placeholder">${window.t ? t("trend.loading") : "加载趋势中…"}</p></div>
+      </div>
+        </div>
       </div>
     </div>`;
   const hero = document.getElementById("hero-thumb");
