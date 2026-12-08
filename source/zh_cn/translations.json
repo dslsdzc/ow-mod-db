@@ -7234,5 +7234,39 @@
       "zh": "轨道器 - 用手不碰摇杆，保持飞船围绕行星或卫星的轨道。",
       "at": "2026-12-07T01:25:08.623224Z"
     }
+  },
+  "crumb.OuterKaizo": {
+    "name": {
+      "en": "Outer Kaizo",
+      "zh": "星际拓荒极难版",
+      "at": "2026-12-08T22:14:58.352944Z"
+    },
+    "description": {
+      "en": "a very very very very very very hard outer wilds mod also i changed eye coords it doesn't say anywhere else so listen up they are       \"x\": [ 0, 4, 2 ],     \"y\": [ 1, 3, 5, 2 ],     \"z\": [ 5, 0, 1 ]",
+      "zh": "一个极其极其极其极其极其极其困难的星际拓荒模组也我改了宇宙之眼坐标没在别的地方说所以听好了它们是       \"x\": [ 0, 4, 2 ],     \"y\": [ 1, 3, 5, 2 ],     \"z\": [ 5, 0, 1 ]",
+      "at": "2026-12-08T22:14:58.352944Z"
+    },
+    "latestReleaseDescription": {
+      "en": "bug fixed",
+      "zh": "已修复错误",
+      "at": "2026-12-08T22:14:58.352944Z"
+    }
+  },
+  "Tibor.CroatianTranslationMod": {
+    "name": {
+      "en": "Outer Wilds Croatian Translation",
+      "zh": "星际拓荒克罗地亚语翻译",
+      "at": "2026-12-08T22:14:58.352944Z"
+    },
+    "description": {
+      "en": "A mod that adds a Croatian translation in place of the Polish translation.",
+      "zh": "一个在波兰语翻译的位置添加克罗地亚语翻译的模组",
+      "at": "2026-12-08T22:14:58.352944Z"
+    },
+    "latestReleaseDescription": {
+      "en": "Minor DLC changes and fixes. ",
+      "zh": "一些小型的DLC变更和修复。",
+      "at": "2026-12-08T22:14:58.352944Z"
+    }
   }
 }

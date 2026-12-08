@@ -17026,5 +17026,78 @@
         "releaseUrl": "https://github.com/SairajLoke/OuterWilds-Orbiter/releases/tag/v0.1.0"
       }
     ]
+  },
+  "crumb.OuterKaizo": {
+    "repoUpdatedAt": "2026-11-28T22:44:28Z",
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "outer kaizo v1.02",
+        "date": "2026-11-27",
+        "body": "bug fixed",
+        "bodyZh": "已修复错误",
+        "zipUrl": "https://github.com/simonsonnylee-dev/OuterKaizo/releases/download/v0.1.0/crumb.OuterKaizo.zip",
+        "releaseUrl": "https://github.com/simonsonnylee-dev/OuterKaizo/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "Tibor.CroatianTranslationMod": {
+    "repoUpdatedAt": "2026-12-08T16:01:49Z",
+    "releases": [
+      {
+        "tag": "v1.0.4",
+        "name": "Version 1.0.4",
+        "date": "2026-12-08",
+        "body": "- minor fixes (DLC & self-talk)",
+        "bodyZh": "- 小幅修复 (DLC & 自言自语)",
+        "zipUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/download/v1.0.4/Tibor.CroatianTranslationMod.zip",
+        "releaseUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/tag/v1.0.4"
+      },
+      {
+        "tag": "v1.0.3",
+        "name": "Version 1.0.3",
+        "date": "2026-12-06",
+        "body": "Minor DLC changes and fixes.",
+        "bodyZh": "次要DLC更新和修复。",
+        "zipUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/download/v1.0.3/Tibor.CroatianTranslationMod.zip",
+        "releaseUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/tag/v1.0.3"
+      },
+      {
+        "tag": "v1.0.2",
+        "name": "Version 1.0.2",
+        "date": "2026-12-01",
+        "body": "Fixed typos and improved translations for DLC content.",
+        "bodyZh": "修复了错别字并改进了DLC内容的翻译。",
+        "zipUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/download/v1.0.2/Tibor.CroatianTranslationMod.zip",
+        "releaseUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/tag/v1.0.2"
+      },
+      {
+        "tag": "v1.0.1",
+        "name": "Version 1.0.1",
+        "date": "2026-11-30",
+        "body": "Improved a pun to be more in line with the pun-maker's personality",
+        "bodyZh": "改进了一个双关语，使其更符合双关语制造者的性格",
+        "zipUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/download/v1.0.1/Tibor.CroatianTranslationMod.zip",
+        "releaseUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/tag/v1.0.1"
+      },
+      {
+        "tag": "v1.0.0",
+        "name": "Version 1.0.0",
+        "date": "2026-11-30",
+        "body": "",
+        "bodyZh": "",
+        "zipUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/download/v1.0.0/Tibor.CroatianTranslationMod.zip",
+        "releaseUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/tag/v1.0.0"
+      },
+      {
+        "tag": "Mod",
+        "name": "source code 1.0.0 ",
+        "date": "2026-11-30",
+        "body": "First Release, Initial version",
+        "bodyZh": "",
+        "zipUrl": "",
+        "releaseUrl": "https://github.com/TiborCet/Outer-Wilds-Croatian-Translation/releases/tag/Mod"
+      }
+    ]
   }
 }

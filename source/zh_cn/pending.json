@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "unique_name": "crumb.OuterKaizo",
+    "field": "name",
+    "en": "Outer Kaizo"
+  },
+  {
+    "unique_name": "crumb.OuterKaizo",
+    "field": "description",
+    "en": "a very very very very very very hard outer wilds mod also i changed eye coords it doesn't say anywhere else so listen up they are       \"x\": [ 0, 4, 2 ],     \"y\": [ 1, 3, 5, 2 ],     \"z\": [ 5, 0, 1 ]"
+  },
+  {
+    "unique_name": "crumb.OuterKaizo",
+    "field": "latestReleaseDescription",
+    "en": "bug fixed"
+  },
+  {
+    "unique_name": "Tibor.CroatianTranslationMod",
+    "field": "name",
+    "en": "Outer Wilds Croatian Translation"
+  },
+  {
+    "unique_name": "Tibor.CroatianTranslationMod",
+    "field": "description",
+    "en": "A mod that adds a Croatian translation in place of the Polish translation."
+  },
+  {
+    "unique_name": "Tibor.CroatianTranslationMod",
+    "field": "latestReleaseDescription",
+    "en": "Minor DLC changes and fixes. "
+  }
+]
