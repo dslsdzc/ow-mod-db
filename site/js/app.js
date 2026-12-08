@@ -40,7 +40,12 @@ function setupThumbBox(box) {
   const img = box.querySelector("img");
   if (!img) return;
   const apply = () => {
-    if (!img.naturalWidth || !box.classList.contains("detail-thumb")) return;
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    if (box.classList.contains("mod-cover")) {
+      box.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      return;
+    }
+    if (!box.classList.contains("detail-thumb")) return;
     const k = ratioKey(img.naturalWidth, img.naturalHeight);
     box.style.aspectRatio = k;
     box.style.backgroundImage = `url("${THUMB_BG[k]}")`;

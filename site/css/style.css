@@ -156,7 +156,7 @@ footer code { background: var(--md-surface-container-high); padding: .1rem .4rem
 .mod-card .thumb { width: 100%; aspect-ratio: 16/9; object-fit: contain;
                    background: var(--md-surface-container-high); }
 .thumb-box { display: block; overflow: hidden; border-radius: var(--md-corner-s);
-             aspect-ratio: 16/9;               /* 卡片固定画幅；仅详情页按原图比例调整。 */
+             aspect-ratio: 16/9;               /* 无图和加载中预留画幅；有图后使用真实比例。 */
              background-size: cover; background-position: center;
              background-color: var(--md-surface-container-high); }
 .thumb-box img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -168,7 +168,6 @@ footer code { background: var(--md-surface-container-high); padding: .1rem .4rem
 /* Catalogue cards use the full card width; a background illustration is a fallback, not a second image. */
 .mod-card.has-cover { padding: 0; overflow: hidden; }
 .mod-card.has-cover .mod-cover { position: relative; border-radius: 0; }
-.mod-card.has-cover .mod-cover img { object-fit: cover; }
 .mod-card.has-cover .mod-cover:is(.ph-thumb, .thumb-unavailable) {
   background: center / cover no-repeat url("../png/16to9.webp") var(--md-surface-container-high);
 }

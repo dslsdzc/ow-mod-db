@@ -792,7 +792,7 @@ def test_catalog_unavailable_thumbnails_use_fallback(mocked_page, site_server):
     expect(page.locator(".install-summary")).to_be_visible()
 
 
-def test_home_mod_covers_fill_card_and_only_use_backdrop_when_missing(mocked_page, site_server):
+def test_home_mod_covers_keep_intrinsic_ratio_and_only_use_backdrop_when_missing(mocked_page, site_server):
     from playwright.sync_api import expect
 
     page = mocked_page
@@ -825,13 +825,16 @@ def test_home_mod_covers_fill_card_and_only_use_backdrop_when_missing(mocked_pag
             return {align: Math.abs(b.left - c.left) + Math.abs(b.right - c.right), ratio: b.width / b.height};
         }""")
         assert geom["align"] <= 1
-        assert geom["ratio"] == pytest.approx(16 / 9, rel=.01)
         if state == "loaded":
             expect(cover.locator("img")).to_have_js_property("naturalWidth", 144)
-            expect(cover.locator("img")).to_have_css("object-fit", "cover")
+            expect(cover).to_have_css("aspect-ratio", "144 / 144")
+            expect(cover.locator("img")).to_have_css("object-fit", "contain")
+            image = cover.locator("img").bounding_box()
+            assert image["width"] / image["height"] == pytest.approx(1, rel=.01)
             expect(cover).to_have_css("background-image", "none")
             expect(cover.locator(".ph-text")).to_be_hidden()
         else:
+            assert geom["ratio"] == pytest.approx(16 / 9, rel=.01)
             expect(cover.locator(".ph-text")).to_have_text(name)
             expect(cover.locator(".ph-text")).to_be_visible()
             assert "/png/16to9.webp" in cover.evaluate("box => getComputedStyle(box).backgroundImage")
