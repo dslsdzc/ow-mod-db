@@ -27,28 +27,12 @@ function thumbUrl(m) {
     : "";
 }
 
-const THUMB_BG = { "1/1": "png/1to1.webp", "16/9": "png/16to9.webp", "21/9": "png/21to9.webp" };
-
-function ratioKey(w, h) {
-  const r = w / h;
-  if (r < 1.3) return "1/1";
-  if (r < 2.1) return "16/9";
-  return "21/9";
-}
-
 function setupThumbBox(box) {
   const img = box.querySelector("img");
   if (!img) return;
   const apply = () => {
     if (!img.naturalWidth || !img.naturalHeight) return;
-    if (box.classList.contains("mod-cover")) {
-      box.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
-      return;
-    }
-    if (!box.classList.contains("detail-thumb")) return;
-    const k = ratioKey(img.naturalWidth, img.naturalHeight);
-    box.style.aspectRatio = k;
-    box.style.backgroundImage = `url("${THUMB_BG[k]}")`;
+    box.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
   };
   const fallback = () => box.classList.add("thumb-unavailable");
   if (img.complete && img.getAttribute("src")) {

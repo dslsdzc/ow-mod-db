@@ -588,7 +588,9 @@ def test_jam_archive_mobile_results_and_rules(mocked_page, site_server):
     expect(cards).to_have_count(7)
     assert cards.first.locator(".mod-card").get_attribute("href") == "mod/Hawkbar.GhostInTheMachine.html"
     expect(cards.first.locator(".jam-rank")).to_have_text("第 1 名")
-    expect(cards.first.locator(".mod-cover.thumb-unavailable")).to_be_visible()
+    cover = cards.first.locator(".mod-cover.thumb-unavailable")
+    expect(cover).to_be_visible()
+    expect(cover).to_have_css("aspect-ratio", "3 / 1")
     assert page.locator(".jam-directory a").count() >= 7
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert page.locator("#lang-switch").evaluate("(node) => node.getBoundingClientRect().right <= innerWidth")
@@ -779,6 +781,24 @@ def test_catalog_detail_keeps_static_install_when_data_fails(mocked_page, site_s
     expect(page.locator("a[href='owmods://install-mod/orclecle.EyeWitness']")).to_be_visible()
 
 
+@pytest.mark.parametrize("width", [390, 1280])
+def test_detail_cover_is_not_backed_by_a_placeholder_when_loaded(mocked_page, site_server, width):
+    from playwright.sync_api import expect
+
+    page = mocked_page
+    page.set_viewport_size({"width": width, "height": 820})
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="150"><rect width="100%" height="100%" fill="teal"/></svg>'
+    page.route("**/thumbnails/owml.webp", lambda route: route.fulfill(content_type="image/svg+xml", body=svg))
+    page.goto(site_server + "/mod/Alek.OWML.html")
+    cover = page.locator("#hero-thumb")
+    expect(cover).to_have_css("aspect-ratio", "450 / 150")
+    expect(cover).to_have_css("background-image", "none")
+    expect(cover.locator("img")).to_have_css("object-fit", "contain")
+    image = cover.locator("img").bounding_box()
+    assert image["width"] / image["height"] == pytest.approx(3, rel=.01)
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
 def test_catalog_unavailable_thumbnails_use_fallback(mocked_page, site_server):
     from playwright.sync_api import expect
 
@@ -787,7 +807,10 @@ def test_catalog_unavailable_thumbnails_use_fallback(mocked_page, site_server):
     page.goto(site_server + "/mods.html?q=EyeWitness")
     expect(page.locator(".mod-card .thumb-unavailable")).to_be_visible()
     page.locator(".mod-card").click()
-    expect(page.locator("#hero-thumb.thumb-unavailable")).to_be_visible()
+    fallback = page.locator("#hero-thumb.thumb-unavailable")
+    expect(fallback).to_be_visible()
+    bounds = fallback.bounding_box()
+    assert bounds["width"] / bounds["height"] == pytest.approx(3, rel=.01)
     expect(page.locator("#hero-thumb img")).to_be_hidden()
     expect(page.locator(".install-summary")).to_be_visible()
 
@@ -834,7 +857,7 @@ def test_home_mod_covers_keep_intrinsic_ratio_and_only_use_backdrop_when_missing
             expect(cover).to_have_css("background-image", "none")
             expect(cover.locator(".ph-text")).to_be_hidden()
         else:
-            assert geom["ratio"] == pytest.approx(16 / 9, rel=.01)
+            assert geom["ratio"] == pytest.approx(3, rel=.01)
             expect(cover.locator(".ph-text")).to_have_text(name)
             expect(cover.locator(".ph-text")).to_be_visible()
             assert "/png/16to9.webp" in cover.evaluate("box => getComputedStyle(box).backgroundImage")
