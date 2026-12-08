@@ -1034,3 +1034,44 @@ def test_manager_guide_uses_current_download_and_localized_catalog_settings(page
     expect(page.locator('[data-i18n="manager.useStep1"]')).to_contain_text(settings)
     expect(page.locator(".manager-db-url")).to_have_text("https://dslsdzc.github.io/ow-mod-db" + db_path)
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
+@pytest.mark.parametrize("width, mobile, cover_ok", [(390, True, True), (980, False, True), (390, True, False)])
+def test_owml_detail_stacks_cover_and_install_and_groups_readme_badges(browser, site_server, width, mobile, cover_ok):
+    from playwright.sync_api import expect
+
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="150"><rect width="100%" height="100%" fill="teal"/></svg>'
+    badge = '<svg xmlns="http://www.w3.org/2000/svg" width="85" height="20"><rect width="100%" height="100%" fill="teal"/></svg>'
+    with browser.new_context(viewport={"width": width, "height": 820}, is_mobile=mobile,
+                             has_touch=mobile, service_workers="block") as context:
+        page = context.new_page()
+        page.route("**/thumbnails/owml.webp", lambda route:
+                   route.fulfill(content_type="image/svg+xml", body=svg) if cover_ok else route.abort())
+        page.route("**/owmllogo.png", lambda route: route.fulfill(content_type="image/svg+xml", body=svg))
+        page.route("https://img.shields.io/**", lambda route: route.fulfill(content_type="image/svg+xml", body=badge))
+        page.goto(site_server + "/mod/Alek.OWML.html")
+        cover = page.locator("#hero-thumb")
+        expect(cover).to_have_class(re.compile("thumb-unavailable") if not cover_ok
+                                    else re.compile("detail-thumb"))
+        panel = page.get_by_role("region", name="README")
+        expect(panel.get_by_role("heading", name="README", exact=True)).to_be_visible()
+        expect(panel.locator(".readme-toolbar")).to_have_css("border-bottom-width", "1px")
+        expect(panel.get_by_role("button", name="查看英文原文")).to_be_visible()
+        intro = page.locator("#readme-content .readme-intro-badges")
+        expect(intro.locator("img")).to_have_count(5)
+        dupe = page.locator('#readme-content img[src$="/owmllogo.png"]')
+        if cover_ok:
+            expect(cover).to_have_css("aspect-ratio", "450 / 150")
+            expect(dupe).to_be_hidden()
+        else:
+            expect(dupe).to_be_visible()
+        intro.scroll_into_view_if_needed()
+        badges = intro.locator("img")
+        for item in badges.all():
+            expect(item).to_have_js_property("naturalWidth", 85)
+        assert badges.nth(0).bounding_box()["y"] == pytest.approx(badges.nth(1).bounding_box()["y"], abs=1)
+        install = page.locator(".install-summary").bounding_box()
+        art = cover.bounding_box()
+        assert art["y"] + art["height"] <= install["y"]
+        assert art["width"] == pytest.approx(install["width"], abs=1)
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")

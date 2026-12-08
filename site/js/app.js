@@ -33,6 +33,7 @@ function setupThumbBox(box) {
   const apply = () => {
     if (!img.naturalWidth || !img.naturalHeight) return;
     box.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+    if (box.id === "hero-thumb") box.closest(".detail")?.classList.add("detail-cover-loaded");
   };
   const fallback = () => box.classList.add("thumb-unavailable");
   if (img.complete && img.getAttribute("src")) {
@@ -889,6 +890,36 @@ function initAddons(mod, allMods) {
   list.innerHTML = `<div class="grid">${html.join("")}</div>`;
 }
 
+function arrangeReadmeHeader(content, mod) {
+  const lead = content.firstElementChild;
+  if (lead?.tagName !== "P" || lead.textContent.trim()) return;
+  const badges = [];
+  for (const node of lead.children) {
+    const img = node.matches("img") ? node : node.matches("a") && node.childNodes.length === 1
+      ? node.querySelector(":scope > img") : null;
+    const src = img && publicUrl(img.src);
+    if (!src) continue;
+    const url = new URL(src);
+    if (url.protocol === "https:" && url.hostname === "img.shields.io") badges.push(node);
+    else if (mod.uniqueName === "Alek.OWML" && url.hostname === "raw.githubusercontent.com"
+      && /^\/(?:ow-mods|amazingalek)\/owml\/[^/]+\/owmllogo\.png$/i.test(url.pathname)) {
+      // OWML's catalog cover and README header use the same artwork.
+      node.classList.add("readme-repeated-cover");
+    }
+  }
+  if (badges.length) {
+    const row = document.createElement("div");
+    row.className = "readme-intro-badges";
+    row.append(...badges);
+    lead.after(row);
+  }
+  if (lead.children.length === 1 && lead.firstElementChild.classList.contains("readme-repeated-cover")) {
+    lead.classList.add("readme-repeated-cover");
+  } else if (!lead.children.length) {
+    lead.remove();
+  }
+}
+
 function initReadme(mod) {
   const section = document.getElementById("readme-section");
   if (!section || !mod.readmeDownloadUrl) return;
@@ -913,7 +944,10 @@ function initReadme(mod) {
     return resp.text();
   }
 
-  function showMd(md) { return renderMarkdownInto(content, md, baseUrl); }
+  async function showMd(md) {
+    await renderMarkdownInto(content, md, baseUrl);
+    if (content.isConnected) arrangeReadmeHeader(content, mod);
+  }
 
   (async () => {
     try {
@@ -1250,11 +1284,11 @@ function renderDetail(mods) {
       <a class="link catalog-back" href="${esc(catalogBackHref())}">← ${t("detail.backList")}</a>
       <h1>${esc(mod.name)}</h1>
       <div class="meta">${repoOwner ? `<a class="link" href="https://github.com/${esc(repoOwner)}" target="_blank" rel="noopener">@${esc(repoOwner)}</a>` : esc(mod.authorDisplay)} · v${esc(mod.version)} · ${window.t ? t("meta.downloads", { n: mod.downloadCount }) : esc(mod.downloadCount) + " 次下载"} · ${window.t ? t("meta.updatedAt", { d: esc((mod.latestReleaseDate || "").slice(0, 10)) }) : "更新于 " + esc((mod.latestReleaseDate || "").slice(0, 10))}</div>
-      <div class="catalog-detail-grid">
-        ${installSummary(mod, mods)}
+      <div class="catalog-detail-overview">
       ${thumb
         ? `<span class="thumb-box detail-thumb" id="hero-thumb"><img src="${esc(thumb)}" alt="" fetchpriority="high" decoding="async"></span>`
         : `<span class="thumb-box detail-thumb ph-thumb" style="background-image:url('png/21to9.webp')"><span class="ph-text">${esc(mod.name || mod.uniqueName)}</span></span>`}
+        ${installSummary(mod, mods)}
       </div>
       <div class="buttons-links">
         ${mod.repo ? `<a href="${esc(mod.repo)}" target="_blank" rel="noopener">${window.t ? t("detail.repoLink") : "源代码仓库"}</a>` : ""}
@@ -1263,11 +1297,13 @@ function renderDetail(mods) {
       </div>
       ${mod.description ? `<div class="section"><h3>${window.t ? t("detail.desc") : "简介"}</h3><div class="readme" id="desc-md"></div></div>` : ""}
       ${mod.latestReleaseDescription ? `<div class="section"><h3>${window.t ? t("detail.latestRelease") : "最新版本更新说明"}</h3><div class="readme" id="release-md"></div></div>` : ""}
-      <div class="section" id="readme-section" hidden>
-        <h3>README</h3>
-        <div class="readme-actions" id="readme-actions"></div>
+      <section class="section readme-panel" id="readme-section" aria-labelledby="readme-title" hidden>
+        <header class="readme-toolbar">
+          <h3 id="readme-title">README</h3>
+          <div class="readme-actions" id="readme-actions"></div>
+        </header>
         <div class="readme" id="readme-content"></div>
-      </div>
+      </section>
       <div class="section" id="addons-section" hidden>
         <h3>${window.t ? t("detail.addons") : "附属与变体"}</h3>
         <div id="addons-list"></div>
