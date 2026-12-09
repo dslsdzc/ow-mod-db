@@ -1,32 +1,22 @@
 [
   {
-    "unique_name": "crumb.OuterKaizo",
+    "unique_name": "FuzzyPixelzz.Daltonize",
     "field": "name",
-    "en": "Outer Kaizo"
+    "en": "Dalton Accesibility"
   },
   {
-    "unique_name": "crumb.OuterKaizo",
+    "unique_name": "FuzzyPixelzz.Daltonize",
     "field": "description",
-    "en": "a very very very very very very hard outer wilds mod also i changed eye coords it doesn't say anywhere else so listen up they are       \"x\": [ 0, 4, 2 ],     \"y\": [ 1, 3, 5, 2 ],     \"z\": [ 5, 0, 1 ]"
+    "en": "A mod that aims to improve the experience for people with vision deficiencies."
   },
   {
-    "unique_name": "crumb.OuterKaizo",
+    "unique_name": "GameDev46.TimberHearthForest",
     "field": "latestReleaseDescription",
-    "en": "bug fixed"
-  },
-  {
-    "unique_name": "Tibor.CroatianTranslationMod",
-    "field": "name",
-    "en": "Outer Wilds Croatian Translation"
-  },
-  {
-    "unique_name": "Tibor.CroatianTranslationMod",
-    "field": "description",
-    "en": "A mod that adds a Croatian translation in place of the Polish translation."
+    "en": "# Updates and Patches\r\n\r\n## Volumetric Clouds\r\n* Improved the visuals of the volumetric clouds to make them significantly more realistic\r\n* Clouds now properly change shape and size over time\r\n* Added new option to set the resolution of the volumetric clouds (lower resolution decreases quality but increases performance)\r\n* Added new option to switch from the new resolution based volumetric clouds to the legacy clouds (removes the border around objects that can sometimes be seen and fixes some alpha sorting issues but locks your resolution at max)\r\n* Made several optimisations to the volumetric cloud shader, including interpolation based lighting approximations and reducing repeated calculations\r\n* Removed the turbulence setting for the clouds as it is no longer needed for the new visuals\r\n\r\n## Performance\r\n* Massively improved the performance of the volumetric clouds (roughly a 4x improvement in FPS in the unity editor)\r\n\r\n## Other\r\n* Reformatted the mod settings menu by breaking up large blocks of settings into smaller groups so that it is easier to use"
   },
   {
     "unique_name": "Tibor.CroatianTranslationMod",
     "field": "latestReleaseDescription",
-    "en": "Minor DLC changes and fixes. "
+    "en": "- minor fixes (DLC & self-talk)"
   }
 ]

@@ -6221,9 +6221,9 @@
       "at": "2026-09-02T07:02:17.685998Z"
     },
     "latestReleaseDescription": {
-      "en": "# Updates and Patches\r\n\r\n## New Timber Hearth Forest Mod API\r\n* Created a new API (`ITimberHearthForestAPI`) for other mods to interact with the volumetric clouds (weather, scale, radius, etc), trees, grass, fireflies and bird song\r\n* Updated the README to include instructions for how to setup and use the API\r\n\r\n## Performance\r\n* Spread tree, grass and firefly spawning across multiple frames to hopefully remove the annoying stutter at the start of each loop",
-      "zh": "# 更新和补丁\n\n## 新木炉星森林模组API\n* 为其他模组创建了一个新的API (`ITimberHearthForestAPI`) 用于交互体积云（天气、规模、半径等）、树木、草地、萤火虫和鸟鸣\n* 更新了README，包含如何设置和使用API的说明\n\n## 性能\n* 将树木、草地和萤火虫生成分散到多个帧，希望能消除每个循环开始时的烦人卡顿",
-      "at": "2026-12-07T01:25:08.623224Z"
+      "en": "# Updates and Patches\r\n\r\n## Volumetric Clouds\r\n* Improved the visuals of the volumetric clouds to make them significantly more realistic\r\n* Clouds now properly change shape and size over time\r\n* Added new option to set the resolution of the volumetric clouds (lower resolution decreases quality but increases performance)\r\n* Added new option to switch from the new resolution based volumetric clouds to the legacy clouds (removes the border around objects that can sometimes be seen and fixes some alpha sorting issues but locks your resolution at max)\r\n* Made several optimisations to the volumetric cloud shader, including interpolation based lighting approximations and reducing repeated calculations\r\n* Removed the turbulence setting for the clouds as it is no longer needed for the new visuals\r\n\r\n## Performance\r\n* Massively improved the performance of the volumetric clouds (roughly a 4x improvement in FPS in the unity editor)\r\n\r\n## Other\r\n* Reformatted the mod settings menu by breaking up large blocks of settings into smaller groups so that it is easier to use",
+      "zh": "更新和补丁\n\n## 体积云\n* 改进了体积云的视觉效果，使其显著更逼真\n* 云现在可以正确地随时间改变形状和大小\n* 添加了设置体积云分辨率的选项（降低分辨率会降低质量但提高性能）\n* 添加了切换到基于新分辨率的体积云到旧体积云的选项（移除对象周围有时可见的边框并修复一些alpha排序问题，但会将你的分辨率锁定在最大）\n* 对体积云着色器进行了多项优化，包括基于插值的照明近似和减少重复计算\n* 移除了云的湍流设置，因为对于新的视觉效果不再需要\n\n## 性能\n* 大幅提升了体积云的性能（在Unity编辑器中FPS提高了约4倍）\n\n## 其他\n* 通过将大的设置块拆分为更小的组来重新格式化模组设置菜单，使其更易于使用",
+      "at": "2026-12-09T22:05:44.744031Z"
     }
   },
   "GameDev46.ShipPlanetProjector": {
@@ -7264,9 +7264,21 @@
       "at": "2026-12-08T22:14:58.352944Z"
     },
     "latestReleaseDescription": {
-      "en": "Minor DLC changes and fixes. ",
-      "zh": "一些小型的DLC变更和修复。",
-      "at": "2026-12-08T22:14:58.352944Z"
+      "en": "- minor fixes (DLC & self-talk)",
+      "zh": "- 小型修复（DLC & 自言自语）",
+      "at": "2026-12-09T22:05:44.744031Z"
+    }
+  },
+  "FuzzyPixelzz.Daltonize": {
+    "name": {
+      "en": "Dalton Accesibility",
+      "zh": "道尔顿可访问性",
+      "at": "2026-12-09T22:05:44.744031Z"
+    },
+    "description": {
+      "en": "A mod that aims to improve the experience for people with vision deficiencies.",
+      "zh": "一个旨在改善视力障碍者游戏体验的模组",
+      "at": "2026-12-09T22:05:44.744031Z"
     }
   }
 }
