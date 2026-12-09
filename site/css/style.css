@@ -87,7 +87,7 @@ body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
 .lang-switch:hover { border-color: var(--md-outline); }
 .site-header .nav-short { display: none; }
 @media (max-width: 600px) {
-  .site-header nav { padding: .15rem .55rem; gap: .2rem; overflow: visible; }
+  .site-header nav { padding: .15rem .55rem; gap: .2rem; overflow-x: auto; }
   .site-header a, .site-header .brand {
     display: inline-flex; align-items: center; justify-content: center;
     flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 0 .38rem;
@@ -517,7 +517,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .detail-cover-slot { grid-area: cover; min-width: 0; }
 .detail-cover-slot .thumb-box { margin: 0; max-width: none; }
-.detail-sidebar { grid-area: sidebar; display: grid; gap: .8rem; min-width: 0; }
+.detail-sidebar { grid-area: sidebar; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; min-width: 0; }
 .detail-content { grid-area: content; min-width: 0; }
 .detail-content > .buttons-links { margin: 0 0 .4rem; }
 .detail-current-release, .detail-sidebar #releases-section {
@@ -530,6 +530,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .detail-current-release time { color: var(--md-on-surface-variant); font-size: .8rem; }
 .detail-sidebar #releases-section summary { cursor: pointer; line-height: 1.5; font-weight: 600; }
 .detail-sidebar #releases-section[open] summary { margin-bottom: .55rem; }
+.detail .buttons a, .detail .readme-actions button, .detail-sidebar .chip { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .detail-layout { grid-template: "cover" "sidebar" "content" / minmax(0, 1fr); }
 }

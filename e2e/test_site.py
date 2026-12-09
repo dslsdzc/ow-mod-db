@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
+ANDROID_MOBILE_UA = ("Mozilla/5.0 (Linux; Android 16; K) AppleWebKit/537.36 (KHTML, like Gecko) "
+                     "Chrome/145.0.0.0 Mobile Safari/537.36")
 
 
 def _mods():
@@ -185,7 +187,7 @@ def test_releases_translate_all_bulk_translates_and_hides(mocked_page, site_serv
     _install_ms_mock(page)
     page.goto(site_server + "/mod/Tlya.OnlyTH.html")
     page.wait_for_selector("#detail h1")
-    page.locator("#releases-section summary").click()
+    page.locator("#releases-section").scroll_into_view_if_needed()
     all_btn = page.locator("#releases-translate-all")
     all_btn.wait_for(state="visible", timeout=10000)
     assert page.locator("#releases-section .rel-tr").first.inner_text().strip() == "翻译"
@@ -287,7 +289,7 @@ def test_releases_zh_toggle_roundtrip(mocked_page, site_server):
     _install_ms_mock(page, text="机翻结果", counter=ms_calls)
     page.goto(site_server + "/mod/xen.NewHorizons.html")
     page.wait_for_selector("#detail h1")
-    page.locator("#releases-section summary").click()
+    page.locator("#releases-section").scroll_into_view_if_needed()
     page.locator("#releases-section .rel-tr").first.wait_for(timeout=10000)
     assert page.locator("#releases-translate-all").is_visible()   # 0.9.0 待翻
 
@@ -360,7 +362,7 @@ def test_detail_mermaid_renders_when_needed(mocked_page, site_server):
         body=_json.dumps(rels, ensure_ascii=False)))
     page.goto(site_server + "/mod/xen.NewHorizons.html")
     page.wait_for_selector("#detail h1")
-    page.locator("#releases-section summary").click()
+    page.locator("#releases-section").scroll_into_view_if_needed()
     page.locator("#releases-section .rel-body").first.wait_for(timeout=10000)
     page.locator("#releases-section svg.fake-mermaid").wait_for(state="attached", timeout=10000)
 
@@ -1045,7 +1047,8 @@ def test_owml_detail_uses_responsive_version_sidebar_and_groups_readme_badges(br
     svg = '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="150"><rect width="100%" height="100%" fill="teal"/></svg>'
     badge = '<svg xmlns="http://www.w3.org/2000/svg" width="85" height="20"><rect width="100%" height="100%" fill="teal"/></svg>'
     with browser.new_context(viewport={"width": width, "height": 820}, is_mobile=mobile,
-                             has_touch=mobile, service_workers="block") as context:
+                             has_touch=mobile, service_workers="block",
+                             user_agent=ANDROID_MOBILE_UA if mobile else None) as context:
         page = context.new_page()
         page.route("**/thumbnails/owml.webp", lambda route:
                    route.fulfill(content_type="image/svg+xml", body=svg) if cover_ok else route.abort())
@@ -1078,7 +1081,8 @@ def test_owml_detail_uses_responsive_version_sidebar_and_groups_readme_badges(br
         expect(sidebar.locator(".detail-current-release")).to_contain_text("v2.16.3")
         history = sidebar.locator("#releases-section")
         expect(history.locator("summary")).to_be_visible()
-        expect(history.locator(".rel-item").first).to_be_hidden()
+        expect(history).to_have_js_property("open", True)
+        expect(history.locator(".rel-item").first).to_be_visible()
         if width > 760:
             side = sidebar.bounding_box()
             assert side["x"] >= art["x"] + art["width"]
@@ -1088,5 +1092,65 @@ def test_owml_detail_uses_responsive_version_sidebar_and_groups_readme_badges(br
             assert art["y"] + art["height"] <= sidebar.bounding_box()["y"]
             assert art["width"] == pytest.approx(install["width"], abs=1)
         history.locator("summary").click()
+        expect(history.locator(".rel-item").first).to_be_hidden()
+        history.locator("summary").click()
         expect(history.locator(".rel-item").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
+
+@pytest.mark.parametrize("desktop_platform", ["X11; Linux x86_64", "Windows NT 10.0; Win64; x64"])
+def test_cached_android_detail_follows_desktop_mode_and_back(browser, site_server, desktop_platform):
+    from playwright.sync_api import expect
+
+    url = site_server + "/mod/Alek.OWML.html"
+    mobile = ANDROID_MOBILE_UA
+    desktop = (f"Mozilla/5.0 ({desktop_platform}) AppleWebKit/537.36 (KHTML, like Gecko) "
+               "Chrome/145.0.0.0 Safari/537.36")
+    with browser.new_context(viewport={"width": 390, "height": 820}, screen={"width": 390, "height": 820},
+                             is_mobile=True, has_touch=True, user_agent=mobile) as context:
+        page = context.new_page()
+        page.goto(url)
+        expect(page.locator(".detail-sidebar")).to_be_visible()
+        page.wait_for_function("!!navigator.serviceWorker.controller", timeout=20000)
+        page.reload()
+        expect(page.locator(".detail-sidebar")).to_be_visible()
+        page.wait_for_function(
+            """async () => {
+                const cache = await caches.open('ow-pages-v2');
+                return Boolean(await cache.match(location.href));
+            }""")
+        assert page.evaluate("innerWidth") == 390
+
+        context.set_offline(True)
+        session = context.new_cdp_session(page)
+        session.send("Network.setUserAgentOverride", {"userAgent": desktop})
+        page.reload()
+        expect(page.locator(".detail-sidebar")).to_be_visible()
+        assert page.evaluate("innerWidth") >= 900
+        art = page.locator(".detail-cover-slot").bounding_box()
+        assert page.locator(".detail-sidebar").bounding_box()["x"] > art["x"] + art["width"]
+        session.send("Network.setUserAgentOverride", {"userAgent": mobile})
+        page.reload()
+        expect(page.locator(".detail-sidebar")).to_be_visible()
+        assert page.evaluate("innerWidth") == 390
+
+
+def test_detail_fits_narrow_viewport_with_larger_text(page, site_server):
+    from playwright.sync_api import expect
+
+    page.set_viewport_size({"width": 320, "height": 820})
+    page.add_init_script("localStorage.setItem('ui-lang', 'zh-CN')")
+    page.goto(site_server + "/mod/orclecle.EyeWitness.html")
+    expect(page.locator("#releases-section")).to_have_js_property("open", True)
+    page.add_style_tag(content="html { font-size: 26px; }")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    sidebar = page.locator(".detail-sidebar").bounding_box()
+    for card in page.locator(".detail-sidebar > :visible").all():
+        box = card.bounding_box()
+        assert box["x"] + box["width"] <= sidebar["x"] + sidebar["width"] + 1
+    language = page.locator("#lang-switch")
+    language.scroll_into_view_if_needed()
+    nav = page.locator(".site-header nav").bounding_box()
+    bounds = language.bounding_box()
+    assert bounds["x"] + bounds["width"] <= nav["x"] + nav["width"] + 1

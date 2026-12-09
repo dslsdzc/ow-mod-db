@@ -545,7 +545,9 @@ def main() -> None:
     stamp = generated_at.replace(":", "").replace("-", "").replace(".", "Z")[:17]
     for html in list(dist.glob("*.html")) + list((dist / "mod").glob("*.html")):
         text = html.read_text(encoding="utf-8")
-        text = text.replace('src="js/app.js"', f'src="js/app.js?v={stamp}"')
+        # Keep the offline page's full boot sequence in the versioned asset cache.
+        for script in ("js/vendor/turbo.es2017-umd.js", "js/i18n.js", "js/app.js"):
+            text = text.replace(f'src="{script}"', f'src="{script}?v={stamp}"')
         text = text.replace('href="css/style.css"', f'href="css/style.css?v={stamp}"')
         if 'window.DATA_V' not in text:
             text = text.replace("<head>", f'<head>\n<script>window.DATA_V = "{stamp}";</script>', 1)

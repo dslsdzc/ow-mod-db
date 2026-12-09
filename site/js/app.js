@@ -1,6 +1,24 @@
 // 以脚本自身为基准：Turbo 切换详情页时会改变文档的 <base>。
 const vendorRoot = new URL("vendor/", document.currentScript.src);
 
+// 某些安卓浏览器请求桌面站时只换身份，不重算缓存页的 layout viewport。
+// 仅在手机大小的触屏上识别该信号；窄电脑窗口仍按屏幕宽度布局。
+function syncBrowserViewport() {
+  const viewport = document.querySelector('meta[name="viewport"]');
+  if (!viewport) return;
+  const ua = navigator.userAgent;
+  const phoneScreen = Math.min(screen.width, screen.height);
+  const desktopIdentity = !/Mobile/i.test(ua) &&
+    (/Android/i.test(ua) || /(?:X11; Linux x86_64|Windows NT).*?(?:Chrome|Chromium)\//i.test(ua));
+  const desktopMode = navigator.maxTouchPoints > 0 && phoneScreen > 0 &&
+    phoneScreen <= 600 && desktopIdentity;
+  const target = desktopMode ? "width=980" : "width=device-width, initial-scale=1";
+  if (viewport.content !== target) viewport.content = target;
+}
+
+syncBrowserViewport();
+window.addEventListener("pageshow", syncBrowserViewport);
+
 // zh_cn 数据在根 data/ 下,其余语言在 data/<lang_dir>/ 下;统一带 DATA_V 缓存戳
 function contentUrl(name) {
   const base = (window.LANG_DIR_CODE === "zh_cn") ? "data/" : "data/" + window.LANG_DIR_CODE + "/";
@@ -1299,7 +1317,7 @@ function renderDetail(mods) {
               ${releaseDate ? `<time datetime="${esc(releaseDate)}">${esc(releaseDate)}</time>` : ""}</div>
           </section>` : ""}
           ${installSummary(mod, mods)}
-          <details class="section" id="releases-section" hidden>
+          <details class="section" id="releases-section" hidden open>
             <summary>${t("detail.releaseHistory")}</summary>
             <button id="releases-translate-all" class="chip" hidden>${t("releases.translateAll")}</button>
             <div id="releases-list"></div>
@@ -1398,6 +1416,7 @@ let bootSeq = 0;          // 快速连续导航时放弃过期的初始化
 let modsDataCache = null; // 数据跨导航复用, 无刷新切页不再重复拉取
 
 async function boot() {
+  syncBrowserViewport();
   const seq = ++bootSeq;
   if (bootAbort) bootAbort.abort();
   stopLazyThumbs();
