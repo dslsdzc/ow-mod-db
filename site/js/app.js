@@ -1,19 +1,57 @@
 // 以脚本自身为基准：Turbo 切换详情页时会改变文档的 <base>。
 const vendorRoot = new URL("vendor/", document.currentScript.src);
 
-// 某些安卓浏览器请求桌面站时只换身份，不重算缓存页的 layout viewport。
-// 仅在手机大小的触屏上识别该信号；窄电脑窗口仍按屏幕宽度布局。
+// 浏览器没有统一 API 告知网页「请求桌面站」状态。自动识别之外保留站内选项。
+const layoutPreferenceKey = "ow-layout";
+let preferDesktopLayout = false;
+try { preferDesktopLayout = localStorage.getItem(layoutPreferenceKey) === "desktop"; } catch {}
+
 function syncBrowserViewport() {
   const viewport = document.querySelector('meta[name="viewport"]');
   if (!viewport) return;
   const ua = navigator.userAgent;
   const phoneScreen = Math.min(screen.width, screen.height);
-  const desktopIdentity = !/Mobile/i.test(ua) &&
-    (/Android/i.test(ua) || /(?:X11; Linux x86_64|Windows NT).*?(?:Chrome|Chromium)\//i.test(ua));
-  const desktopMode = navigator.maxTouchPoints > 0 && phoneScreen > 0 &&
-    phoneScreen <= 600 && desktopIdentity;
+  const androidDesktopHint = navigator.userAgentData?.platform === "Android" &&
+    navigator.userAgentData.mobile === false;
+  const desktopIdentity = androidDesktopHint || (!/Mobile/i.test(ua) &&
+    (/Android/i.test(ua) || /(?:X11; Linux x86_64|Windows NT).*?(?:Chrome|Chromium)\//i.test(ua)));
+  const desktopMode = preferDesktopLayout || (navigator.maxTouchPoints > 0 &&
+    phoneScreen > 0 && phoneScreen <= 600 && desktopIdentity);
   const target = desktopMode ? "width=980" : "width=device-width, initial-scale=1";
   if (viewport.content !== target) viewport.content = target;
+}
+
+function initLayoutPreference() {
+  const main = document.querySelector("main");
+  if (!main || !(preferDesktopLayout || navigator.maxTouchPoints > 0 ||
+      matchMedia("(any-pointer: coarse)").matches || /Android|iPhone|iPad/i.test(navigator.userAgent))) {
+    return;
+  }
+  let panel = document.getElementById("layout-preference");
+  if (!panel) {
+    panel = document.createElement("p");
+    panel.id = "layout-preference";
+    const footer = document.querySelector("footer");
+    if (footer) footer.append(panel);
+    else main.after(panel);
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "chip";
+  const update = () => {
+    button.textContent = t(preferDesktopLayout ? "layout.auto" : "layout.desktop");
+  };
+  button.onclick = () => {
+    preferDesktopLayout = !preferDesktopLayout;
+    try {
+      if (preferDesktopLayout) localStorage.setItem(layoutPreferenceKey, "desktop");
+      else localStorage.removeItem(layoutPreferenceKey);
+    } catch {}
+    syncBrowserViewport();
+    update();
+  };
+  update();
+  panel.replaceChildren(button);
 }
 
 syncBrowserViewport();
@@ -1423,6 +1461,7 @@ async function boot() {
   bootAbort = new AbortController();
   if (trendIO) { trendIO.disconnect(); trendIO = null; }
   initToTop(bootAbort.signal);
+  initLayoutPreference();
   try {
     if (!modsDataCache) modsDataCache = await loadMods();
     if (seq !== bootSeq) return;             // 期间又发生了新导航: 放弃本次初始化
@@ -1471,6 +1510,7 @@ document.addEventListener("turbo:before-cache", () => {
   stopLazyThumbs();
   const tt = document.getElementById("to-top");
   if (tt) tt.remove();
+  document.getElementById("layout-preference")?.remove();
   const g = document.getElementById("giscus");
   if (g) g.innerHTML = "";
 });

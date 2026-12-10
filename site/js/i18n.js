@@ -7,6 +7,8 @@
  */
 window.I18N = {
   "zh-CN": {
+    "layout.desktop": "使用电脑布局",
+    "layout.auto": "布局跟随浏览器",
     "nav.mods.short": "模组",
     "nav.jams.short": "Jam",
     "nav.manager.short": "管理器",
@@ -193,6 +195,8 @@ window.I18N = {
     "backTop": "回到顶部"
   },
   "ja": {
+    "layout.desktop": "PC向け表示に切り替え",
+    "layout.auto": "ブラウザーに合わせた表示に戻す",
     "nav.mods.short": "MOD",
     "nav.jams.short": "Jam",
     "nav.manager.short": "管理",
