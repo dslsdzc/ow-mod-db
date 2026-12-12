@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>window.DATA_V = "20261212T112221Z4";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 不显示会被真实页面替换的 Turbo 预览，避免丢弃用户刚输入的筛选。 -->
+<meta name="turbo-cache-control" content="no-preview">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- OG:START -->
+<meta property="og:site_name" content="星际拓荒 MOD 数据库">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="全部 MOD — 星际拓荒 MOD 数据库">
+<meta property="og:description" content="浏览全部星际拓荒 MOD:热度与更新时间排序,支持中英文名称搜索与标签筛选。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dslsdzc.github.io/ow-mod-db/mods.html">
+<meta property="og:image" content="https://dslsdzc.github.io/ow-mod-db/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="星际拓荒 MOD 数据库">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="全部 MOD — 星际拓荒 MOD 数据库">
+<meta name="twitter:description" content="浏览全部星际拓荒 MOD:热度与更新时间排序,支持中英文名称搜索与标签筛选。">
+<meta name="twitter:image" content="https://dslsdzc.github.io/ow-mod-db/og.png">
+<link rel="canonical" href="https://dslsdzc.github.io/ow-mod-db/mods.html">
+<!-- OG:END -->
+<title data-i18n="page.title.mods">全部 MOD — 星际拓荒 MOD 数据库</title>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":["./mod.html*","./mod/*"]},"eagerness":"moderate"}]}
+</script>
+<link rel="preconnect" href="https://ow-mods.github.io">
+<link rel="stylesheet" href="css/style.css?v=20261212T112221Z4">
+<script defer src="js/vendor/turbo.es2017-umd.js?v=20261212T112221Z4"></script>
+<script defer src="js/i18n.js?v=20261212T112221Z4"></script>
+<script defer src="js/app.js?v=20261212T112221Z4"></script>
+</head>
+<body>
+<a class="skip-link" href="#content" data-i18n="a11y.skip">跳到主要内容</a>
+<header class="site-header">
+  <nav data-i18n-aria-label="a11y.nav">
+    <a class="brand" href="index.html" aria-label="星际拓荒 MOD" data-i18n-aria-label="brand"><span class="nav-full" aria-hidden="true" data-i18n="brand">星际拓荒 MOD</span><img class="nav-short nav-brand-icon" src="favicon.svg" alt="" width="24" height="24"></a>
+    <a href="mods.html" aria-label="全部 MOD" data-i18n-aria-label="nav.mods"><span class="nav-full" aria-hidden="true" data-i18n="nav.mods">全部 MOD</span><span class="nav-short" aria-hidden="true" data-i18n="nav.mods.short">模组</span></a>
+    <a href="jams.html" aria-label="历届 Jam" data-i18n-aria-label="nav.jams"><span class="nav-full" aria-hidden="true" data-i18n="nav.jams">历届 Jam</span><span class="nav-short" aria-hidden="true" data-i18n="nav.jams.short">Jam</span></a>
+    <a href="mod-manager.html" aria-label="Mod Manager" data-i18n-aria-label="nav.manager"><span class="nav-full" aria-hidden="true" data-i18n="nav.manager">Mod Manager</span><span class="nav-short" aria-hidden="true" data-i18n="nav.manager.short">管理器</span></a>
+  </nav>
+</header>
+<main id="content">
+  <h1 data-i18n="mods.title">全部 MOD</h1>
+  <p class="catalog-note" data-i18n="catalog.filtersHint">筛选可组合并分享。游戏内中文支持以作者资料为准，不等于本站译文。</p>
+  <div class="controls catalog-controls">
+    <label class="sr-only" for="search" data-i18n="mods.searchLabel">搜索 MOD</label>
+    <input id="search" type="search" data-i18n-placeholder="mods.search" placeholder="搜索 MOD 名称 / 简介…（支持英文原名）">
+    <label class="sr-only" for="sort" data-i18n="mods.sortLabel">排序方式</label>
+    <select id="sort">
+      <option value="installs" data-i18n="mods.sort.installs">按热门排序</option>
+      <option value="newest" data-i18n="mods.sort.newest">按最新发布</option>
+      <option value="updated" data-i18n="mods.sort.updated">按最近更新</option>
+      <option value="name" data-i18n="mods.sort.name">按名称</option>
+    </select>
+    <label class="sr-only" for="game-language" data-i18n="catalog.gameLanguage">游戏内语言</label>
+    <select id="game-language">
+      <option value="" data-i18n="catalog.allLanguages">不限游戏内语言</option>
+      <option value="zh" data-i18n="catalog.zhConfirmed">已确认支持中文</option>
+    </select>
+    <label class="sr-only" for="dlc-filter">DLC</label>
+    <select id="dlc-filter">
+      <option value="" data-i18n="catalog.allDlc">不限 DLC</option>
+      <option value="required" data-i18n="catalog.dlcRequired">需要《眼之回响》DLC</option>
+      <option value="unmarked" data-i18n="catalog.dlcUnmarked">未标记需要 DLC</option>
+    </select>
+  </div>
+  <div id="tag-chips" class="chips"></div>
+  <div class="catalog-results"><span id="count" role="status" aria-live="polite"></span>
+    <button type="button" class="chip" id="reset-filters" hidden data-i18n="catalog.reset">清除筛选</button>
+  </div>
+  <div id="mod-grid" class="grid"><div class="catalog-fallback"><p data-i18n="mods.staticList">热门模组</p><ul><li><a href="mod/Alek.OWML.html">OWML</a></li><li><a href="mod/Raicuparta.QuantumSpaceBuddies.html">量子空间伙伴</a></li><li><a href="mod/JohnCorby.VanillaFix.html">原版问题修复</a></li><li><a href="mod/Locochoco.ShipyardOWOAddon.html">斯莱特的星际拓荒在线船坞</a></li><li><a href="mod/Raicuparta.NomaiVR.html">挪麦VR</a></li><li><a href="mod/Tlya.OnlyTH.html">仅木炉星</a></li><li><a href="mod/Krevace.VoiceMod.html">配音模组</a></li><li><a href="mod/SBtT.TheOutsider.html">局外人</a></li><li><a href="mod/likemauro.sleepmod.html">睡眠模组</a></li><li><a href="mod/Walker.AstralCodex.html">群星编码</a></li><li><a href="mod/dgarro.SuitLog.html">宇航服日志</a></li><li><a href="mod/Ixrec.ArchipelagoRandomizer.html">群岛随机器</a></li></ul></div></div>
+</main>
+</body>
+</html>

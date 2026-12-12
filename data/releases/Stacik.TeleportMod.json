@@ -1,0 +1,32 @@
+{
+  "repoUpdatedAt": "2026-10-23T16:45:15Z",
+  "releases": [
+    {
+      "tag": "0.1.1-fixed",
+      "name": "0.1.1 - fixed",
+      "date": "2026-10-23",
+      "body": "Auto equip spacesuit in that one scary dimension that doesn't carry your spacesuit when you go through it not the intended way (fixed)",
+      "bodyZh": "自动在该令人恐惧的维度中装备宇航服，当你不是按预期方式通过它时（已修复）",
+      "zipUrl": "https://github.com/StacikM/TeleportMod/releases/download/0.1.1-fixed/Stacik.TeleportMod.zip",
+      "releaseUrl": "https://github.com/StacikM/TeleportMod/releases/tag/0.1.1-fixed"
+    },
+    {
+      "tag": "0.1.1",
+      "name": "0.1.1",
+      "date": "2026-10-23",
+      "body": "Auto equip spacesuit in that one scary dimension that doesn't carry your spacesuit when you go through it not the intended way",
+      "bodyZh": "自动在该令人恐惧的维度中装备宇航服，当你不是按预期方式通过它时",
+      "zipUrl": "https://github.com/StacikM/TeleportMod/releases/download/0.1.1/Stacik.TeleportMod.zip",
+      "releaseUrl": "https://github.com/StacikM/TeleportMod/releases/tag/0.1.1"
+    },
+    {
+      "tag": "0.1.0",
+      "name": "0.1.0",
+      "date": "2026-02-01",
+      "body": "Rerefixed release",
+      "bodyZh": "重新修复发布",
+      "zipUrl": "https://github.com/StacikM/TeleportMod/releases/download/0.1.0/Stacik.TeleportMod.zip",
+      "releaseUrl": "https://github.com/StacikM/TeleportMod/releases/tag/0.1.0"
+    }
+  ]
+}

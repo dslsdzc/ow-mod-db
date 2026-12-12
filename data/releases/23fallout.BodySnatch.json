@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-11-01T00:46:36Z",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "name": "Version 0.1.0",
+      "date": "2026-10-31",
+      "body": "Mod for snatching the bodies of your victims.\r\n Beta for this mod, please do let me know of any advice any of you guys have. Fixes for currently known issues* will be released later. \r\n \r\n * Known issues are:\r\n 1. Size issues with NPC's sitting down. \r\n 2. Size issues with spinel for some reason\r\n 3. You may sometimes be launched in a direction or clip into the ground at random",
+      "bodyZh": "用于夺取受害者尸体的模组。\n此模组的测试版，请各位提供任何建议。目前已知的修复方案*稍后发布。\r\n\r\n*已知问题包括：\r\n1. NPC坐下时的大小问题。 \r\n2. 红铜矿莫名出现的大小问题\r\n3. 你可能会被随机弹飞或撞到地面",
+      "zipUrl": "https://github.com/23fallout/BodySnatch/releases/download/v0.1.0/23fallout.BodySnatch.zip",
+      "releaseUrl": "https://github.com/23fallout/BodySnatch/releases/tag/v0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-11-28T22:44:28Z",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "name": "outer kaizo v1.02",
+      "date": "2026-11-27",
+      "body": "bug fixed",
+      "bodyZh": "已修复错误",
+      "zipUrl": "https://github.com/simonsonnylee-dev/OuterKaizo/releases/download/v0.1.0/crumb.OuterKaizo.zip",
+      "releaseUrl": "https://github.com/simonsonnylee-dev/OuterKaizo/releases/tag/v0.1.0"
+    }
+  ]
+}

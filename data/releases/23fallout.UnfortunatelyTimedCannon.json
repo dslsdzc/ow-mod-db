@@ -1,0 +1,50 @@
+{
+  "repoUpdatedAt": "2026-10-27T06:40:57Z",
+  "releases": [
+    {
+      "tag": "v0.1.2",
+      "name": "Version 0.1.2",
+      "date": "2026-10-27",
+      "body": "Full rework to firing procedure, introducing chance, it is now possible to beat the game with the mod active.",
+      "bodyZh": "对发射流程进行完全重做，引入了随机性，现在可以在模组激活的情况下通关游戏。",
+      "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.2/23fallout.UnfortunatelyTimedCannon.zip",
+      "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.2"
+    },
+    {
+      "tag": "v0.1.1.1",
+      "name": "Version 0.1.1.1",
+      "date": "2026-10-26",
+      "body": "Some code cleaning and new triggers for the cannon. May now be able to punch through dimensions to cause your demise. Fixed a bug in version 0.1.1 that affected the settings. (Thank you Stacik for the help too) Co-authored-by: StacikM [146170881+StacikM@users.noreply.github.com](mailto:146170881+StacikM@users.noreply.github.com)",
+      "bodyZh": "对炮台进行了一些代码清理和新的触发器。现在可能能够穿透维度来导致你的毁灭。修复了0.1.1版本中影响设置的错误。（感谢 Stacik 的帮助）Co-authored-by: StacikM [146170881+StacikM@users.noreply.github.com](mailto:146170881+StacikM@users.noreply.github.com)",
+      "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.1.1/23fallout.UnfortunatelyTimedCannon.zip",
+      "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.1.1"
+    },
+    {
+      "tag": "v0.1.1",
+      "name": "Version 0.1.1",
+      "date": "2026-10-26",
+      "body": "Some code cleaning and new triggers for the cannon. May now be able to punch through dimensions to cause your demise. (Thank you Stacik for the help too) Co-authored-by: StacikM  <146170881+StacikM@users.noreply.github.com>",
+      "bodyZh": "一些代码清理和对炮台的触发器更新。现在可能能够穿透维度来导致你的毁灭。（感谢 Stacik 的帮助）Co-authored-by: StacikM  <146170881+StacikM@users.noreply.github.com>",
+      "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.1/23fallout.UnfortunatelyTimedCannon.zip",
+      "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.1"
+    },
+    {
+      "tag": "v1.0.0",
+      "name": "UnfortunatelyTimedCannon",
+      "date": "2026-10-25",
+      "body": "A goofy mod that will send you to your demise at the most unfortunate of times",
+      "bodyZh": "一个滑稽的模组，会在你最不幸的时候将你送入死亡",
+      "zipUrl": "",
+      "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v1.0.0"
+    },
+    {
+      "tag": "v0.1.0",
+      "name": "Unfortunately Timed Cannon",
+      "date": "2026-10-25",
+      "body": "A goofy mod that will send you to your demise at the most unfortunate of times",
+      "bodyZh": "一个滑稽的模组，会在你最不幸的时候将你送入死亡",
+      "zipUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/download/v0.1.0/23fallout.UnfortunatelyTimedCannon.zip",
+      "releaseUrl": "https://github.com/23fallout/UnfortunatelyTimedCannon/releases/tag/v0.1.0"
+    }
+  ]
+}

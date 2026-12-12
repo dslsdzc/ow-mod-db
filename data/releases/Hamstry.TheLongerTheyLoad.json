@@ -1,0 +1,41 @@
+{
+  "repoUpdatedAt": "2026-10-28T20:30:52Z",
+  "releases": [
+    {
+      "tag": "v1.3.0",
+      "name": "Version 1.3.0",
+      "date": "2026-10-28",
+      "body": "- Removed a bit of unused things\r\n- Added a funny thing in code\r\n- Moved a funny thing to the screen for better visibility. (Thank you Stacik for the update!)",
+      "bodyZh": "- 移除了一些未使用的东西\n- 在代码中添加了一个有趣的东西\n- 将一个有趣的东西移动到屏幕上以增强可见性。（感谢 Stacik 提供更新！）",
+      "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.3.0/Hamstry.TheLongerTheyLoad1.3.0.zip",
+      "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.3.0"
+    },
+    {
+      "tag": "v1.2.0",
+      "name": "Version 1.2.0",
+      "date": "2026-09-12",
+      "body": "Here you go Darky.\r\nAre you happy now?",
+      "bodyZh": "这里给你，Darky。\n现在你满意了吗？",
+      "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.2.0/Hamstry.TheLongerTheyLoad1.2.0.zip",
+      "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.2.0"
+    },
+    {
+      "tag": "v1.1.0",
+      "name": "Version 1.1.0",
+      "date": "2026-09-07",
+      "body": "Removed the dependency",
+      "bodyZh": "已移除依赖",
+      "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.1.0/Hamstry.TheLongerTheyLoad.zip",
+      "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.1.0"
+    },
+    {
+      "tag": "v1.0.0",
+      "name": "Version 1.0.0",
+      "date": "2026-09-06",
+      "body": "Discriminating against .rars smh",
+      "bodyZh": "歧视 .rars smh",
+      "zipUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/download/v1.0.0/Hamstry.TheLongerTheyLoad.zip",
+      "releaseUrl": "https://github.com/Hamstryk/The-Longer-They-Load/releases/tag/v1.0.0"
+    }
+  ]
+}

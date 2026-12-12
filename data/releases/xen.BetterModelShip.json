@@ -1,0 +1,50 @@
+{
+  "repoUpdatedAt": "2026-11-14T00:15:16Z",
+  "releases": [
+    {
+      "tag": "v0.2.2",
+      "name": "Version 0.2.2",
+      "date": "2026-11-14",
+      "body": "Update by Titch (if anything breaks ping them!)\r\n- Model Ship can now be left anywhere in the solar system without warping back to TH.\r\n- This is added as an extra option + keybind for both KB+M and Gamepads, default being the P key and D-Pad down.\r\n- Added prompt for the new action.\r\n- Added extra details for Model Ship in Dark Bramble - Anglerfishes now hear it and if its eaten it will emergency warp back to TH.",
+      "bodyZh": "更新由 Titch (如果 anything breaks 请联系他们！)\r\n- 模型船现在可以在太阳系中的任何地方放置，无需传送到 TH。\r\n- 这作为额外的选项 + 键绑定添加，适用于 KB+M 和游戏手柄，默认为 P 键和 D-Pad 下方向键。\r\n- 添加了新动作的提示信息。\r\n- 在黑棘星为模型船添加了额外细节 - 鮟鱇鱼现在能听到它，如果被吃掉它将紧急传送到 TH。",
+      "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.2.2/xen.BetterModelShip.zip",
+      "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.2"
+    },
+    {
+      "tag": "v0.2.1",
+      "name": "Version 0.2.1",
+      "date": "2024-01-02",
+      "body": "- Add Patreon donation link to mod manifest",
+      "bodyZh": "- 在模组清单中添加Patreon捐赠链接",
+      "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.2.1/xen.BetterModelShip.zip",
+      "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.1"
+    },
+    {
+      "tag": "v0.2.0",
+      "name": "Version 0.2.0",
+      "date": "2023-09-27",
+      "body": "- Update to work on patch 14",
+      "bodyZh": "- 更新以支持补丁 14",
+      "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.2.0/xen.BetterModelShip.zip",
+      "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.2.0"
+    },
+    {
+      "tag": "v0.1.1",
+      "name": "v0.1.1",
+      "date": "2022-09-17",
+      "body": "- Update to patch 13\r\n- Update to use new Common Camera API",
+      "bodyZh": "- 更新至补丁13\r\n- 更新以使用新的Common Camera API",
+      "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.1.1/xen.BetterModelShip.zip",
+      "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.1.1"
+    },
+    {
+      "tag": "v0.1.0",
+      "name": "v0.1.0",
+      "date": "2022-05-25",
+      "body": "- Adds a camera to the model ship so you can see where you're going\r\n- Makes the roll controls the same as the real ship\r\n- Adds a flashlight to the model ship",
+      "bodyZh": "- 为模型飞船添加相机，以便你可以看到你要去的地方\r\n- 使翻滚控制与真实飞船相同\r\n- 为模型飞船添加手电筒",
+      "zipUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/download/v0.1.0/xen.BetterModelShip.zip",
+      "releaseUrl": "https://github.com/xen-42/outer-wilds-better-model-ship/releases/tag/v0.1.0"
+    }
+  ]
+}

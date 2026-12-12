@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-09-13T13:48:32Z",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "name": "Version 0.1.0",
+      "date": "2026-09-13",
+      "body": "Orbiter - Hold your ship's orbit around a planet or moon with hands off the stick.",
+      "bodyZh": "轨道器 - 用手不碰操纵杆，保持飞船绕行星或卫星的轨道。",
+      "zipUrl": "https://github.com/SairajLoke/OuterWilds-Orbiter/releases/download/v0.1.0/SairajLoke.Orbiter.zip",
+      "releaseUrl": "https://github.com/SairajLoke/OuterWilds-Orbiter/releases/tag/v0.1.0"
+    }
+  ]
+}
