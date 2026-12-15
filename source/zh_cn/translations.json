@@ -7280,5 +7280,22 @@
       "zh": "一个旨在改善视力障碍者游戏体验的模组",
       "at": "2026-12-09T22:05:44.744031Z"
     }
+  },
+  "gany.TitleReplacer": {
+    "name": {
+      "en": "Title Replacer",
+      "zh": "标题替换器",
+      "at": "2026-12-15T05:31:22.944752Z"
+    },
+    "description": {
+      "en": "Customize your Outer Wilds title screen!",
+      "zh": "自定义你的星际拓荒标题屏幕！",
+      "at": "2026-12-15T05:31:22.944752Z"
+    },
+    "latestReleaseDescription": {
+      "en": "THE MOD IS OUT!!!",
+      "zh": "模组发布了！！！",
+      "at": "2026-12-15T05:31:22.944752Z"
+    }
   }
 }

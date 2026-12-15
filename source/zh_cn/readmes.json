@@ -1693,5 +1693,10 @@
     "sha": "2bc60d74fc7397a0bedea2fdd290345dd127a07cefa6d989f8bc9c30c20e8c4d",
     "zh": "# 道尔顿无障碍功能\nLorem ipsum or whatever",
     "at": "2026-12-09T22:06:36.916467Z"
+  },
+  "gany.TitleReplacer": {
+    "sha": "6854e2fd58d8386e996042a1934d3619ff13039c5b2cc919e16079e861db0754",
+    "zh": "<img width=\"1249\" height=\"500\" alt=\"banner\" src=\"https://github.com/Minecraft633/outer-wilds-title_replacer/blob/master/banner.png\" />\n\n# 标题替换器\n此模组允许你替换标题屏幕中的标志，灵感来源于 xen 的 [cursed main menu mod](https://outerwildsmods.com/mods/titlescreenbugfix/)，以及两个流行的 Kerbal Space Program UI 模组 TextureReplacer 和 HUDReplacer，同时借鉴了 [New Horizons](https://outerwildsmods.com/mods/newhorizons/) 的一些代码，这意味着这是一个由两个不同的星际拓荒模组融合而成的作品\n## 使用方法\n要添加你自己的标志，进入模组目录，如果你希望标志是动态的而不是静态的，使用 template_ow.png 文件作为参考标志，完成标志后，用你喜欢的任何文件名保存它，然后，在模组的设置中，将“标志路径”更改为文件名，请注意，为了使更改生效，你需要重新启动游戏。\n## 包含哪些标志？\n目前包含的标志有\n* `logo_promo_art.png`\n* `logo_archeologist_edition.png`\n* `logo_alpha.png`\n* 以及 `logo_titlereplacer.png`（默认标志）\n\n请注意，你也可以使用 `template_ow.png` 作为标志",
+    "at": "2026-12-15T05:31:26.235403Z"
   }
 }

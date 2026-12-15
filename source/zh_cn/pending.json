@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "unique_name": "gany.TitleReplacer",
+    "field": "name",
+    "en": "Title Replacer"
+  },
+  {
+    "unique_name": "gany.TitleReplacer",
+    "field": "description",
+    "en": "Customize your Outer Wilds title screen!"
+  },
+  {
+    "unique_name": "gany.TitleReplacer",
+    "field": "latestReleaseDescription",
+    "en": "THE MOD IS OUT!!!"
+  }
+]
