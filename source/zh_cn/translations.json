@@ -7297,5 +7297,51 @@
       "zh": "模组发布了！！！",
       "at": "2026-12-15T05:31:22.944752Z"
     }
+  },
+  "23fallout.InhabGuns": {
+    "name": {
+      "en": "Hunter Ghosts",
+      "zh": "猎人幽灵",
+      "at": "2026-12-19T05:37:20.459036Z"
+    },
+    "description": {
+      "en": "They got guns now",
+      "zh": "他们现在有枪了",
+      "at": "2026-12-19T05:37:20.459036Z"
+    },
+    "latestReleaseDescription": {
+      "en": "Buffed the ghosts aim and removed player healing ",
+      "zh": "增强了幽灵的瞄准，移除了玩家治疗",
+      "at": "2026-12-19T05:37:20.459036Z"
+    }
+  },
+  "FuzzyPixelzz.OWGTE": {
+    "name": {
+      "en": "Out of the wild: Jesus is here (OWGTE)",
+      "zh": "脱离荒野：耶稣来了 (OWGTE)",
+      "at": "2026-12-19T05:37:20.459036Z"
+    },
+    "description": {
+      "en": "Outer Wilds but every piece of text has been google translated",
+      "zh": "星际拓荒，但每一段文字都被谷歌翻译了",
+      "at": "2026-12-19T05:37:20.459036Z"
+    },
+    "latestReleaseDescription": {
+      "en": "**Full Changelog**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3",
+      "zh": "**完整变更日志**：https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3",
+      "at": "2026-12-19T05:37:20.459036Z"
+    }
+  },
+  "FuzzyPixelzz.SilvaTimes": {
+    "name": {
+      "en": "End Times Bugfix",
+      "zh": "末日修复",
+      "at": "2026-12-19T05:37:20.459036Z"
+    },
+    "description": {
+      "en": "This mod fixes a regression in patch 16 that caused End Times to be replaced by an incorrect original soundtrack. This also fixes dreamworld End Times.",
+      "zh": "此模组修复了补丁16中的回归问题，该问题导致末日被替换为不正确的原声音乐。这也修复了梦境世界的末日。",
+      "at": "2026-12-19T05:37:20.459036Z"
+    }
   }
 }

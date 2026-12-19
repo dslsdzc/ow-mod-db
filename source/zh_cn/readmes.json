@@ -1698,5 +1698,20 @@
     "sha": "6854e2fd58d8386e996042a1934d3619ff13039c5b2cc919e16079e861db0754",
     "zh": "<img width=\"1249\" height=\"500\" alt=\"banner\" src=\"https://github.com/Minecraft633/outer-wilds-title_replacer/blob/master/banner.png\" />\n\n# 标题替换器\n此模组允许你替换标题屏幕中的标志，灵感来源于 xen 的 [cursed main menu mod](https://outerwildsmods.com/mods/titlescreenbugfix/)，以及两个流行的 Kerbal Space Program UI 模组 TextureReplacer 和 HUDReplacer，同时借鉴了 [New Horizons](https://outerwildsmods.com/mods/newhorizons/) 的一些代码，这意味着这是一个由两个不同的星际拓荒模组融合而成的作品\n## 使用方法\n要添加你自己的标志，进入模组目录，如果你希望标志是动态的而不是静态的，使用 template_ow.png 文件作为参考标志，完成标志后，用你喜欢的任何文件名保存它，然后，在模组的设置中，将“标志路径”更改为文件名，请注意，为了使更改生效，你需要重新启动游戏。\n## 包含哪些标志？\n目前包含的标志有\n* `logo_promo_art.png`\n* `logo_archeologist_edition.png`\n* `logo_alpha.png`\n* 以及 `logo_titlereplacer.png`（默认标志）\n\n请注意，你也可以使用 `template_ow.png` 作为标志",
     "at": "2026-12-15T05:31:26.235403Z"
+  },
+  "FuzzyPixelzz.SilvaTimes": {
+    "sha": "538a3403bf9773f380b4f91c84a692703c3fdeb3bbfbc24efc8e018585926a2e",
+    "zh": "# owmods-西尔瓦时代\n\n此模组修复了补丁16中的一个回归问题，该问题导致末日时刻被替换为不正确的原声音乐。此模组还修复了梦境世界的末日时刻。",
+    "at": "2026-12-19T05:37:26.907334Z"
+  },
+  "23fallout.InhabGuns": {
+    "sha": "1cca6a363454dbd11d2c3a66fea178fed3106233faf17c1fc54056f29b960834",
+    "zh": "# 猎鬼\n他们现在有枪了",
+    "at": "2026-12-19T05:37:26.907334Z"
+  },
+  "FuzzyPixelzz.OWGTE": {
+    "sha": "e734c3e91249d18f5a48398ef8c18c08e38e43f73d5a717403c8628f73bdc4e3",
+    "zh": "# 星际拓荒：耶稣在此\n星际拓荒，但每一段文字都经过了谷歌翻译",
+    "at": "2026-12-19T05:37:26.907334Z"
   }
 }

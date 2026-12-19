@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "unique_name": "23fallout.InhabGuns",
+    "field": "name",
+    "en": "Hunter Ghosts"
+  },
+  {
+    "unique_name": "23fallout.InhabGuns",
+    "field": "description",
+    "en": "They got guns now"
+  },
+  {
+    "unique_name": "23fallout.InhabGuns",
+    "field": "latestReleaseDescription",
+    "en": "Buffed the ghosts aim and removed player healing "
+  },
+  {
+    "unique_name": "FuzzyPixelzz.OWGTE",
+    "field": "name",
+    "en": "Out of the wild: Jesus is here (OWGTE)"
+  },
+  {
+    "unique_name": "FuzzyPixelzz.OWGTE",
+    "field": "description",
+    "en": "Outer Wilds but every piece of text has been google translated"
+  },
+  {
+    "unique_name": "FuzzyPixelzz.OWGTE",
+    "field": "latestReleaseDescription",
+    "en": "**Full Changelog**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3"
+  },
+  {
+    "unique_name": "FuzzyPixelzz.SilvaTimes",
+    "field": "name",
+    "en": "End Times Bugfix"
+  },
+  {
+    "unique_name": "FuzzyPixelzz.SilvaTimes",
+    "field": "description",
+    "en": "This mod fixes a regression in patch 16 that caused End Times to be replaced by an incorrect original soundtrack. This also fixes dreamworld End Times."
+  }
+]

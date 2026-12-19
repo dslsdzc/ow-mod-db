@@ -17130,5 +17130,56 @@
         "releaseUrl": "https://github.com/Minecraft633/outer-wilds-title_replacer/releases/tag/1.0.0"
       }
     ]
+  },
+  "23fallout.InhabGuns": {
+    "repoUpdatedAt": "2026-12-18T04:14:43Z",
+    "releases": [
+      {
+        "tag": "v1.0.1",
+        "name": "Version 1.0.1",
+        "date": "2026-12-18",
+        "body": "Buffed the ghosts aim and removed player healing",
+        "bodyZh": "增强了幽灵的瞄准，移除了玩家治疗",
+        "zipUrl": "https://github.com/23fallout/InhabGuns/releases/download/v1.0.1/23fallout.InhabGuns.zip",
+        "releaseUrl": "https://github.com/23fallout/InhabGuns/releases/tag/v1.0.1"
+      },
+      {
+        "tag": "v0.1.0",
+        "name": "Version 1.0",
+        "date": "2026-12-17",
+        "body": "New mod!!! Check it out, it is so awesome.",
+        "bodyZh": "新模组！！！快来看看，太棒了。",
+        "zipUrl": "https://github.com/23fallout/InhabGuns/releases/download/v0.1.0/23fallout.InhabGuns.zip",
+        "releaseUrl": "https://github.com/23fallout/InhabGuns/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "FuzzyPixelzz.SilvaTimes": {
+    "repoUpdatedAt": "2026-12-08T16:04:32Z",
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Initial Release",
+        "date": "2026-12-07",
+        "body": "",
+        "bodyZh": "",
+        "zipUrl": "https://github.com/FuzzyPixelzz/owmods-SilvaTimes/releases/download/v0.1.0/FuzzyPixelzz.SilvaTimes.zip",
+        "releaseUrl": "https://github.com/FuzzyPixelzz/owmods-SilvaTimes/releases/tag/v0.1.0"
+      }
+    ]
+  },
+  "FuzzyPixelzz.OWGTE": {
+    "repoUpdatedAt": "2026-12-15T14:25:34Z",
+    "releases": [
+      {
+        "tag": "0.0.3",
+        "name": "Project Revive Edition",
+        "date": "2026-12-15",
+        "body": "**Full Changelog**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3",
+        "bodyZh": "**完整变更日志**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3",
+        "zipUrl": "https://github.com/FuzzyPixelzz/owmods-OWGTE/releases/download/0.0.3/FuzzyPixelzz.OWGTE.zip",
+        "releaseUrl": "https://github.com/FuzzyPixelzz/owmods-OWGTE/releases/tag/0.0.3"
+      }
+    ]
   }
 }
