@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-12-16T12:01:22Z",
+  "releases": [
+    {
+      "tag": "1.0.0",
+      "name": "v1.0.0",
+      "date": "2026-01-20",
+      "body": "release version",
+      "bodyZh": "发布版本",
+      "zipUrl": "https://github.com/PeaceMaker0451/Travelers-Kalimba/releases/download/1.0.0/peacemkr_png.TravelersKalimba.zip",
+      "releaseUrl": "https://github.com/PeaceMaker0451/Travelers-Kalimba/releases/tag/1.0.0"
+    }
+  ]
+}

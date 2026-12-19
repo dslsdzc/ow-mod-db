@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-12-15T14:25:34Z",
+  "releases": [
+    {
+      "tag": "0.0.3",
+      "name": "Project Revive Edition",
+      "date": "2026-12-15",
+      "body": "**Full Changelog**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3",
+      "bodyZh": "**完整变更日志**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3",
+      "zipUrl": "https://github.com/FuzzyPixelzz/owmods-OWGTE/releases/download/0.0.3/FuzzyPixelzz.OWGTE.zip",
+      "releaseUrl": "https://github.com/FuzzyPixelzz/owmods-OWGTE/releases/tag/0.0.3"
+    }
+  ]
+}
