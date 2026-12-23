@@ -39,7 +39,7 @@
 
 ### 分享卡片图(OG image)
 
-构建时自动为每个 MOD 生成 `dist/og/<uniqueName>.<hash>.webp`(1200×630,站点品牌视觉,**不含作者图片**),社交平台分享链接时展示为卡片。卡片字体为子集化的 `assets/NotoSansSC-og.otf`(`scripts/build_og_font.py` 从系统 Noto Sans CJK SC 生成,构建零系统字体依赖);**新 MOD 名称出现子集外的字符时**测试会失败并提示,重跑该脚本即可。文件名带内容哈希:名称/作者/版本变化会自动生成新 URL,无需缓存失效逻辑。
+构建时自动为每个 MOD 生成 `dist/og/<uniqueName>.<hash>.webp`(1200×630,站点品牌视觉,**不含作者图片**),社交平台分享链接时展示为卡片。卡片字体为子集化的 `assets/NotoSansSC-og.otf`(`scripts/build_og_font.py` 从系统 Noto Sans CJK SC 生成,构建零系统字体依赖);字体按 [SIL OFL 1.1](assets/NotoSansSC-og.LICENSE.txt) 分发。同步任务自动补充源字体支持的新字符，并将子集和已确认不支持的码点随缓存提交。下载失败保留原字体；无法正常渲染的卡片回退至官方缩略图或站点默认图，不阻断数据库更新。详情页和元数据保留完整名称。本地可运行 `python scripts/build_og_font.py --ensure --download-source`。文件名带内容哈希:名称/作者/版本/字体变化会自动生成新 URL,无需缓存失效逻辑。
 
 ## 多语言
 

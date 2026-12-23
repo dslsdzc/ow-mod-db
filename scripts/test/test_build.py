@@ -208,3 +208,15 @@ def test_verified_mod_facts_are_only_used_for_the_matching_release():
     assert build.verified_mod_facts(mod, facts) == facts["Test.Mod"]
     assert build.verified_mod_facts({**mod, "version": "1.2.4"}, facts) == {}
     assert build.verified_mod_facts({**mod, "version": ""}, facts) == {}
+
+def test_unsupported_card_uses_fallback_without_losing_mod(tmp_path):
+    template = (Path(__file__).resolve().parents[2] / "site" / "mod.html").read_text(encoding="utf-8")
+    mods = [{"uniqueName": "Fixture.Unsupported", "name": "Test 🚀", "author": "Test"},
+            {"uniqueName": "Fixture.Valid", "name": "OWML", "author": "Test"}]
+    mapping = build.build_og_cards(mods, {}, tmp_path)
+    assert set(mapping) == {"Fixture.Valid"}
+    assert build.build_mod_pages(template, mods, {}, tmp_path, og_map=mapping) == 2
+    page = (tmp_path / "mod" / "Fixture.Unsupported.html").read_text(encoding="utf-8")
+    assert "Test 🚀" in page
+    assert f'<meta property="og:image" content="{build.SITE_URL}/og.png">' in page
+    assert build.build_all({"releases": mods}, {})[0]["releases"] == mods

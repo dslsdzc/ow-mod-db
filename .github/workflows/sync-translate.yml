@@ -1,6 +1,6 @@
 name: sync-translate
 on:
-  # 每 30 分钟轮询上游官方数据库;无变化时提前退出(见 Upstream change check)
+  # 每 30 分钟轮询上游；仅当输入与已公开构建一致时跳过部署
   schedule:
     - cron: '0,30 * * * *'
   # 术语表/人工翻译/脚本改动推送后自动全流程(缓存提交用 [skip ci] 避免自触发)
@@ -10,12 +10,14 @@ on:
       - 'source/**'
       - 'scripts/**'
       - 'site/**'
+      - 'assets/NotoSansSC-og.otf'
+      - 'assets/NotoSansSC-og.unsupported.json'
       - 'README.md'
       - '.github/workflows/**'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: '只同步与构建,不调用 AI(配好 Secret 前验证用)'
+        description: '只同步与构建预览,不调用 AI、不写回 main、不部署'
         type: boolean
         default: false
       limit:
@@ -58,6 +60,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ !inputs.dry_run }}
 
       - uses: actions/setup-python@v5
         with:
@@ -65,6 +69,9 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: Check committed title glyphs
+        run: python scripts/build_og_font.py --ensure --download-source
 
       - name: Run tests
         run: python -m pytest scripts/test -q
@@ -78,25 +85,38 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/licenses.py ${{ inputs.scan_licenses_full && '--full' || '' }}
 
-      # 定时轮询专用: 官方库与快照一致且待翻译清单无变化 → 提前退出,不部署
+      # 定时轮询专用: 数据无变化时跳过翻译；另检查上线状态
       - name: Upstream change check
         id: check
         if: github.event_name == 'schedule'
         run: |
-          git diff --exit-code --quiet -- source/official.json source/zh_cn/pending.json \
+          git diff --exit-code --quiet -- source/official.json source/zh_cn/pending.json source/license_cache.json assets/NotoSansSC-og.otf assets/NotoSansSC-og.unsupported.json \
             && echo "skip=true" >> "$GITHUB_OUTPUT" \
             || echo "skip=false" >> "$GITHUB_OUTPUT"
 
+      - name: Check deployed snapshot
+        id: deployed
+        if: steps.check.outputs.skip == 'true'
+        run: |
+          desired=$(python scripts/deploy_state.py)
+          live=$(curl --fail --silent --show-error --max-time 20 \
+            "https://dslsdzc.github.io/ow-mod-db/source-fingerprint.txt?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" || true)
+          if [ "$live" = "$desired" ]; then
+            echo "retry=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Translate with AI
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && !inputs.dry_run
         env:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
-        run: python scripts/translate.py --lang ${{ inputs.lang || 'zh_cn' }} --concurrency ${{ inputs.concurrency || '1' }} --batch ${{ inputs.batch || '30' }} --limit ${{ inputs.limit || '0' }} ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python scripts/translate.py --lang ${{ inputs.lang || 'zh_cn' }} --concurrency ${{ inputs.concurrency || '1' }} --batch ${{ inputs.batch || '30' }} --limit ${{ inputs.limit || '0' }}
 
       - name: Translate READMEs (licensed only)
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && !inputs.dry_run
         env:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -104,7 +124,7 @@ jobs:
         run: python scripts/readmes.py --lang ${{ inputs.lang || 'zh_cn' }} --concurrency ${{ inputs.concurrency || '4' }} --limit ${{ inputs.readme_limit || '0' }} ${{ inputs.readme_force && '--force' || '' }}
 
       - name: Refresh releases cache + translate notes (GitHub API)
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && !inputs.dry_run
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
@@ -112,13 +132,19 @@ jobs:
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: python scripts/releases.py --lang ${{ inputs.lang || 'zh_cn' }} --translate-bodies
 
-      - name: Build artifacts
+      - name: Update glyphs for final translated titles
         if: steps.check.outputs.skip != 'true'
+        run: python scripts/build_og_font.py --ensure --download-source
+
+      - name: Build artifacts
+        if: steps.check.outputs.skip != 'true' || steps.deployed.outputs.retry == 'true'
         # 恒 zh_cn: build 循环固定输出全部语言目录(zh_cn 根路径不变;ja/en 数据由循环统一产出)
-        run: python scripts/build.py --lang zh_cn
+        run: |
+          python scripts/build.py --lang zh_cn
+          python scripts/deploy_state.py > dist/source-fingerprint.txt
 
       - name: Commit translation cache back to main
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && !inputs.dry_run
         run: |
           git config user.name "ow-mod-db bot"
           git config user.email "ow-mod-db-bot@users.noreply.github.com"
@@ -127,7 +153,8 @@ jobs:
             source/${{ inputs.lang || 'zh_cn' }}/readmes.json \
             source/${{ inputs.lang || 'zh_cn' }}/releases_cache.json \
             source/${{ inputs.lang || 'zh_cn' }}/last_glossary.json \
-            source/official.json source/license_cache.json source/readme_denylist.json
+            source/official.json source/license_cache.json source/readme_denylist.json \
+            assets/NotoSansSC-og.otf assets/NotoSansSC-og.unsupported.json
           git diff --cached --quiet || git commit -m "chore: 更新翻译缓存 [skip ci]"
           git checkout -- .   # 丢弃未暂存杂散变更
           # 并行运行可能同时写过缓存文件: 冲突时保留本地版本(-X ours),
@@ -136,9 +163,17 @@ jobs:
           git push
 
       - name: Deploy to GitHub Pages
-        if: steps.check.outputs.skip != 'true'
+        if: (steps.check.outputs.skip != 'true' || steps.deployed.outputs.retry == 'true') && !inputs.dry_run
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           force_orphan: true
+
+      - name: Upload dry-run build preview
+        if: inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ow-mod-db-preview
+          path: dist/
+          if-no-files-found: error

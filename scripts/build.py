@@ -224,13 +224,17 @@ def build_og_cards(mods: list[dict], translations: dict, dist: Path,
                    site_url: str = SITE_URL) -> dict[str, str]:
     """生成分享卡片图 dist/og/<uid>.<hash>.webp, 返回 {uniqueName: 绝对URL}。
 
-    文件名带内容哈希(名称/作者/版本), 翻译更新后 URL 随之变化, 无需失效逻辑;
-    已存在的文件跳过渲染(本地增量构建友好)。字体缺失时整体跳过。
+    文件名带名称/作者/版本/字体哈希；已存在的文件跳过渲染。
+    字体缺字时跳过对应卡片，由详情页使用官方缩略图或站点默认图。
     """
     if not OG_FONT.exists():
         print("  分享卡片: 字体子集缺失(assets/NotoSansSC-og.otf),跳过")
         return {}
     import hashlib
+    from fontTools.ttLib import TTFont
+    font_sig = hashlib.sha256(OG_FONT.read_bytes()).hexdigest()
+    with TTFont(OG_FONT, lazy=True) as font:
+        cmap = font.getBestCmap() or {}
     out_dir = dist / OG_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     mapping: dict[str, str] = {}
@@ -243,7 +247,12 @@ def build_og_cards(mods: list[dict], translations: dict, dist: Path,
         name = str(out.get("name") or uid)
         author = str(out.get("authorDisplay") or out.get("author") or "")
         version = str(out.get("version") or "").removeprefix("v")
-        sig = hashlib.sha1(f"{name}|{author}|{version}".encode("utf-8")).hexdigest()[:8]
+        text = name.strip() + author.strip()[:46] + version[:12]
+        missing = {ord(ch) for ch in text if ch not in "\n\r\t" and ord(ch) not in cmap}
+        if missing:
+            print(f"  分享卡片回退({uid}): " + " ".join(f"U+{cp:04X}" for cp in sorted(missing)))
+            continue
+        sig = hashlib.sha1(f"{name}|{author}|{version}|{font_sig}".encode("utf-8")).hexdigest()[:8]
         filename = f"{uid}.{sig}.webp"
         keep.add(filename)
         dst = out_dir / filename
