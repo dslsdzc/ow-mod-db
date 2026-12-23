@@ -9,6 +9,11 @@
       "en": "The mod loader and mod framework for Outer Wilds",
       "zh": "星际拓荒的模组加载器和模组框架",
       "at": "2026-09-02T05:50:19.466841Z"
+    },
+    "latestReleaseDescription": {
+      "en": "# OWML 2.16.4\r\n- Improved some doc pages on [owml.outerwildsmods.com](https://owml.outerwildsmods.com/)\r\n- Added missing `yes` and `no` properties to `toggle` type in the config schema.\r\n- Added `button` type to configs and `OnSettingButtonClicked` to `ModBehaviour` (thanks @StacikM )\r\n- Fixed labeled buttons not clicking properly",
+      "zh": "# OWML 2.16.4\n- 改进了[owml.outerwildsmods.com](https://owml.outerwildsmods.com/)上的一些文档页面\n- 在配置模式中`toggle`类型的`yes`和`no`属性已添加\n- 在配置中添加了`button`类型，在`ModBehaviour`中添加了`OnSettingButtonClicked`（感谢 @StacikM ）\n- 修复了标签按钮无法正常点击的问题",
+      "at": "2026-12-23T22:30:49.004720Z"
     }
   },
   "Raicuparta.NomaiVR": {
@@ -6204,9 +6209,9 @@
       "at": "2026-09-02T07:02:17.685998Z"
     },
     "latestReleaseDescription": {
-      "en": "Auto equip spacesuit in that one scary dimension that doesn't carry your spacesuit when you go through it not the intended way (fixed)",
-      "zh": "在那种令人害怕的维度中自动装备宇航服，当你不是按预期方式通过它时不携带宇航服（已修复）",
-      "at": "2026-12-07T01:25:08.623224Z"
+      "en": "Add a button to open a sophisticated teleport menu in the main menu",
+      "zh": "在主菜单中添加一个按钮以打开一个复杂的传送菜单",
+      "at": "2026-12-23T22:30:49.004720Z"
     }
   },
   "GameDev46.TimberHearthForest": {
@@ -6633,9 +6638,9 @@
       "at": "2026-10-11T18:19:35.331441Z"
     },
     "latestReleaseDescription": {
-      "en": "* The Marker no longer returns to its original location once it has been used! (After watching the streams over the past three months, I realized that the mechanic where the marker returns to its original, distant spot upon a failed placement really needed to be changed.)",
-      "zh": "* 标记器在使用后不再返回其原始位置！ (在观看了过去三个月的直播后，我意识到标记器在放置失败后返回其原始、遥远位置的机制真的需要改变。)",
-      "at": "2026-12-07T01:25:08.623224Z"
+      "en": "* Fixed an issue where, if a scout was placed on a warp pad within the Dark Bramble, the warp mechanism would fail to function correctly; the fix ensures that when the player travels to the Ash Twin in their ship and the sand recedes at the corresponding tower, the warp system now functions as intended.\r\n* **Added the \"Manifestation test site\" to the Quantum Moon**.\r\n* Added and adjusted several Ship Log entries.",
+      "zh": "* 修复了一个问题，如果侦察兵放置在黑棘星的传送垫上，传送机制将无法正常工作；修复确保当玩家在他们的飞船中前往灰烬双星时，在相应的塔中沙子退去，传送系统现在按预期工作。\n* **在量子卫星上添加了“显现测试场”**。\n* 添加并调整了几个飞船日志条目",
+      "at": "2026-12-23T22:30:49.004720Z"
     }
   },
   "RiddleMajor.No_Time_To_Waste": {
@@ -7300,9 +7305,9 @@
   },
   "23fallout.InhabGuns": {
     "name": {
-      "en": "Hunter Ghosts",
-      "zh": "猎人幽灵",
-      "at": "2026-12-19T05:37:20.459036Z"
+      "en": "The Better They Aim",
+      "zh": "他们瞄准得越好",
+      "at": "2026-12-23T22:30:49.004720Z"
     },
     "description": {
       "en": "They got guns now",
@@ -7310,9 +7315,9 @@
       "at": "2026-12-19T05:37:20.459036Z"
     },
     "latestReleaseDescription": {
-      "en": "Buffed the ghosts aim and removed player healing ",
-      "zh": "增强了幽灵的瞄准，移除了玩家治疗",
-      "at": "2026-12-19T05:37:20.459036Z"
+      "en": "Renamed mod and made a massive bug fix",
+      "zh": "重命名模组并进行了大规模的bug修复",
+      "at": "2026-12-23T22:30:49.004720Z"
     }
   },
   "FuzzyPixelzz.OWGTE": {
@@ -7342,6 +7347,35 @@
       "en": "This mod fixes a regression in patch 16 that caused End Times to be replaced by an incorrect original soundtrack. This also fixes dreamworld End Times.",
       "zh": "此模组修复了补丁16中的回归问题，该问题导致末日被替换为不正确的原声音乐。这也修复了梦境世界的末日。",
       "at": "2026-12-19T05:37:20.459036Z"
+    }
+  },
+  "SplasBoi.NoGhostSleep": {
+    "name": {
+      "en": "No Ghost Sleep",
+      "zh": "没有幽灵睡眠",
+      "at": "2026-12-23T22:30:49.004720Z"
+    },
+    "description": {
+      "en": "Outer Wilds mod that skips the doze off sequence when entering the dream world",
+      "zh": "一个在进入梦境世界时跳过打盹序列的星际拓荒模组",
+      "at": "2026-12-23T22:30:49.004720Z"
+    }
+  },
+  "Stacik.ProgrammerArt": {
+    "name": {
+      "en": "Programmer Art",
+      "zh": "程序员艺术",
+      "at": "2026-12-23T22:30:49.004720Z"
+    },
+    "description": {
+      "en": "Minecraft inspired hotbar in Outer Wilds",
+      "zh": "在星际拓荒中受Minecraft启发的热力条",
+      "at": "2026-12-23T22:30:49.004720Z"
+    },
+    "latestReleaseDescription": {
+      "en": "release of the mod",
+      "zh": "模组的发布",
+      "at": "2026-12-23T22:30:49.004720Z"
     }
   }
 }

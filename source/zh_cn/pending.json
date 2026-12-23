@@ -2,41 +2,51 @@
   {
     "unique_name": "23fallout.InhabGuns",
     "field": "name",
-    "en": "Hunter Ghosts"
-  },
-  {
-    "unique_name": "23fallout.InhabGuns",
-    "field": "description",
-    "en": "They got guns now"
+    "en": "The Better They Aim"
   },
   {
     "unique_name": "23fallout.InhabGuns",
     "field": "latestReleaseDescription",
-    "en": "Buffed the ghosts aim and removed player healing "
+    "en": "Renamed mod and made a massive bug fix"
   },
   {
-    "unique_name": "FuzzyPixelzz.OWGTE",
-    "field": "name",
-    "en": "Out of the wild: Jesus is here (OWGTE)"
-  },
-  {
-    "unique_name": "FuzzyPixelzz.OWGTE",
-    "field": "description",
-    "en": "Outer Wilds but every piece of text has been google translated"
-  },
-  {
-    "unique_name": "FuzzyPixelzz.OWGTE",
+    "unique_name": "Alek.OWML",
     "field": "latestReleaseDescription",
-    "en": "**Full Changelog**: https://github.com/FuzzyPixelzz/owmods-OWGTE/compare/0.0.1...0.0.3"
+    "en": "# OWML 2.16.4\r\n- Improved some doc pages on [owml.outerwildsmods.com](https://owml.outerwildsmods.com/)\r\n- Added missing `yes` and `no` properties to `toggle` type in the config schema.\r\n- Added `button` type to configs and `OnSettingButtonClicked` to `ModBehaviour` (thanks @StacikM )\r\n- Fixed labeled buttons not clicking properly"
   },
   {
-    "unique_name": "FuzzyPixelzz.SilvaTimes",
+    "unique_name": "orclecle.EyeWitness",
+    "field": "latestReleaseDescription",
+    "en": "* Fixed an issue where, if a scout was placed on a warp pad within the Dark Bramble, the warp mechanism would fail to function correctly; the fix ensures that when the player travels to the Ash Twin in their ship and the sand recedes at the corresponding tower, the warp system now functions as intended.\r\n* **Added the \"Manifestation test site\" to the Quantum Moon**.\r\n* Added and adjusted several Ship Log entries."
+  },
+  {
+    "unique_name": "SplasBoi.NoGhostSleep",
     "field": "name",
-    "en": "End Times Bugfix"
+    "en": "No Ghost Sleep"
   },
   {
-    "unique_name": "FuzzyPixelzz.SilvaTimes",
+    "unique_name": "SplasBoi.NoGhostSleep",
     "field": "description",
-    "en": "This mod fixes a regression in patch 16 that caused End Times to be replaced by an incorrect original soundtrack. This also fixes dreamworld End Times."
+    "en": "Outer Wilds mod that skips the doze off sequence when entering the dream world"
+  },
+  {
+    "unique_name": "Stacik.ProgrammerArt",
+    "field": "name",
+    "en": "Programmer Art"
+  },
+  {
+    "unique_name": "Stacik.ProgrammerArt",
+    "field": "description",
+    "en": "Minecraft inspired hotbar in Outer Wilds"
+  },
+  {
+    "unique_name": "Stacik.ProgrammerArt",
+    "field": "latestReleaseDescription",
+    "en": "release of the mod"
+  },
+  {
+    "unique_name": "Stacik.TeleportMod",
+    "field": "latestReleaseDescription",
+    "en": "Add a button to open a sophisticated teleport menu in the main menu"
   }
 ]

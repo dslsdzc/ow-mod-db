@@ -1410,9 +1410,9 @@
     "at": "2026-09-02T16:26:20.795504Z"
   },
   "Stacik.TeleportMod": {
-    "sha": "31dce9093cd21f4961289e187e55a38199f12d0788a8b166605576a6e6503587",
-    "zh": "# 传送模组\n一个允许你使用F键切换场景的模组\n\n![OuterWilds](https://github.com/user-attachments/assets/dd30e8e1-6e9d-4f4e-bb57-8968683aa217)\n\n你可以传送进入的场景：\n\nF2 - 加载太阳系\n\nF3 - 加载主菜单\n\nF4 - 传送进入宇宙之眼营地篝火（它甚至还会穿上你的宇航服哇！）\n\nF5 - 快速/非实际结束信用\n\nF6 - 加载宇宙之眼结束信用（警告！你无法在结束前离开）",
-    "at": "2026-12-07T01:25:54.531864Z"
+    "sha": "2092f2abd851e5a6b00adfb3ffc504734b63e010e13c9568f7c6655a993e7cd7",
+    "zh": "# 传送模组\n一个允许你使用F键切换场景的模组\n\n![OuterWilds](https://github.com/user-attachments/assets/dd30e8e1-6e9d-4f4e-bb57-8968683aa217)\n\n你可以传送进入的场景：\n\nF2 - 加载太阳系\n\nF3 - 加载主菜单\n\nF4 - 传送进入宇宙之眼营地（它甚至还会帮你穿上宇航服哇！）\n\nF5 - 快速/非实际结束信用画面\n\nF6 - 加载宇宙之眼结束信用画面（警告！你无法在它们结束前离开）\n\n它还有一个酷炫的主菜单按钮菜单，以防你害怕F键",
+    "at": "2026-12-23T22:30:55.540614Z"
   },
   "GameDev46.TimberHearthForest": {
     "sha": "105499b82716d357b8deb44270c99aa4dcfc86ee18793d1b8ee3922835d3dce2",
@@ -1655,9 +1655,9 @@
     "at": "2026-12-07T01:25:54.531864Z"
   },
   "SairajLoke.Orbiter": {
-    "sha": "7490e9b933a51d698b14a4c3cbf7658babd6df873f555d7a9d834a9eff7cdbbc",
-    "zh": "# 轨道器\n![Orbiter](resources/thumbnail.png)\n\n自动围绕行星或卫星运行。\n\n## 功能\n- 按 `O` 使轨道圆形化并保持当前轨道\n- 按 `L` 锁定飞船头部指向被环绕天体\n- 用 `[`/`]` 和 `'`/`;` 实时倾斜轨道平面\n- 屏幕上的淡色环显示你正在持有的轨道路径\n- 解锁后依然有效 - 飞船会自行保持轨道\n- 抓住操纵杆（平移或旋转）立即将控制权交还给你\n\n查看模组的设置（`Mods > Orbiter`）以调整响应时间、死区、最小燃料、启动范围等。\n\n## 更多演示\n\nhttps://github.com/user-attachments/assets/59e59d54-da3c-4649-9fa9-fefd8b7fd834\n\nhttps://github.com/user-attachments/assets/e6b1ed44-2729-47f5-bb8d-26fc1cebf80f",
-    "at": "2026-12-07T01:25:54.531864Z"
+    "sha": "692a05f581971c00699206ba6f3e43e03f4b2e2d44afb23d5102732381230c20",
+    "zh": "# 轨道器\n![Orbiter](resources/thumbnail.png)\n\n自动围绕太阳、行星、卫星运行。\n\n## 功能\n- 按 `O` 使轨道圆形化并保持当前轨道\n- 按 `L` 锁定飞船头部指向被轨道的天体\n- 用 `[`、`]` 和 `'`、`;` 实时倾斜轨道平面\n- 屏幕上的淡色环显示你正在持有的轨道路径\n- 解安全带后依然有效 - 飞船会自行保持轨道\n- 抓住操纵杆（平移或旋转）立即将控制权交还给你\n\n查看模组的设置（`Mods > Orbiter`）以调整响应时间、锁定范围等。\n\n## 更多演示\n\nhttps://github.com/user-attachments/assets/59e59d54-da3c-4649-9fa9-fefd8b7fd834\n\nhttps://github.com/user-attachments/assets/e6b1ed44-2729-47f5-bb8d-26fc1cebf80f",
+    "at": "2026-12-23T22:30:55.540614Z"
   },
   "CrazyHasNoIdeaWhatToDo.CandyWorld": {
     "sha": "9ea6e361c54f8e8f7fd2ddc2a290dbc4b71d0942e482cc63e89c11c2509a03af",
@@ -1705,13 +1705,23 @@
     "at": "2026-12-19T05:37:26.907334Z"
   },
   "23fallout.InhabGuns": {
-    "sha": "1cca6a363454dbd11d2c3a66fea178fed3106233faf17c1fc54056f29b960834",
-    "zh": "# 猎鬼\n他们现在有枪了",
-    "at": "2026-12-19T05:37:26.907334Z"
+    "sha": "b166b58a0229dfdbf7621829ba9c2d2c777de773f9e05af2213bbcc6236cd34b",
+    "zh": "# 他们瞄准得更好了\n他们现在有枪了",
+    "at": "2026-12-23T22:30:55.540614Z"
   },
   "FuzzyPixelzz.OWGTE": {
     "sha": "e734c3e91249d18f5a48398ef8c18c08e38e43f73d5a717403c8628f73bdc4e3",
     "zh": "# 星际拓荒：耶稣在此\n星际拓荒，但每一段文字都经过了谷歌翻译",
     "at": "2026-12-19T05:37:26.907334Z"
+  },
+  "Stacik.ProgrammerArt": {
+    "sha": "0d075d3adb9112ef3cf37e7fb4e9889a211a14d37ffb00ec2c710424ccc97459",
+    "zh": "# 程序员艺术\n## 像Minecraft的热栏\n\n![banner](makesgithublookcooler/main.png)\n\n程序员艺术是一个星际拓荒模组，它重现了Minecraft的热栏。\n\n它还添加了一个背包，让你可以在你的宇航服物品之间切换。\n\n## Minecraft = ?\n- 心 = 你的游戏健康（废话）\n- 背包 = 你现在可以装备的所有物品\n- 护盾 = 你的宇航服\n- 气泡 = 剩余的宇航服氧气\n- XP条 = 剩余燃料\n\n## 致谢\n- Stacik - 制作了模组（可能）\n- IamWyrm - 模组的名称\n\n非官方Minecraft产品。未获得Mojang或Microsoft的批准或关联。",
+    "at": "2026-12-23T22:30:55.540614Z"
+  },
+  "SplasBoi.NoGhostSleep": {
+    "sha": "99e0a1bb07d78d0d6f78fa3a2055136d7b8ea61e2998d5fdfb0bcdbc9f84dce1",
+    "zh": "# 无幽灵睡眠\n\n一个简单的**星际拓荒**模组，移除了在梦境世界中打瞌睡时需要手动唤醒的需求。\n<img src=\"preview.webp\">\n\n## 安装\n此模组需要你安装[OWML](https://outerwildsmods.com/mod-manager/)。你可以通过模组加载器添加此模组，或通过[Releases](https://github.com/SplasBoi/NoGhostSleep/releases)手动下载。",
+    "at": "2026-12-23T22:30:55.540614Z"
   }
 }
