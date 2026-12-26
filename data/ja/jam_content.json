@@ -1,0 +1,249 @@
+{
+  "index": [
+    {
+      "key": "jam6",
+      "label": "タイムループ",
+      "url": "https://outerwildsmods.com/jam/aug-2026",
+      "date": "2026-08"
+    },
+    {
+      "key": null,
+      "page": "game-jam-2026",
+      "label": "アウターワイルズ Game Jam",
+      "url": "https://outerwildsmods.com/jam/game-jam-2026",
+      "date": "2026-02"
+    },
+    {
+      "key": "jam5",
+      "label": "ミニ恒星系",
+      "url": "https://outerwildsmods.com/jam/jul-2025",
+      "date": "2025-07"
+    },
+    {
+      "key": "jam4",
+      "label": "ミニマルテキスト",
+      "url": "https://outerwildsmods.com/jam/oct-2024",
+      "date": "2024-10"
+    },
+    {
+      "key": "jam3",
+      "label": "単一惑星",
+      "url": "https://outerwildsmods.com/jam/mar-2024",
+      "date": "2024-03"
+    },
+    {
+      "key": "jam2",
+      "page": "jul-2023",
+      "label": "第2回モッドジャム",
+      "url": "https://outerwildsmods.com/jam/jul-2023",
+      "date": "2023-07"
+    },
+    {
+      "key": "jam1",
+      "page": "jan-2023",
+      "label": "ニュー・ホライズン Jam",
+      "url": "https://outerwildsmods.com/jam/jan-2023",
+      "date": "2023-01"
+    }
+  ],
+  "pages": {
+    "game-jam-2026": {
+      "titleZh": "アウターワイルズ Game Jam 2026",
+      "summary": "MODではなく、アウターワイルズを題材にした独立したゲームを作るイベントです。順位はコミュニティ投票で決まりました。",
+      "url": "https://outerwildsmods.com/jam/game-jam-2026/",
+      "gameResults": [
+        {
+          "title": "ChronoGreaser",
+          "authors": [
+            "hawkbar",
+            "insmoshable"
+          ],
+          "url": "https://owjam.raicuparta.com/jams/180442969587843074"
+        },
+        {
+          "title": "glongoboy",
+          "authors": [
+            "raicuparta"
+          ],
+          "url": "https://owjam.raicuparta.com/jams/522057538582216712"
+        },
+        {
+          "title": "THRUSTSPARK SCANCAM-22",
+          "authors": [
+            "thelowedown"
+          ],
+          "url": "https://owjam.raicuparta.com/jams/605874481419780107"
+        }
+      ]
+    }
+  },
+  "jam6": {
+    "officialUrl": "https://outerwildsmods.com/jam/aug-2026",
+    "name": "第6回アウターワイルズ モッドジャム:タイムループ",
+    "summary": "「過去と未来」をテーマに、タイムループを取り入れた作品を制作。審査は終了し、受賞作を下に掲載しています。",
+    "members": [
+      "Olallieberry.BorrowedTomorrows",
+      "LeeSpork.Jam6",
+      "TeamFred.ThroughTheAges",
+      "GameWyrm.HotelPenumbra",
+      "RiddleMajor.No_Time_To_Waste",
+      "orclecle.EyeWitness",
+      "Hawkbar.GhostInTheMachine"
+    ],
+    "results": [
+      [
+        "Hawkbar.GhostInTheMachine"
+      ],
+      [
+        "orclecle.EyeWitness"
+      ],
+      [
+        "GameWyrm.HotelPenumbra"
+      ],
+      [
+        "TeamFred.ThroughTheAges"
+      ]
+    ]
+  },
+  "jam5": {
+    "officialUrl": "https://outerwildsmods.com/jam/jul-2025",
+    "name": "第5回アウターワイルズ モッドジャム:ミニ恒星系",
+    "members": [
+      "Boreas.Jam5CakeCapere",
+      "APOLLO.939sPlanetdotSTRUCTURE",
+      "Ender.Beryl.BrightSpark",
+      "Onbvb.catastrophe",
+      "Trifid.TrifidJam5",
+      "Etherpod.T0187",
+      "MegaPiggy.AnomalyResearchAndContainment",
+      "LeeSpork.ModJam5",
+      "Vambok.HearthianParable",
+      "Hawkbar.Terrarium",
+      "TeamGeswaldo.Jam5",
+      "orclecle.Jam5PingBox",
+      "CantAffordaName.OnARail",
+      "TheLoweDown256.TLDJam5",
+      "TheSignalJammers.FifthModJam",
+      "2walker2.OWJam5ModProject"
+    ],
+    "results": [
+      [
+        "2walker2.OWJam5ModProject"
+      ],
+      [
+        "Hawkbar.Terrarium"
+      ],
+      [
+        "TheSignalJammers.FifthModJam"
+      ]
+    ]
+  },
+  "jam4": {
+    "officialUrl": "https://outerwildsmods.com/jam/oct-2024",
+    "name": "第4回アウターワイルズ モッドジャム:ミニマルテキスト",
+    "members": [
+      "MegaPiggy.Jam4JokeEntry",
+      "TeamMitis.Liaison",
+      "pikpik_carrot,shoe,TextureTurtle.2024FallJam",
+      "AsymmetricalCavern.LonesomeLake",
+      "Echatsum.MisfiredJump",
+      "orclecle.Guardian",
+      "2walker2.OWJam4ModProject",
+      "Etherpod.LuminaTerra",
+      "xen.EscapeRoomJam4",
+      "Hawkbar.GreenFlameBlade"
+    ],
+    "results": [
+      [
+        "Hawkbar.GreenFlameBlade"
+      ],
+      [
+        "Etherpod.LuminaTerra"
+      ],
+      [
+        "2walker2.OWJam4ModProject",
+        "Echatsum.MisfiredJump"
+      ]
+    ]
+  },
+  "jam3": {
+    "officialUrl": "https://outerwildsmods.com/jam/mar-2024",
+    "name": "第3回アウターワイルズ モッドジャム:単一惑星",
+    "members": [
+      "xen.UnofficialJam3Entry",
+      "Echatsum.CallisThesis",
+      "MegaPiggy.Axiom",
+      "CrypticBird.Jam3",
+      "coderCleric.JamHub",
+      "Hawkbar.SolarRangers",
+      "orclecle.Finis",
+      "TeamErnesto.OWJam3ModProject",
+      "Trifid.TrifidJam3",
+      "pikpik_carrot.BandTogether",
+      "GameWyrm.HearthsNeighbor2"
+    ],
+    "results": [
+      [
+        "GameWyrm.HearthsNeighbor2"
+      ],
+      [
+        "TeamErnesto.OWJam3ModProject"
+      ],
+      [
+        "Hawkbar.SolarRangers"
+      ]
+    ]
+  },
+  "jam2": {
+    "officialUrl": "https://outerwildsmods.com/jam/jul-2023",
+    "members": [
+      "Turtle.FunDayOff",
+      "Trifid.QuasarProject",
+      "coderCleric.Mindscapes",
+      "Hawkbar.TheSurvivors",
+      "CantAffordaName.TesseractsSecret",
+      "hearth1an.Origins",
+      "GameWyrm.HearthsNeighbor"
+    ],
+    "results": [
+      [
+        "GameWyrm.HearthsNeighbor"
+      ],
+      [
+        "CantAffordaName.TesseractsSecret"
+      ],
+      [
+        "coderCleric.Mindscapes"
+      ]
+    ]
+  },
+  "jam1": {
+    "officialUrl": "https://outerwildsmods.com/jam/jan-2023",
+    "members": [
+      "clay.DaylightSavings",
+      "Cleric.ScavengerHunt",
+      "CreativeNameTxt.OrbitTest",
+      "Tetraminus.BrokenBalance",
+      "MikelSalazar.CelestialOrrery",
+      "Multiverse.Brightdusk",
+      "CantAffordaName.Archipelago",
+      "Spacepiano.TheSpiralSystem",
+      "smallbug.NHJam1",
+      "O32.TimeDialator",
+      "hearth1an.Intervention",
+      "artificialparanoia.Divergence",
+      "Hawkbar.ArcanumAdrift",
+      "2walker2.Evacuation"
+    ],
+    "results": [
+      [
+        "2walker2.Evacuation",
+        "Hawkbar.ArcanumAdrift"
+      ],
+      [
+        "smallbug.NHJam1",
+        "CantAffordaName.Archipelago"
+      ]
+    ]
+  }
+}
