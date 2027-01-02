@@ -1,17 +1,1 @@
-[
-  {
-    "unique_name": "ERROR.ModularShip",
-    "field": "name",
-    "en": "Modular Ships: Slate's Apprenticeship"
-  },
-  {
-    "unique_name": "ERROR.ModularShip",
-    "field": "description",
-    "en": "Adds a ship builder mode to Outer Wilds which allows you to make your own ship."
-  },
-  {
-    "unique_name": "ERROR.ModularShip",
-    "field": "latestReleaseDescription",
-    "en": "First release woohoo yippee"
-  }
-]
+[]
