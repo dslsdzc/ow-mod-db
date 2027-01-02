@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-10-27T08:18:28Z",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "name": "Version 0.1.0",
+      "date": "2026-10-27",
+      "body": "A random line of the Bee Movie has a 1/10 chance of replacing nomai text.",
+      "bodyZh": "星际拓荒模组加载器中，蜜蜂总动员中的一句台词有1/10的概率替换挪麦文字。",
+      "zipUrl": "https://github.com/23fallout/BeeMovieScriptInNomaiText/releases/download/v0.1.0/23fallout.BeeMovieScriptInNomaiText.zip",
+      "releaseUrl": "https://github.com/23fallout/BeeMovieScriptInNomaiText/releases/tag/v0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2027-01-01T21:52:35Z",
+  "releases": [
+    {
+      "tag": "v1.0.0",
+      "name": "v1.0.0",
+      "date": "2027-01-01",
+      "body": "First release woohoo yippee",
+      "bodyZh": "首次发布哇哈耶",
+      "zipUrl": "https://github.com/xLoadingx/ModularShip/releases/download/v1.0.0/ERROR.ModularShip.zip",
+      "releaseUrl": "https://github.com/xLoadingx/ModularShip/releases/tag/v1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "repoUpdatedAt": "2026-12-21T20:07:23Z",
+  "releases": [
+    {
+      "tag": "0.1.0",
+      "name": "0.1.0",
+      "date": "2026-12-21",
+      "body": "release of the mod",
+      "bodyZh": "模组发布",
+      "zipUrl": "https://github.com/StacikM/programmer-art/releases/download/0.1.0/Stacik.ProgrammerArt.zip",
+      "releaseUrl": "https://github.com/StacikM/programmer-art/releases/tag/0.1.0"
+    }
+  ]
+}
