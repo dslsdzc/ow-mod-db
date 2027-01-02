@@ -7377,5 +7377,22 @@
       "zh": "模组的发布",
       "at": "2026-12-23T22:30:49.004720Z"
     }
+  },
+  "ERROR.ModularShip": {
+    "name": {
+      "en": "Modular Ships: Slate's Apprenticeship",
+      "zh": "模块化飞船：斯莱特的学徒生涯",
+      "at": "2027-01-02T01:28:04.692605Z"
+    },
+    "description": {
+      "en": "Adds a ship builder mode to Outer Wilds which allows you to make your own ship.",
+      "zh": "为星际拓荒添加了一个飞船建造模式，允许你制作自己的飞船。",
+      "at": "2027-01-02T01:28:04.692605Z"
+    },
+    "latestReleaseDescription": {
+      "en": "First release woohoo yippee",
+      "zh": "首次发布万岁万岁",
+      "at": "2027-01-02T01:28:04.692605Z"
+    }
   }
 }

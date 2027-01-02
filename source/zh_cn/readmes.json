@@ -1723,5 +1723,10 @@
     "sha": "99e0a1bb07d78d0d6f78fa3a2055136d7b8ea61e2998d5fdfb0bcdbc9f84dce1",
     "zh": "# 无幽灵睡眠\n\n一个简单的**星际拓荒**模组，移除了在梦境世界中打瞌睡时需要手动唤醒的需求。\n<img src=\"preview.webp\">\n\n## 安装\n此模组需要你安装[OWML](https://outerwildsmods.com/mod-manager/)。你可以通过模组加载器添加此模组，或通过[Releases](https://github.com/SplasBoi/NoGhostSleep/releases)手动下载。",
     "at": "2026-12-23T22:30:55.540614Z"
+  },
+  "ERROR.ModularShip": {
+    "sha": "b9fe48cea8957c7623b7384f820306a6554bff661d31da51493fdb468157833e",
+    "zh": "![banner](banner.png)\n![GitHub](https://img.shields.io/github/license/xLoadingx/ModularShip?style=flat-square)\n![GitHub release](https://img.shields.io/github/v/release/xLoadingx/ModularShip?style=flat-square)\n![Github downloads](https://img.shields.io/github/downloads/xLoadingx/ModularShip/total?style=flat-square)\n\n使用新的星际拓荒冒险太空计划，建造你专属的飞船！\n\n此模组添加了一种新的飞船建造模式，允许你创建原版飞船的修改版，或全新的飞船。它遵循通用的Blender控制方案，但也在旁边提供了提示，如果你以前从未使用过它，这些提示会很有帮助。  \n\n你可以保存和加载这些设计，这让你能够与其他人分享它们，以及像那样有趣的东西！\n\n## 开始使用：\n只需与 **Slate(斯莱特**)交谈即可解锁建造模式，该模式将永久保持。这次对话后，发射台将出现一个新的控制面板，可以让你再次进入建造模式。\n\n---\n\n### 此模组与 [Quantum Space Buddies](https://outerwildsmods.com/mods/quantumspacebuddies/) 兼容吗？\n不幸的是，目前还不兼容，但这是一项计划中的功能！\n\n### 此模组与 [Nomai VR](https://outerwildsmods.com/mods/nomaivr/) 兼容吗？\n驾驶自定义飞船（可能）得到了挪麦VR的支持，但建造菜单没有。目前，你将不得不禁用VR模组，才能建造和加载飞船。",
+    "at": "2027-01-02T01:28:06.563496Z"
   }
 }
